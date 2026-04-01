@@ -1,0 +1,98 @@
+<div class="row">
+  <!-- [ sample-page ] start -->
+  <div class="col-sm-12">
+    <div class="card table-card">
+      <div class="card-header d-block d-sm-flex align-items-center justify-content-between">
+        <h5 class="mb-3 mb-sm-0">Teacher List</h5>
+        <div class="more-title">
+          <div class="d-flex align-items-center justify-content-sm-between gap-2 flex-wrap">
+            <a [routerLink]="['/online-course/teacher/apply']" class="btn btn-outline-secondary me-2">Apply Teacher List</a>
+            <a [routerLink]="['/online-course/teacher/add']" class="btn btn-primary d-inline-flex align-items-center">
+              <i class="feather icon-plus me-2"></i>
+              <span>Add Teacher</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="card-body p-0">
+        <form class="dt-responsive">
+          <div class="d-block d-sm-flex align-items-center justify-content-between px-4 py-2">
+            <div class="dataTable-dropdown mb-1">
+              <select class="form-select" title="select item per page" style="width: auto" name="pageSize" [(ngModel)]="service.pageSize">
+                <option [ngValue]="5">5 items per page</option>
+                <option [ngValue]="10">10 items per page</option>
+                <option [ngValue]="15">15 items per page</option>
+              </select>
+            </div>
+            <div class="dataTable-search d-flex align-items-center mb-1">
+              <input
+                id="table-complete-search"
+                type="text"
+                class="form-control"
+                name="searchTerm"
+                [(ngModel)]="service.searchTerm"
+                placeholder="Search..."
+              />
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Qualification</th>
+                  <th scope="col">Mobile</th>
+                  <th scope="col">Joining Date</th>
+                  <th scope="col" class="text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (teacher of teachers$ | async; track teacher) {
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                          <img src="{{ teacher.src }}" alt="user image" class="img-radius wid-40" />
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <h6 class="mb-0">{{ teacher.name }}</h6>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="align-middle"><ngb-highlight [result]="teacher.departments" [term]="service.searchTerm"></ngb-highlight></td>
+                    <td class="align-middle">
+                      <ngb-highlight [result]="teacher.qualification" [term]="service.searchTerm"></ngb-highlight>
+                    </td>
+                    <td class="align-middle"><ngb-highlight [result]="teacher.mobile" [term]="service.searchTerm"></ngb-highlight></td>
+                    <td class="align-middle"><ngb-highlight [result]="teacher.date | date" [term]="service.searchTerm"></ngb-highlight></td>
+                    <td class="text-center align-middle">
+                      <a href="javascript:" ngbTooltip="View" class="avatar avatar-xs btn-link-secondary text-secondary me-1">
+                        <i class="feather icon-eye f-18"></i>
+                      </a>
+                      <a href="javascript:" ngbTooltip="Edit" class="avatar avatar-xs btn-link-secondary text-secondary me-1">
+                        <i class="feather icon-edit-2 f-18"></i>
+                      </a>
+                      <a href="javascript:" ngbTooltip="Delete" class="avatar avatar-xs btn-link-secondary text-secondary">
+                        <i class="feather icon-trash-2 f-18"></i>
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="d-block d-sm-flex align-items-center justify-content-between px-4 py-2">
+            <div class="datatable-info mb-2 mb-sm-0">Showing 1 to {{ service.pageSize }} of 15 entries</div>
+            <ngb-pagination
+              [collectionSize]="(total$ | async)!"
+              [(page)]="service.page"
+              [pageSize]="service.pageSize"
+              class="table-pagination"
+            ></ngb-pagination>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

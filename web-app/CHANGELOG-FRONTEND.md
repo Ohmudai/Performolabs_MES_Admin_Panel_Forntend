@@ -1,0 +1,138 @@
+# Angular Frontend Docker Deployment Changelog
+
+All Docker deployments to development environment.
+
+=========================================
+ 
+
+## frontend-dev-2026.02.26.0723 - 2026-02-26 07:25
+- **Branch**: feature/foundation_models
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #2
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.02.26.0723
+- **Deployed by**: aakanshac-rgb
+- **Commit**: 261a6e3337cbb941c7951ee29d3691b3608c65da
+
+---
+
+## frontend-dev-2026.02.26.0738 - 2026-02-26 07:39
+- **Branch**: feature/foundation_models
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #2
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.02.26.0738
+- **Deployed by**: aakanshac-rgb
+- **Commit**: 261a6e3337cbb941c7951ee29d3691b3608c65da
+
+---
+
+## frontend-dev-2026.02.26.0801 - 2026-02-26 08:04
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #3
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.02.26.0801
+- **Deployed by**: aakanshac-rgb
+- **Commit**: 8b913230a81ac8feaeea90915c8144662a05e1ee
+
+---
+
+## frontend-dev-2026.02.26.0909 - 2026-02-26 09:13
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #7
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.02.26.0909
+- **Deployed by**: aakanshac-rgb
+- **Commit**: e58c03df1d5c36ad10e4590dd0ae97a30e0a49d5
+
+---
+
+## frontend-dev-2026.03.03.0427 - 2026-03-03 04:30
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #8
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.03.0427
+- **Deployed by**: Performolabs
+- **Commit**: ce30315acd4a450428df30dceeda339f98b3f711
+
+---
+
+## frontend-dev-2026.03.05.0451 - 2026-03-05 04:55
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #10
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.05.0451
+- **Deployed by**: Performolabs
+- **Commit**: ce30315acd4a450428df30dceeda339f98b3f711
+
+---
+
+## frontend-dev-2026.03.05.0528 - 2026-03-05 05:32
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #11
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.05.0528
+- **Deployed by**: Performolabs
+- **Commit**: ce30315acd4a450428df30dceeda339f98b3f711
+
+---
+
+## frontend-dev-2026.03.05.0539 - 2026-03-05 05:42
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #12
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.05.0539
+- **Deployed by**: Performolabs
+- **Commit**: ce30315acd4a450428df30dceeda339f98b3f711
+
+---
+
+## frontend-dev-2026.03.05.0546 - 2026-03-05 05:50
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #12
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.05.0546
+- **Deployed by**: Performolabs
+- **Commit**: ce30315acd4a450428df30dceeda339f98b3f711
+
+---
+
+## frontend-dev-2026.03.05.0557 - 2026-03-05 06:01
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #13
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.05.0557
+- **Deployed by**: Performolabs
+- **Commit**: ce30315acd4a450428df30dceeda339f98b3f711
+
+---
+
+## frontend-dev-2026.03.13.0522 - 2026-03-13 05:26
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #15
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.13.0522
+- **Deployed by**: Performolabs
+- **Commit**: a6fe2516f4effc13c303eecfa36009fe642257ee
+
+---
+
+## frontend-dev-2026.03.27.0607 - 2026-03-27 06:11
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #21
+- **Docker Image**: performolabssolutions/mes-dev-frontend:frontend-dev-2026.03.27.0607
+- **Deployed by**: Performolabs
+- **Commit**: a3089f030c73ba4459011f39173d8aa66b9edb19
+
+---

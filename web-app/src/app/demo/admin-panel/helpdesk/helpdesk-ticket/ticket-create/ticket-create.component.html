@@ -1,0 +1,82 @@
+<div class="col-sm-12">
+  <app-card cardTitle="Create New Ticket">
+    <form>
+      <div class="form-group">
+        <label>Customer</label>
+        <select title="Customer" name="customer" class="mb-3 form-control">
+          <option>Default select</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select title="Category" name="category" class="mb-3 form-control">
+          <option>Default select</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="exampleInputPassword1">Subject</label>
+        <input type="password" class="form-control" name="exampleInputPassword1" id="exampleInputPassword1" placeholder="Password" />
+      </div>
+      <div class="form-group">
+        <label for="exampleInputPassword2">Description</label>
+        <quill-editor>
+          <div quill-editor-toolbar>
+            <span class="ql-formats">
+              <select class="ql-header" [title]="'header'">
+                <option value="1"></option>
+                <option value="2"></option>
+                <option value="3"></option>
+                <option value="4"></option>
+                <option value="5"></option>
+                <option value="6"></option>
+                <option selected="selected"></option>
+              </select>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-bold" [title]="'Bold'"></button>
+              <button class="ql-italic" [title]="'Italic'"></button>
+              <button class="ql-underline" [title]="'Italic'"></button>
+              <button class="ql-link" [title]="'link'"></button>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-list" value="ordered"></button>
+              <button class="ql-list" value="bullet"></button>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-clean"></button>
+            </span>
+          </div>
+        </quill-editor>
+        <file-upload [control]="control" class="p-4">
+          <ng-template let-isFileDragDropAvailable="isFileDragDropAvailable" #placeholder>
+            @if (control.size === 0) {
+              <div class="upload-text">
+                <ng-container>Drag File Here To Upload</ng-container>
+              </div>
+            }
+          </ng-template>
+          <ng-template let-i="index" let-file="file" let-control="control" #item>
+            <div class="overlay">
+              <span
+                class="delete-button text-danger"
+                (click)="control.removeFile(file)"
+                (keydown.enter)="control.removeFile(file)"
+                (keydown.space)="control.removeFile(file)"
+                tabindex="0"
+              >
+                <i class="feather icon-trash-2 f-18"></i>
+              </span>
+              @if (control.valid) {
+                <img [src]="uploadedFile | async" alt="" />
+              }
+            </div>
+          </ng-template>
+        </file-upload>
+      </div>
+      <div class="text-end mt-4">
+        <button type="submit" class="btn btn-outline-secondary me-2">Clear</button>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </form>
+  </app-card>
+</div>

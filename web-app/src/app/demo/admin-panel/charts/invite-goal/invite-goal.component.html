@@ -1,0 +1,63 @@
+<div class="card">
+  <div class="card-header border-bottom-0 pb-0">
+    <h5 class="mb-0">Invites goal</h5>
+    <div class="card-header-right">
+      <div class="btn-group card-option" ngbDropdown placement="bottom-right">
+        <button type="button" class="btn btn-icon" ngbDropdownToggle>
+          <i class="feather icon-more-horizontal"></i>
+        </button>
+        <div class="card-option dropdown-menu-right" ngbDropdownMenu>
+          <a ngbDropdownItem>Today</a>
+          <a ngbDropdownItem>Weekly</a>
+          <a ngbDropdownItem>Monthly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body pt-0">
+    <div id="chart">
+      <apx-chart
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [colors]="chartOptions.colors"
+        [stroke]="chartOptions.stroke"
+        [grid]="chartOptions.grid"
+        [plotOptions]="chartOptions.plotOptions"
+      ></apx-chart>
+    </div>
+    <div class="text-center">
+      <span class="badge bg-light-success rounded-pill f-12 py-2 px-3 mb-2">+10%</span>
+      <p class="text-muted mb-3">You succeed earn $240 today, its higher than yesterday</p>
+
+      <div class="row">
+        <div class="col-4">
+          <div class="text-center d-inline-block px-md-3">
+            <p class="mb-1 text-muted">Target</p>
+            <h5 class="d-inline-flex align-items-center gap-1 mb-0 f-w-600">
+              $20k
+              <i class="text-danger feather icon-arrow-down"></i>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="text-center d-inline-block px-md-3">
+            <p class="mb-1 text-muted">Revenue</p>
+            <h5 class="d-inline-flex align-items-center gap-1 mb-0 f-w-600">
+              $16k
+              <i class="text-success feather icon-arrow-up"></i>
+            </h5>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="text-center d-inline-block px-md-3">
+            <p class="mb-1 text-muted">Today</p>
+            <h5 class="d-inline-flex align-items-center gap-1 mb-0 f-w-600">
+              $1.5k
+              <i class="text-danger feather icon-arrow-down"></i>
+            </h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

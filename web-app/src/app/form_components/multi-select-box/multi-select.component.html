@@ -1,0 +1,18 @@
+<div>
+  <label *ngIf="show_title===true" for="hs-validation-name-error" class="ti-form-label">{{ title }} <span
+      *ngIf="required === 'true'" class="text-red-500"> * </span> </label>
+
+  <div class="relative">
+
+    <ng-select [items]="options" [multiple]="true" [closeOnSelect]="false" [hideSelected]="true" bindLabel="name"
+      bindvalue="value" [disabled]="readonly" #input="ngModel" [name]="name" [id]="name" [placeholder]="title"
+      [class]="required === 'true' && selectedChoices.length == 0 ? error_class : success_class"
+      (change)="onSelectionChange($event)" [(ngModel)]="selectedChoices">
+    </ng-select>
+
+  </div>
+
+  <div *ngIf="input.touched && required === 'true' && selectedChoices.length == 0" class="error-messages">
+    <small *ngIf="required === 'true' && selectedChoices.length == 0">This field is required.</small>
+  </div>
+</div>

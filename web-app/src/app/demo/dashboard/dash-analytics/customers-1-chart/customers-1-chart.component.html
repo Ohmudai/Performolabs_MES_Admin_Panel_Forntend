@@ -1,0 +1,45 @@
+<app-card [hidHeader]="true">
+  <div class="row">
+    <div class="col-auto">
+      <span>Customers</span>
+    </div>
+    <div class="col text-end">
+      <h2 class="mb-0">826</h2>
+      <span class="text-c-green">
+        8.2%
+        <i class="feather icon-trending-up ms-1"></i>
+      </span>
+    </div>
+  </div>
+  <div id="customerChart">
+    <apx-chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [stroke]="chartOptions.stroke"
+      [dataLabels]="chartOptions.dataLabels"
+      [labels]="chartOptions.labels"
+      [legend]="chartOptions.legend"
+      [colors]="chartOptions.colors"
+      [fill]="chartOptions.fill"
+      [grid]="chartOptions.grid"
+      [plotOptions]="chartOptions.plotOptions"
+      [tooltip]="chartOptions.tooltip"
+    ></apx-chart>
+  </div>
+  <div class="row mt-3 text-center">
+    <div class="col">
+      <h3 class="m-0">
+        <i class="fas fa-circle f-10 m-r-5 text-success"></i>
+        674
+      </h3>
+      <span class="ms-3">New</span>
+    </div>
+    <div class="col">
+      <h3 class="m-0">
+        <i class="fas fa-circle text-primary f-10 m-r-5"></i>
+        182
+      </h3>
+      <span class="ms-3">Return</span>
+    </div>
+  </div>
+</app-card>

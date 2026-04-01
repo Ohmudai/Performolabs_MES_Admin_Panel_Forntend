@@ -1,0 +1,86 @@
+<div class="row">
+  <!-- [ sample-page ] start -->
+  <div class="col-sm-12">
+    <app-card cardTitle="Apply Teacher list" cardClass="table-card" blockClass="p-0">
+      <form class="dt-responsive">
+        <div class="d-block d-sm-flex align-items-center justify-content-between px-4 pt-3 pb-2">
+          <div class="dataTable-dropdown mb-1">
+            <select class="form-select" title="select item per page" style="width: auto" name="pageSize" [(ngModel)]="service.pageSize">
+              <option [ngValue]="5">5 items per page</option>
+              <option [ngValue]="10">10 items per page</option>
+              <option [ngValue]="15">15 items per page</option>
+            </select>
+          </div>
+          <div class="dataTable-search d-flex align-items-center mb-1">
+            <input
+              id="table-complete-search"
+              type="text"
+              class="form-control"
+              name="searchTerm"
+              [(ngModel)]="service.searchTerm"
+              placeholder="Search..."
+            />
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Qualification</th>
+                <th scope="col">Mobile</th>
+                <th scope="col">Joining Date</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (list of teacherApply$ | async; track list) {
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="flex-shrink-0">
+                        <img src="{{ list.src }}" alt="user image" class="img-radius wid-40" />
+                      </div>
+                      <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-0">{{ list.name }}</h6>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="align-middle"><ngb-highlight [result]="list.departments" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td class="align-middle"><ngb-highlight [result]="list.qualification" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td class="align-middle"><ngb-highlight [result]="list.mobile" [term]="service.searchTerm"></ngb-highlight></td>
+                  <td class="align-middle">
+                    {{ list.date | date }}
+                    <span class="text-muted text-sm d-block">{{ list.time }}</span>
+                  </td>
+                  <td class="text-center align-middle">
+                    <a href="javascript:" ngbTooltip="Accept" class="avatar avatar-xs btn-light-success me-1">
+                      <i class="feather icon-check f-18"></i>
+                    </a>
+                    <a href="javascript:" ngbTooltip="Remove" class="avatar avatar-xs btn-light-danger me-1">
+                      <i class="feather icon-x f-18"></i>
+                    </a>
+                    <a href="javascript:" ngbTooltip="More" class="avatar avatar-xs btn-light-secondary">
+                      <i class="feather icon-more-vertical f-18"></i>
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="d-block d-sm-flex align-items-center justify-content-between px-4 py-2">
+          <div class="datatable-info mb-2 mb-sm-0">Showing 1 to {{ service.pageSize }} of 15 entries</div>
+          <ngb-pagination
+            class="mb-1"
+            [collectionSize]="(total$ | async)!"
+            [(page)]="service.page"
+            [pageSize]="service.pageSize"
+            class="table-pagination"
+          ></ngb-pagination>
+        </div>
+      </form>
+    </app-card>
+  </div>
+</div>

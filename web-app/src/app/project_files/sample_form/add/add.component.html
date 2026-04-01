@@ -1,0 +1,113 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Basic Component">
+      <h5>Form controls</h5>
+      <hr />
+      <div class="row">
+
+        <div class="col-md-3">
+
+          <pl-text name="text1" id="text1" title="Text Optional" [(ngModel)]="SampleFormData.text1"></pl-text>
+
+        </div>
+        <div class="col-md-3">
+
+          <pl-text name="text2" id="text2" title="Text minlength - 3" minlength="3" required
+            [(ngModel)]="SampleFormData.text2"></pl-text>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <pl-text name="text3" id="text3" title="Text maxlength - 3" maxlength="3" required
+            [(ngModel)]="SampleFormData.text3"></pl-text>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <pl-text name="text4" id="text4" title="Text Patter - Test@1234" required
+            pattern="^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*\W)(?!.* ).{8,16}$"
+            [(ngModel)]="SampleFormData.text4"></pl-text>
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+
+        <div class="col-md-3">
+
+          <pl-number id="number_box1" name="number_box1" title="Number Optional"
+            [(ngModel)]="SampleFormData.number_box1"></pl-number>
+
+        </div>
+        <div class="col-md-3">
+
+          <pl-number id="number_box2" name="number_box2" title="Number min - 3" min="3" required
+            [(ngModel)]="SampleFormData.number_box2"></pl-number>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <pl-number id="number_box3" name="number_box3" title="Number max - 3" max="3" required
+            [(ngModel)]="SampleFormData.number_box3"></pl-number>
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+
+        <div class="col-md-3">
+
+          <pl-select id="select_box1" name="select_box1" title="Select Optional" bindValue="value" bindLabel="name"
+            [options]="[{name:'Enabled', value:'1'}, {name:'Disabled', value:'0'}]" required
+            [(ngModel)]="SampleFormData.select_box1"></pl-select>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <pl-select id="select_box2" name="select_box2" title="Select Required" bindValue="value" bindLabel="name"
+            [options]="[{name:'Enabled', value:'1'}, {name:'Disabled', value:'0'}]" required="true"
+            [(ngModel)]="SampleFormData.select_box2"></pl-select>
+
+        </div>
+        <div class="col-md-3">
+
+          <pl-select id="select_box3" name="select_box3" title="Mulit select" bindValue="value" multiple="true"
+            bindLabel="name" [options]="[{name:'Enabled', value:'1'}, {name:'Disabled', value:'0'}]" required="true"
+            [(ngModel)]="SampleFormData.select_box3"></pl-select>
+
+        </div>
+        <div class="col-md-3">
+
+          <pl-text name="text3" id="text3" title="Text maxlength - 3" maxlength="3" required
+            [(ngModel)]="SampleFormData.text3"></pl-text>
+
+
+        </div>
+
+
+      </div>
+
+      <div class="row">
+
+
+        <div class="col-md-3">
+
+          <pl-date id="date1" name="date1" title="Date" required="true" [(ngModel)]="SampleFormData.completed_date">
+          </pl-date>
+
+        </div>
+
+
+      </div>
+
+    </app-card>
+  </div>
+</div>

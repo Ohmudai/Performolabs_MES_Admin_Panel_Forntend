@@ -1,0 +1,28 @@
+<div class="card">
+  <div class="card-header border-bottom-0 pb-0">
+    <h5 class="mb-1">Activity</h5>
+    <div class="card-header-right pe-3">
+      <select class="form-select rounded-3 form-select-sm w-auto" [(ngModel)]="selectType" (change)="onOptionSelected()">
+        <option value="today">Today</option>
+        <option value="week">Weekly</option>
+        <option value="month">Monthly</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-body px-2">
+    <div id="chart">
+      <apx-chart
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [dataLabels]="chartOptions.dataLabels"
+        [legend]="chartOptions.legend"
+        [xaxis]="chartOptions.xaxis"
+        [stroke]="chartOptions.stroke"
+        [tooltip]="chartOptions.tooltip"
+        [markers]="chartOptions.markers"
+        [colors]="chartOptions.colors"
+        [grid]="chartOptions.grid"
+      ></apx-chart>
+    </div>
+  </div>
+</div>

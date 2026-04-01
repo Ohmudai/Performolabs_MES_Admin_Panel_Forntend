@@ -1,0 +1,26 @@
+<div class="card overflow-hidden">
+  <div class="card-body">
+    <h6>{{ title() }}</h6>
+    <h4 class="m-0">
+      {{ percentage() }}
+      <span [ngClass]="textColor()">
+        <i class="feather {{ title() === 'Loss' ? 'icon-arrow-down' : 'icon-arrow-up' }}"></i>
+        {{ change() }}
+      </span>
+    </h4>
+    <span>Purchased</span>
+  </div>
+  <div id="conversionsChart">
+    <apx-chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [dataLabels]="chartOptions.dataLabels"
+      [colors]="chartOptions.colors"
+      [fill]="chartOptions.fill"
+      [plotOptions]="chartOptions.plotOptions"
+      [tooltip]="chartOptions.tooltip"
+      [xaxis]="chartOptions.xaxis"
+      [theme]="chartOptions.theme"
+    ></apx-chart>
+  </div>
+</div>

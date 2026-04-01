@@ -1,0 +1,27 @@
+<div class="card layout-card card-border-none">
+  @if (externalLink()) {
+    <a [href]="linkUrl()" target="_blank">
+      <img [src]="imageUrl()" alt="img" class="img-fluid" />
+    </a>
+  } @else {
+    <a [routerLink]="linkUrl()" target="_blank">
+      <img [src]="imageUrl()" alt="img" class="img-fluid" />
+    </a>
+  }
+
+  <div class="card-body">
+    <h5 class="mb-1 f-18">{{ title() }}</h5>
+    <p class="text-muted mb-3">{{ description() }}</p>
+    @if (externalLink()) {
+      <a [href]="reviewLinkUrl()" class="link-primary h6 d-flex align-items-center gap-2 mb-0" target="_blank">
+        <strong>Review</strong>
+        <i class="ti ti-arrow-narrow-right f-18"></i>
+      </a>
+    } @else {
+      <a [routerLink]="reviewLinkUrl()" class="link-primary h6 d-flex align-items-center gap-2 mb-0" target="_blank">
+        <strong>Preview</strong>
+        <i class="ti ti-arrow-narrow-right f-18"></i>
+      </a>
+    }
+  </div>
+</div>

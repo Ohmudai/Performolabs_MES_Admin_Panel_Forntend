@@ -1,0 +1,23 @@
+<app-card
+  [hidHeader]="true"
+  [isCardFooter]="true"
+  footerClass="p-0 border border-0"
+  cardClass="{{ bgColor() }} overflow-hidden amount-card"
+  blockClass="pb-1"
+>
+  <i class="feather icon-arrow-up"></i>
+  <h4 class="text-white">{{ values() }}</h4>
+  <div class="app-card-footer text-dark">
+    <apx-chart
+      [dataLabels]="chartOptions.dataLabels"
+      [chart]="chartOptions.chart"
+      [fill]="chartOptions.fill"
+      [colors]="chartOptions.colors"
+      [series]="chartOptions.series"
+      [stroke]="chartOptions.stroke"
+      [tooltip]="chartOptions.tooltip"
+      [yaxis]="chartOptions.yaxis"
+    ></apx-chart>
+    <p class="text-dark">{{ title() }}</p>
+  </div>
+</app-card>

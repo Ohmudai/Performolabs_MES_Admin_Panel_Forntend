@@ -1,0 +1,33 @@
+<div class="card">
+  <div class="card-header border-bottom-0 pb-2">
+    <h5 class="mb-0">Visitors</h5>
+    <div class="card-header-right">
+      <div class="btn-group card-option" ngbDropdown placement="bottom-right">
+        <button type="button" class="btn btn-icon" ngbDropdownToggle>
+          <i class="feather icon-more-horizontal"></i>
+        </button>
+        <div class="card-option dropdown-menu-right" ngbDropdownMenu>
+          <a ngbDropdownItem (click)="updateChart('today')">Today</a>
+          <a ngbDropdownItem (click)="updateChart('weekly')">Weekly</a>
+          <a ngbDropdownItem (click)="updateChart('monthly')">Monthly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="chart">
+      <apx-chart
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [dataLabels]="chartOptions.dataLabels"
+        [yaxis]="chartOptions.yaxis"
+        [colors]="chartOptions.colors"
+        [states]="chartOptions.states"
+        [plotOptions]="chartOptions.plotOptions"
+        [labels]="chartOptions.labels"
+        [tooltip]="chartOptions.tooltip"
+        [grid]="chartOptions.grid"
+      ></apx-chart>
+    </div>
+  </div>
+</div>

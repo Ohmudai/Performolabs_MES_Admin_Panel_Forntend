@@ -1,0 +1,36 @@
+<app-card hidHeader="false" blockClass="p-3">
+  <div class="d-flex align-items-start justify-content-between mb-3">
+    <div>
+      <h6 class="mb-1 f-w-600">{{ title() }}</h6>
+      <p class="mb-0 text-muted">{{ subTitle() }}</p>
+    </div>
+    <div ngbDropdown class="show" placement="auto">
+      <a class="avatar avatar-xs text-secondary arrow-none" href="javascript:" ngbDropdownToggle>
+        <i class="feather icon-more-horizontal f-18"></i>
+      </a>
+      <div ngbDropdownMenu class="dropdown-menu-right">
+        <a ngbDropdownItem>Today</a>
+        <a ngbDropdownItem>Weekly</a>
+        <a ngbDropdownItem>Monthly</a>
+      </div>
+    </div>
+  </div>
+  <div id="chart">
+    <apx-chart
+      [chart]="chartOptions.chart"
+      [dataLabels]="chartOptions.dataLabels"
+      [series]="chartOptions.series"
+      [stroke]="chartOptions.stroke"
+      [tooltip]="chartOptions.tooltip"
+      [yaxis]="chartOptions.yaxis"
+      [colors]="chartOptions.colors"
+    ></apx-chart>
+  </div>
+  <div class="d-flex align-items-center justify-content-between gap-2 mt-3 flex-wrap">
+    <h4 class="mb-0 f-w-600">
+      <small class="text-muted">$</small>
+      {{ value() }}
+    </h4>
+    <p class="mb-0 text-muted text-sm">Compare to last week</p>
+  </div>
+</app-card>

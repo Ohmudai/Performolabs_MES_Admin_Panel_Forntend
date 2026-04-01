@@ -1,0 +1,112 @@
+<!-- <div class="card table-card"> -->
+<form class="dt-responsive">
+  <div class="d-block d-sm-flex align-items-center justify-content-between p-x-40 py-3">
+    <div class="dataTable-dropdown mb-sm-0 mb-1">
+      <select class="form-select" title="select item per page" style="width: auto" name="pageSize" [(ngModel)]="service.pageSize">
+        <option [ngValue]="5">5 items per page</option>
+        <option [ngValue]="10">10 items per page</option>
+        <option [ngValue]="15">15 items per page</option>
+      </select>
+    </div>
+    <div class="dataTable-search d-flex align-items-center mb-sm-0 mb-1">
+      <input
+        id="table-complete-search"
+        type="text"
+        class="form-control"
+        name="searchTerm"
+        [(ngModel)]="service.searchTerm"
+        placeholder="Search..."
+      />
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th class="text-center" scope="col">INVOICE ID</th>
+          <th scope="col">USER NAME</th>
+          <th scope="col">CREATE DATE</th>
+          <th scope="col">DUE DATE</th>
+          <th scope="col">QUANTITY</th>
+          <th scope="col">STATUS</th>
+          <th scope="col" class="text-center">ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (list of invoices$ | async; track list; let i = $index) {
+          <tr>
+            <td class="align-middle text-center">{{ i + 1 }}</td>
+            <td class="align-middle">
+              <div class="row align-items-center">
+                <div class="col-auto pe-0">
+                  <img src="{{ list.src }}" alt="user-image" class="wid-40 hei-40 rounded-circle" />
+                </div>
+                <div class="col">
+                  <h6 class="mb-1">
+                    <span class="text-truncate w-100">
+                      <ngb-highlight [result]="list.name" [term]="service.searchTerm"></ngb-highlight>
+                    </span>
+                  </h6>
+                  <p class="f-12 mb-0">
+                    <a href="javascript:" class="text-muted">
+                      <span class="text-truncate w-100">
+                        <ngb-highlight [result]="list.email" [term]="service.searchTerm"></ngb-highlight>
+                      </span>
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </td>
+            <td class="align-middle"><ngb-highlight [result]="list.create_date | date" [term]="service.searchTerm"></ngb-highlight></td>
+            <td class="align-middle"><ngb-highlight [result]="list.due_date | date" [term]="service.searchTerm"></ngb-highlight></td>
+            <td class="align-middle"><ngb-highlight [result]="list.quantity" [term]="service.searchTerm"></ngb-highlight></td>
+            <td class="align-middle">
+              @if (list.status === 'Paid') {
+                <span class="badge bg-success">
+                  <ngb-highlight [result]="list.status" [term]="service.searchTerm"></ngb-highlight>
+                </span>
+              } @else if (list.status === 'Unpaid') {
+                <span class="badge bg-info">
+                  <ngb-highlight [result]="list.status" [term]="service.searchTerm"></ngb-highlight>
+                </span>
+              } @else if (list.status === 'Cancelled') {
+                <span class="badge bg-danger">
+                  <ngb-highlight [result]="list.status" [term]="service.searchTerm"></ngb-highlight>
+                </span>
+              }
+            </td>
+            <td class="text-center align-middle">
+              <ul class="list-inline me-auto mb-0">
+                <li class="list-inline-item align-bottom m-0">
+                  <a href="javascript:" class="avatar avatar-xs btn-link-secondary" ngbTooltip="View">
+                    <i class="feather icon-eye f-18 text-secondary"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item align-bottom m-0">
+                  <a href="javascript:" class="avatar avatar-xs btn-link-primary" ngbTooltip="Edit">
+                    <i class="feather icon-edit-2 f-18 text-primary"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item align-bottom">
+                  <a href="javascript:" ngbTooltip="Delete" class="avatar avatar-xs btn-link-danger">
+                    <i class="feather icon-trash-2 f-18 text-danger"></i>
+                  </a>
+                </li>
+              </ul>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="p-3 d-sm-flex align-items-center justify-content-between">
+    <div class="datatable-info mb-2 mb-sm-0">Showing 1 to {{ service.pageSize }} of 15 entries</div>
+    <ngb-pagination
+      [collectionSize]="(total$ | async)!"
+      [(page)]="service.page"
+      [pageSize]="service.pageSize"
+      class="table-pagination"
+    ></ngb-pagination>
+  </div>
+</form>
+<!-- </div> -->

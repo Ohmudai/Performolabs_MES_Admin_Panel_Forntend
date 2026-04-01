@@ -1,0 +1,121 @@
+<div class="row">
+  <!-- support-section start -->
+  <div class="col-xl-4 col-md-6">
+    <app-support-bar-chart
+      [value]="350"
+      typeRequest="Support Requests"
+      inputColor="text-info"
+      backgroundColor="bg-info"
+      [openValue]="10"
+      [runningValue]="5"
+      [solvedValue]="3"
+      [chartColor]="['#00bcd4']"
+    />
+  </div>
+  <div class="col-xl-4 col-md-12">
+    <app-support-bar-chart
+      [value]="500"
+      typeRequest="Agent Response"
+      inputColor="text-primary"
+      backgroundColor="bg-primary"
+      [openValue]="50"
+      [runningValue]="75"
+      [solvedValue]="30"
+      [chartColor]="['#4099ff']"
+    />
+  </div>
+  <div class="col-xl-4 col-md-12">
+    <app-support-bar-chart
+      [value]="800"
+      typeRequest="Support Resolved"
+      inputColor="text-success"
+      backgroundColor="bg-success"
+      [openValue]="80"
+      [runningValue]="60"
+      [solvedValue]="90"
+      [chartColor]="['#2ed8b6']"
+    />
+  </div>
+  <!-- support-section2 end -->
+  <!-- customer-section start -->
+  <div class="col-xl-7 col-md-6">
+    <app-card hidHeader="false">
+      <h6>Customer Satisfaction</h6>
+      <span>
+        It takes continuous effort to maintain high customer satisfaction levels.Internal and external quality measures are often tied
+        together.,as the opinion...
+      </span>
+      <a href="javascript:" class="text-primary d-block">Learn more..</a>
+      <div class="row d-flex justify-content-center align-items-center">
+        <div class="col">
+          <app-satisfaction-chart />
+        </div>
+      </div>
+    </app-card>
+    <div class="row">
+      @for (source of socialMedia; track source) {
+        <div class="col-xl-6 col-md-12">
+          <app-card [cardTitle]="source.name" cardClass="social-res-card">
+            @for (list of source.sourceList; track list; let last = $last) {
+              <p class="m-b-10">{{ list.title }}</p>
+              <div [ngClass]="{ 'mb-4': !last }">
+                <ngb-progressbar class="mb-3" type="progress-bar {{ source.color }}" [value]="list.value" height="6px" />
+              </div>
+            }
+          </app-card>
+        </div>
+      }
+    </div>
+  </div>
+  <!-- customer-section end -->
+  <!-- latest-section start -->
+  <div class="col-xl-5 col-md-6">
+    <div class="card latest-update-card">
+      <div class="card-header">
+        <h5>Latest Activity</h5>
+      </div>
+      <app-scrollbar [customStyle]="'360px'">
+        <div class="card-body">
+          <div class="latest-update-box client">
+            @for (activity of activities; track activity) {
+              <div class="row p-b-20">
+                <div class="col-auto text-end update-meta">
+                  <i class="{{ activity.color }} update-icon ring"></i>
+                </div>
+                <div class="col p-l-5">
+                  <a href="javascript:;">
+                    <h6 class="m-0">{{ activity.title }}</h6>
+                  </a>
+                  <p class="m-b-0">
+                    Lorem ipsum dolor sit amen,
+                    <a href="javascript:;" class="{{ activity.background }}">More</a>
+                  </p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </app-scrollbar>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        @for (card of cards; track card) {
+          <div class="card flat-card {{ card.background }}">
+            <div class="card-body p-0">
+              <div class="row row-table">
+                <div class="col-sm-3 card-body text-center">
+                  <i class="f-28 {{ card.icon }}"></i>
+                </div>
+                <div class="col-sm-9 p-l-15 my-2 m-sm-0">
+                  <h4>{{ card.title }}</h4>
+                  <h6>{{ card.text }}</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <!-- latest-section end -->
+</div>

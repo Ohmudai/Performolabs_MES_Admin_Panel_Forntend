@@ -1,0 +1,78 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="mb-0">Courses</h5>
+    <div class="card-header-right">
+      <a [routerLink]="['/online-course/courses/add']" class="btn btn-primary d-inline-flex align-items-center">
+        <i class="feather icon-plus me-2"></i>
+        <span>Add Course</span>
+      </a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      @for (item of courseView; track item) {
+        <div class="col-sm-6 col-xl-4 col-xxl-3">
+          <app-card hidHeader="false" cardClass="border shadow-none" blockClass="p-2">
+            <div class="position-relative">
+              <img src="{{ item.img }}" alt="img" class="img-fluid w-100" />
+              @if (item.type === 'free') {
+                <div class="position-absolute top-0 end-0 p-2">
+                  <span class="badge text-bg-light text-uppercase">Free</span>
+                </div>
+              }
+            </div>
+            <ul class="list-group list-group-flush my-2">
+              <li class="list-group-item px-0 py-2 bg-transparent">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1 me-2">
+                    <h6 class="mb-1">{{ item.title }}</h6>
+                    <p class="mb-0 f-w-600 d-flex align-items-center">
+                      <i class="feather icon-star-on text-warning me-1"></i>
+                      {{ item.rating }}
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <a href="javascript:" class="avatar avatar-xs btn-link-secondary text-secondary">
+                      <i class="feather icon-edit-2 f-18"></i>
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="list-group-item px-0 py-2 bg-transparent">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1 me-2">
+                    <p class="mb-0">Duration</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <p class="text-muted mb-0">{{ item.duration }}</p>
+                  </div>
+                </div>
+              </li>
+              <li class="list-group-item px-0 py-2 bg-transparent">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1 me-2">
+                    <p class="mb-0">Teacher</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <p class="text-muted mb-0">{{ item.teacher }}</p>
+                  </div>
+                </div>
+              </li>
+              <li class="list-group-item px-0 py-2 bg-transparent">
+                <div class="d-flex align-items-center">
+                  <div class="flex-grow-1 me-2">
+                    <p class="mb-0">Students</p>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <p class="text-muted mb-0">{{ item.students }}</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <button class="btn btn-sm btn-outline-primary mb-2">Read More</button>
+          </app-card>
+        </div>
+      }
+    </div>
+  </div>
+</div>

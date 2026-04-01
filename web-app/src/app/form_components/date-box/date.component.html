@@ -1,0 +1,35 @@
+<!-- <div>
+  <label *ngIf="show_title===true" for="hs-validation-name-error" class="ti-form-label">{{ title }} <span
+      *ngIf="required === 'true'" class="text-red-500"> * </span> </label>
+  <div class="relative">
+    <input type="date" id="hs-validation-name-error" name="hs-validation-name-error" [name]="name" [id]="name"
+      [disabled]="readonly" [placeholder]="title" [class]="input.invalid ? error_class : success_class" [min]="min"
+      [max]="max" [required]="required" aria-describedby="hs-validation-name-error-helper" [ngModel]="value"
+      (ngModelChange)="onInputChange($event)" #input="ngModel">
+
+  </div>
+
+  <div *ngIf="input.touched && input.invalid" class="error-messages">
+    <small *ngIf="input.errors?.['required']">{{ title }} is required.</small>
+    <small *ngIf="input.errors?.['min']">Minimum date {{ min }} .</small>
+    <small *ngIf="input.errors?.['max']">Maximum date {{ max }} .</small>
+  </div>
+</div> -->
+
+<div>
+
+  <h6 class="sub-title" *ngIf="show_title == true">{{ title }}</h6>
+
+  <input type="date" [id]="id" [name]="name" class="form-control" [required]="!isReadonly && required"
+    [ngClass]="{ 'is-invalid': !input.valid && !isReadonly }" [(ngModel)]="value"
+    (ngModelChange)="onInputChange($event)" #input="ngModel" />
+
+  @if (!input.valid && (input.touched ))
+  {
+  <label *ngIf="input.errors?.['required']" id="validation-email-error"
+    class="error jquery-validation-error small form-text invalid-feedback">
+    {{ title }} is required.
+  </label>
+
+  }
+</div>

@@ -1,0 +1,21 @@
+# docker-compose.dev.yml
+version: '3.8'
+
+services:
+  angular-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: yourdockeruser/angular-app:dev
+    container_name: angular-dev-app
+    ports:
+      - '4200:4200'
+    volumes:
+      # Mount source code for hot reload
+      - ./src:/app/src
+      - ./angular.json:/app/angular.json
+      - ./package.json:/app/package.json
+      # Keep node_modules containerized
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development

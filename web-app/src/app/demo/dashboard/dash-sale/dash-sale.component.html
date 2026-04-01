@@ -1,0 +1,111 @@
+<div class="row">
+  <!-- product profit start -->
+  @for (card of cards; track card) {
+    <div class="col-xl-3 col-md-6">
+      @defer (on viewport; prefetch on viewport) {
+        <app-card [hidHeader]="true" cardClass="prod-p-card {{ card.background }}">
+          <div class="row align-items-center m-b-0">
+            <div class="col">
+              <h6 class="m-b-5 text-white">{{ card.title }}</h6>
+              <h3 class="m-b-0 text-white">{{ card.amount }}</h3>
+            </div>
+            <div class="col-auto">
+              <i class="{{ card.icon }} text-white"></i>
+            </div>
+          </div>
+        </app-card>
+      } @placeholder {
+        <app-placeholder-card-1 [height]="95" />
+      }
+    </div>
+  }
+  <!-- product profit end -->
+
+  <!-- account-section start -->
+  <div class="col-xl-7">
+    @defer (on viewport; prefetch on viewport) {
+      <app-annual-recurring-chart />
+    } @placeholder {
+      <app-placeholder-card-1 [height]="450" />
+    }
+  </div>
+  <div class="col-xl-5">
+    @defer (on viewport; prefetch on viewport) {
+      <app-card cardTitle="Feeds" cardClass="feed-card" blockClass="p-0">
+        <app-scrollbar [customStyle]="'385px'">
+          <div class="p-20 pt-0">
+            @for (list of feeds; track list; let last = $last) {
+              <div class="row m-t-5 align-items-center" [ngClass]="{ 'm-b-20': !last }">
+                <div class="col-auto p-r-0">
+                  <i class="feather {{ list.icon }} feed-icon"></i>
+                </div>
+                <div class="col">
+                  <a href="javascript:">
+                    <h6 class="m-b-5">
+                      {{ list.title }}
+                      <span class="text-muted float-end f-14">{{ list.time }}</span>
+                    </h6>
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+        </app-scrollbar>
+      </app-card>
+    } @placeholder {
+      <app-placeholder-card-1 [height]="450" />
+    }
+  </div>
+  <!-- account-section end -->
+
+  <!-- customer-section start -->
+  <div class="col-xl-6 col-md-12">
+    @defer (on viewport; prefetch on viewport) {
+      <app-card cardTitle="New Products" cardClass="table-card" blockClass="pb-0">
+        <app-scrollbar [customStyle]="'325px'">
+          <div class="table-responsive">
+            <table class="table table-hover m-b-0">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Image</th>
+                  <th>Status</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (list of new_product; track list) {
+                  <tr>
+                    <td>{{ list.name }}</td>
+                    <td><img src="{{ list.src }}" alt="product-img" class="img-20" /></td>
+                    <td>
+                      <div>
+                        <label class="badge {{ list.background }}">{{ list.status }}</label>
+                      </div>
+                    </td>
+                    <td>{{ list.price }}</td>
+                    <td>
+                      <a href="javascript:" title="Edit"><i class="icon feather icon-edit f-16 text-c-green"></i></a>
+                      <a href="javascript:" title="Delete"><i class="feather icon-trash-2 ms-3 f-16 text-c-red"></i></a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </app-scrollbar>
+      </app-card>
+    } @placeholder {
+      <app-placeholder-card-1 [height]="410" />
+    }
+  </div>
+  <div class="col-xl-6 col-md-12">
+    @defer (on viewport; prefetch on viewport) {
+      <app-customer-satisfaction />
+    } @placeholder {
+      <app-placeholder-card-1 [height]="410" />
+    }
+  </div>
+  <!-- customer-section end -->
+</div>

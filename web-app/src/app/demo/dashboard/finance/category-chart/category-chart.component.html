@@ -1,0 +1,30 @@
+<div class="card">
+  <div class="card-header border-bottom-0">
+    <h5 class="mb-0">Category</h5>
+    <div class="card-header-right">
+      <div ngbDropdown placement="bottom-right">
+        <a class="avatar avatar-s text-secondary arrow-none" href="javascript:" ngbDropdownToggle>
+          <i class="feather icon-more-horizontal f-18"></i>
+        </a>
+        <div ngbDropdownMenu class="dropdown-menu-end">
+          <a ngbDropdownItem>Today</a>
+          <a ngbDropdownItem>Weekly</a>
+          <a ngbDropdownItem>Monthly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="chart">
+      <apx-chart
+        [chart]="chartOptions.chart"
+        [dataLabels]="chartOptions.dataLabels"
+        [series]="chartOptions.series"
+        [colors]="chartOptions.colors"
+        [plotOptions]="chartOptions.plotOptions"
+        [labels]="chartOptions.labels"
+        [legend]="chartOptions.legend"
+      ></apx-chart>
+    </div>
+  </div>
+</div>

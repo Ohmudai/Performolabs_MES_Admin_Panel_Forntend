@@ -1,0 +1,658 @@
+<header id="home">
+  <nav class="navbar navbar-expand-lg default top-nav-collapse">
+    <div class="container">
+      <a class="navbar-brand bg-transparent" [routerLink]="['/']">
+        <img src="assets/images/logo-white.svg" alt="logo" />
+      </a>
+      <button class="navbar-toggler rounded" type="button" (click)="isCollapsed = !isCollapsed" [attr.aria-expanded]="!isCollapsed">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01" [ngbCollapse]="isCollapsed">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-start">
+          <li class="nav-item px-1">
+            <a class="nav-link" [href]="docs_link" target="_blank">Documentation</a>
+          </li>
+          <li class="nav-item px-1">
+            <a class="nav-link" [routerLink]="['/login']" target="_blank">Live Preview</a>
+          </li>
+          <li class="nav-item px-1">
+            <a class="nav-link" [routerLink]="['/basic/alert']" target="_blank">Components</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav mb-2 mb-lg-0 align-items-start">
+          <li class="nav-item">
+            <a href="https://codedthemes.com/item/gradient-able-angular-admin-template/" target="_blank" class="btn btn-success">
+              Get Gradient Able
+              <i class="ti ti-external-link"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-10 text-center">
+        @defer (on viewport; prefetch on viewport) {
+          <h1 class="text-white title mb-4 animate__animated animate__delay-1s animate__fadeInUp">
+            Explore One of the
+            <strong style="background-image: url('assets/images/landing/img-title-line-white.svg')">Featured Dashboard</strong>
+            Template in CodedThemes
+          </h1>
+          <div class="row justify-content-center animate__animated animate__delay-2s animate__fadeInUp">
+            <div class="col-md-8">
+              <p class="text-white text-opacity-75 f-16 mb-0">
+                Gradient Able is the one of the Featured admin dashboard template in CodedThemes.
+              </p>
+            </div>
+          </div>
+          <div class="my-4 my-sm-5 animate__animated animate__delay-3s animate__fadeInUp">
+            <a [routerLink]="['/basic/alert']" target="_blank" class="btn btn-outline-light me-2 btn-explore">Explore Components</a>
+            <a [routerLink]="['/login']" target="_blank" class="btn btn-light-primary live-btn">Live Preview</a>
+          </div>
+          <div class="mt-4 mt-sm-5 animate__animated animate__delay-3s animate__fadeInUp">
+            <img src="assets/images/landing/img-header-main.png" alt="images" class="img-fluid img-header" />
+          </div>
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+    </div>
+  </div>
+</header>
+<section>
+  <div class="container overflow-hidden">
+    <div class="row title justify-content-center text-center">
+      <div class="col-lg-6 col-md-10">
+        <h2>
+          Why
+          <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Gradient Able?</strong>
+        </h2>
+        <p class="mb-0">Made using Angular framework with high end flexible code and well structured documentation helper file.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      @for (feature of features; track feature; let i = $index) {
+        <div class="col-lg-4 col-md-6">
+          @defer (on viewport; prefetch on viewport) {
+            <div class="d-flex animate__animated animate__delay-{{ i + 1 }}s animate__fadeInUp">
+              <div class="flex-shrink-0">
+                <i [ngClass]="[feature.icon, 'text-primary', 'f-32']"></i>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h3 class="h5">{{ feature.title }}</h3>
+                <p class="text-muted">{{ feature.description }}</p>
+              </div>
+            </div>
+          } @placeholder {
+            <div></div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="pt-0 overflow-hidden">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        @defer (on viewport; prefetch on viewport) {
+          <div class="card bg-dark rounded counter-block mb-0 animate__animated animate__delay-3s animate__fadeInUp">
+            <img src="assets/images/landing/img-counter-bg.svg" alt="img" class="img-fluid img-counter-bg" />
+            <div class="card-body p-4 p-md-5">
+              <div class="row align-items-center">
+                <div class="col-lg-6 my-3">
+                  <span class="h3 text-white mb-3 d-block">High-performance, scalability and durability</span>
+                  <p class="mb-0 text-white text-opacity-50">
+                    Optimized for speed, scalable for any project size, and built to last—Gradient Able delivers exceptional performance and
+                    reliability.
+                  </p>
+                </div>
+                <div class="col-lg-6 my-3">
+                  <div class="row g-3 text-center">
+                    @for (counter of counters; track counter) {
+                      <div class="col-4">
+                        <span class="counter text-white">{{ counter.value }}</span>
+                        <h4 class="f-w-400 mb-0 text-white text-opacity-50">{{ counter.label }}</h4>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-body overflow-hidden">
+  <div class="container">
+    <div class="row title justify-content-center text-center">
+      <div class="col-lg-6 col-md-10">
+        <h2>
+          Our Best
+          <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Layouts</strong>
+        </h2>
+        <p class="mb-0">Choose the best layouts to kickstart your dashboard design.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @defer (on viewport; on timer(3s)) {
+        <div class="col-md-6 col-lg-4 animate__animated animate__delay-1s animate__fadeInUp">
+          <app-best-layout
+            [imageUrl]="'assets/images/landing/Vertical.png'"
+            [linkUrl]="['/dashboard/analytics']"
+            [title]="'Vertical'"
+            [description]="'Default Layout Of Theme'"
+            [reviewLinkUrl]="['/dashboard/analytics']"
+            [externalLink]="false"
+          />
+        </div>
+        <div class="col-md-6 col-lg-4 animate__animated animate__delay-2s animate__fadeInUp">
+          <app-best-layout
+            [imageUrl]="'assets/images/landing/Horizontal.png'"
+            [linkUrl]="['/layout/horizontal']"
+            [title]="'Horizontal'"
+            [description]="'Sidebar Display In Horizontal Mode'"
+            [reviewLinkUrl]="['/layout/horizontal']"
+            [externalLink]="false"
+          />
+        </div>
+        <div class="col-md-6 col-lg-4 animate__animated animate__delay-3s animate__fadeInUp">
+          <app-best-layout
+            [imageUrl]="'assets/images/landing/Collapse.png'"
+            [linkUrl]="['/layout/collapse-menu']"
+            [title]="'Collapse'"
+            [description]="'Sidebar With Display Only Icons'"
+            [reviewLinkUrl]="['/layout/collapse-menu']"
+            [externalLink]="false"
+          />
+        </div>
+        <div class="col-md-6 col-lg-4 animate__animated animate__delay-4s animate__fadeInUp">
+          <app-best-layout
+            [imageUrl]="'assets/images/landing/RTL.png'"
+            [linkUrl]="['/layout/vertical-rtl']"
+            [title]="'RTL'"
+            [description]="'Sidebar Display In RTL Mode'"
+            [reviewLinkUrl]="['/layout/vertical-rtl']"
+            [externalLink]="false"
+          />
+        </div>
+        <div class="col-md-6 col-lg-4 animate__animated animate__delay-5s animate__fadeInUp">
+          <app-best-layout
+            class=""
+            [imageUrl]="'assets/images/landing/Dark_Layout.png'"
+            [linkUrl]="['/layout/dark']"
+            [title]="'Dark Layout'"
+            [description]="'Show Theme In Dark Layout'"
+            [reviewLinkUrl]="['/layout/dark']"
+            [externalLink]="false"
+          />
+        </div>
+        <div class="col-md-6 col-lg-4 animate__animated animate__delay-6s animate__fadeInUp">
+          <app-best-layout
+            class=""
+            [imageUrl]="'assets/images/landing/Box_Layout.png'"
+            [linkUrl]="['/layout/box']"
+            [title]="'Box Layout'"
+            [description]="'Show Theme In Box Layout'"
+            [reviewLinkUrl]="['/layout/box']"
+            [externalLink]="false"
+          />
+        </div>
+      } @placeholder {
+        <div></div>
+      }
+    </div>
+  </div>
+</section>
+<section class="call-to-action">
+  <i class="ti ti-gift sec-gift-icon"></i>
+  <div class="container">
+    <div class="card rounded cta-block mb-0 shadow-none">
+      <div class="card-body">
+        <i class="ti ti-gift gift-icon"></i>
+        <div class="my-2 my-md-4 text-center text-md-start">
+          <div class="row justify-content-center align-items-center">
+            <div class="col-md-7 text-center text-md-start">
+              <div class="title mb-0">
+                <h2 class="h3">
+                  Want
+                  <strong style="background-image: url('assets/images/landing/img-title-line.svg')">trial version</strong>
+                  of
+                  <strong>Gradient Able?</strong>
+                </h2>
+                <p class="mb-3 mb-sm-0">Download free version of Gradient Able before make your purchase decision.</p>
+              </div>
+            </div>
+            <div class="col-md-3 d-flex justify-content-center justify-content-md-end align-items-center">
+              <a
+                class="btn btn-primary px-sm-5"
+                href="https://codedthemes.com/item/gradient-able-angular-free-admin-template/"
+                target="_blank"
+              >
+                Download Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-dark product-section pb-0 overflow-hidden">
+  <div class="container">
+    <div class="row justify-content-center text-center title">
+      @defer (on viewport; prefetch on viewport) {
+        <div class="col-xl-10">
+          <h2 class="text-white section-title mb-0 animate__animated animate__delay-2s animate__fadeInUp">
+            Helpful
+            <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Components</strong>
+          </h2>
+        </div>
+        <div class="col-md-8 col-xl-6 animate__animated animate__delay-4s animate__fadeInUp">
+          <p class="text-white text-opacity-75 mt-lg-4 mt-2 mb-4 mb-md-5">
+            Here are the unique components included in the Gradient Able Angular admin template that come with your purchased theme package.
+          </p>
+        </div>
+      } @placeholder {
+        <div></div>
+      }
+    </div>
+    <div class="row justify-content-center product-cards-block">
+      <div class="col-xl-10">
+        <div class="row justify-content-center text-center gy-sm-4 gy-3">
+          @for (card of productCards; track card; let i = $index) {
+            <div class="col-xl-2 col-md-3 col-6">
+              @defer (on viewport; prefetch on viewport) {
+                <a [routerLink]="card.link" target="_blank" class="card animate__animated animate__delay-{{ i + 1 }}s animate__fadeInUp">
+                  <div class="card-body">
+                    <i [ngClass]="[card.icon, 'text-primary']"></i>
+                    <h6 class="mt-3 mb-0 h6">{{ card.title }}</h6>
+                  </div>
+                </a>
+              } @placeholder {
+                <div></div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-body why-section pb-0 overflow-hidden">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-md-8 col-xl-6 title mb-3">
+        @defer (on viewport; prefetch on viewport) {
+          <h2 class="animate__animated animate__delay-2s animate__fadeInUp">
+            Why Choose
+            <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Gradient Able?</strong>
+          </h2>
+          <p class="mt-lg-4 mt-2 mb-0 animate__animated animate__delay-4s animate__fadeInUp">
+            Gradient Able is a reliable choice for your admin panel needs, offering a wide range of features to easily manage your backend
+            panel.
+          </p>
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="bg-why-block">
+    <div class="container">
+      <div class="position-relative">
+        @defer (on viewport; prefetch on viewport) {
+          <img
+            src="assets/images/landing/img-w-main.png"
+            alt="image"
+            class="img-fluid animate__animated animate__delay-2s animate__fadeInUp"
+          />
+          <img
+            src="assets/images/landing/img-w-1.png"
+            alt="image"
+            class="img-fluid position-absolute top-0 start-0 w-100 animate__animated animate__delay-3s animate__fadeInUp"
+          />
+          <img
+            src="assets/images/landing/img-w-2.png"
+            alt="image"
+            class="img-fluid position-absolute top-0 start-0 w-100 animate__animated animate__delay-4s animate__fadeInUp"
+          />
+          <img
+            src="assets/images/landing/img-w-3.png"
+            alt="image"
+            class="img-fluid position-absolute top-0 start-0 w-100 animate__animated animate__delay-5s animate__fadeInUp"
+          />
+          <img
+            src="assets/images/landing/img-w-4.png"
+            alt="image"
+            class="img-fluid position-absolute top-0 start-0 w-100 animate__animated animate__delay-6s animate__fadeInUp"
+          />
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="bg-dark pb-4 p-md-5">
+    <div class="container">
+      <div class="row justify-content-center g-4 text-white text-opacity-75 why-list">
+        <div class="col-md-auto">
+          @defer (on viewport; prefetch on viewport) {
+            <ul class="list-unstyled animate__animated animate__delay-2s animate__fadeInUp">
+              <li>
+                <p class="mb-0">
+                  <i class="me-1 ti ti-circle-check text-primary"></i>
+                  Auth Method: JWT
+                </p>
+              </li>
+              <li>
+                <p class="mb-0">
+                  <i class="me-1 ti ti-circle-check text-primary"></i>
+                  Google Fonts
+                </p>
+              </li>
+              <li>
+                <p class="mb-0">
+                  <i class="me-1 ti ti-circle-check text-primary"></i>
+                  Time and cost
+                </p>
+              </li>
+            </ul>
+          } @placeholder {
+            <div></div>
+          }
+        </div>
+        <div class="col-md-auto">
+          @defer (on viewport; prefetch on viewport) {
+            <ul class="list-unstyled animate__animated animate__delay-5s animate__fadeInUp">
+              <li>
+                <p class="mb-0">
+                  <i class="me-1 ti ti-circle-check text-primary"></i>
+                  RTL Support
+                </p>
+              </li>
+              <li>
+                <p class="mb-0">
+                  <i class="me-1 ti ti-circle-check text-primary"></i>
+                  Light/Dark, Semi Dark Support
+                </p>
+              </li>
+              <li>
+                <p class="mb-0">
+                  <i class="me-1 ti ti-circle-check text-primary"></i>
+                  Google Fonts
+                </p>
+              </li>
+            </ul>
+          } @placeholder {
+            <div></div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="comminuties-section overflow-hidden">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-md-8 col-xl-6 title">
+        @defer (on viewport; prefetch on viewport) {
+          <h2 class="animate__animated animate__delay-2s animate__fadeInUp section-title">
+            Ready to use
+            <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Pages!</strong>
+          </h2>
+          <p class="mt-lg-4 mt-2 animate__animated animate__delay-4s animate__fadeInUp">
+            Gradient Able admin template includes most common use pages to develop any applications which will ease the developer's efforts.
+          </p>
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row g-3">
+      @for (card of appCards; track card; let i = $index) {
+        <div class="col-lg-3 col-md-6">
+          @defer (on viewport; prefetch on viewport) {
+            <div class="card app-card mb-0 animate__animated animate__delay-{{ i + 1 }}s animate__fadeInUp">
+              <img [src]="card.imgSrc" alt="images" class="img-fluid" />
+              <a [routerLink]="[card.href]" target="_blank" class="overlay">
+                <i [ngClass]="card.icon"></i>
+                <h3 class="h5">{{ card.title }}</h3>
+              </a>
+            </div>
+          } @placeholder {
+            <div></div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="bg-dark">
+  <div class="container">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-md-8 col-xl-6 title">
+          @defer (on viewport; prefetch on viewport) {
+            <h2 class="animate__animated animate__delay-2s animate__fadeInUp section-title text-white mb-3">
+              License
+              <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Pricing</strong>
+            </h2>
+            <p class="mb-4 text-white text-opacity-50">
+              Pricing table help you to understand which type of license you required for your project. If you still have any question
+              please contact us on our support desk.
+            </p>
+          } @placeholder {
+            <div></div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row g-4">
+      @for (plan of pricingPlans; track plan) {
+        <div class="col-md-6 col-xl-3">
+          <div class="price-card h-100 mb-0">
+            @if (plan.isPopular) {
+              <div class="price-label text-white bg-primary">Popular</div>
+            }
+            <h3 class="h4 f-w-400 mb-0 text-white text-opacity-75">{{ plan.title }}</h3>
+            <span class="price text-white">{{ plan.price }}</span>
+            <ul class="list-unstyled text-start text-white text-opacity-50">
+              @for (feature of plan.feature; track feature) {
+                <li class="my-2">
+                  <i class="me-1 ti ti-check text-success"></i>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+            <div class="d-grid">
+              <a [href]="plan.url" target="_blank" [ngClass]="plan.buttonClass" class="btn">
+                {{ plan.buttonLabel }}
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="comminuties-section">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-md-8 col-xl-6 title">
+        @defer (on viewport; prefetch on viewport) {
+          <h2 class="section-title animate__animated animate__delay-2s animate__fadeInUp">
+            What Our
+            <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Client Says!</strong>
+          </h2>
+          <p class="mt-lg-4 mt-2 animate__animated animate__delay-4s animate__fadeInUp">
+            We’re proud of the quality products and great service we offer. But don’t just take our word for it—here’s what our happy
+            clients said
+          </p>
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="row z-2 position-relative">
+    <div class="col-12">
+      <owl-carousel-o [options]="customerReview" class="comminutes-slides">
+        @for (review of reviewers; track review) {
+          <ng-template carouselSlide>
+            <div class="card">
+              <div class="card-body">
+                <div class="quote-icon">
+                  <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="">{{ review.quote }}</p>
+                <div class="text-end">
+                  <p class="my-3 text-primary">- {{ review.quality }}</p>
+                  <div class="d-inline-flex align-items-center">
+                    <div class="flex-shrink-0">
+                      <img [src]="review.image" alt="user image" class="img-radius" style="width: 40px" />
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h6 class="mb-0">{{ review.name }}</h6>
+                      <p class="mb-0 text-muted text-sm">{{ review.role }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        }
+      </owl-carousel-o>
+    </div>
+  </div>
+</section>
+<section class="overflow-hidden">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-md-8 col-xl-6 title">
+        @defer (on viewport; prefetch on viewport) {
+          <h2 class="animate__animated animate__delay-2s animate__fadeInUp">
+            <strong style="background-image: url('assets/images/landing/img-title-line.svg')">Trusted</strong>
+            By
+          </h2>
+          <p class="mt-lg-4 mt-2 animate__animated animate__delay-4s animate__fadeInUp">
+            From Startups to Fortune 500 companies using our Template for their product.
+          </p>
+        } @placeholder {
+          <div></div>
+        }
+      </div>
+      <div class="col-md-12">
+        <div class="row justify-content-center client-block g-lg-4 g-3">
+          @for (client of clients; track client; let i = $index) {
+            @defer (on viewport; prefetch on viewport) {
+              <div class="col-auto animate__animated animate__delay-{{ i + 1 }}s animate__fadeInRight">
+                <img [src]="client.src" [alt]="client.alt" class="img-fluid" />
+              </div>
+            } @placeholder {
+              <div></div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer bg-dark">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 animate__animated animate__delay-1s animate__fadeInRight">
+        <img src="assets/images/logo-white.svg" alt="image" class="img-fluid mb-3" />
+        <p class="mb-4 text-white text-opacity-50">
+          CodedThemes has gained the trust of over 2.5K customers since 2017, thanks to our commitment to delivering high-quality products.
+        </p>
+      </div>
+
+      <div class="col-md-8">
+        <div class="row">
+          <div class="col-6 col-sm-4 animate__animated animate__delay-3s animate__fadeInRight">
+            <h5 class="mb-4 text-white f-16">Help & Support</h5>
+            <ul class="list-unstyled footer-link">
+              <li>
+                <a [href]="docs_link" target="_blank">Documentation</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.com/contact/" target="_blank">Contact</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.support-hub.io/" target="_blank">Support</a>
+              </li>
+              <li>
+                <a href="https://blog.codedthemes.com/" target="_blank">Blog</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-sm-4 animate__animated animate__delay-4s animate__fadeInRight">
+            <h5 class="mb-4 text-white f-16">Store Help</h5>
+            <ul class="list-unstyled footer-link">
+              <li>
+                <a href="https://codedthemes.com/privacy-policy/" target="_blank">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.com/license/" target="_blank">Licenses Term</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.com/affiliate/" target="_blank">Affiliate</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-sm-4 animate__animated animate__delay-2s animate__fadeInRight">
+            <h5 class="mb-4 text-white f-16">Other Products</h5>
+            <ul class="list-unstyled footer-link">
+              <li>
+                <a href="https://codedthemes.com/item/gradient-able-reactjs-admin-dashboard/" target="_blank">Gradient React</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.com/item/gradient-able-admin-template/" target="_blank">Gradient Bootstrap</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.com/item/big-bundle/" target="_blank">Big Bundle</a>
+              </li>
+              <li>
+                <a href="https://codedthemes.com/item/angular-mega-bundle/" target="_blank">Angular Mega Bundle</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col my-1 animate__animated animate__delay-2s animate__fadeInUp">
+          <p class="mb-0 text-white">
+            © Handcrafted by Team
+            <a href="https://codedthemes.com" target="_blank">CodedThemes</a>
+          </p>
+        </div>
+        <div class="col-auto my-1 lh-1">
+          <ul class="list-inline footer-sos-link mb-0">
+            @for (link of socialLinks; track link; let i = $index) {
+              <li class="list-inline-item animate__animated animate__delay-{{ i + 1 }}s animate__fadeInUp">
+                <a [href]="link.href">
+                  <i [class]="link.icon + ' f-18'"></i>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

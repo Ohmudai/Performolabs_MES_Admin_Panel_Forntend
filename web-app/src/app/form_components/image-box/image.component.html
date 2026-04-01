@@ -1,0 +1,29 @@
+<div>
+  <label *ngIf="show_title===true" for="hs-validation-name-error" class="ti-form-label">{{ title }} <span
+      *ngIf="required === 'true'" class="text-red-500"> * </span> </label>
+  <div class="relative">
+
+    <input #fileInput type="file" [name]="name" [id]="id" (change)="onFileChange($event)"
+      [class]="input.invalid ? error_class : success_class" [ngModel]="croppedImage" #input="ngModel"
+      accept="image/*" />
+
+    <div class="p-4">
+
+      <image-cropper *ngIf="imageChangedEvent" [imageChangedEvent]="imageChangedEvent" [aspectRatio]="aspectRatio"
+        [transform]="transform" [resizeToWidth]="resizeToWidth" [maintainAspectRatio]="maintainAspectRatio" format="png"
+        (roundCropper)="roundCropper" [cropperMinHeight]="cropperMinHeight" [resizeToHeight]="resizeToHeight"
+        [cropperMinWidth]="cropperMinWidth" (imageCropped)="onImageCropped($event)"
+        (imageLoaded)="onImageLoaded()"></image-cropper>
+
+      <button (click)="zoomIn()"><mat-icon>zoom_in</mat-icon></button>
+      <button (click)="zoomOut()"><mat-icon>zoom_out</mat-icon></button>
+
+      <img *ngIf="!imageChangedEvent" [src]="croppedImage" alt="">
+
+    </div>
+  </div>
+
+  <div *ngIf="input.touched && input.invalid" class="error-messages">
+    <small *ngIf="input.errors?.['required']">{{ title }} is required.</small>
+  </div>
+</div>
