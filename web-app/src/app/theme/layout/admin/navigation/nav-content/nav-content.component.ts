@@ -24,7 +24,7 @@ export class NavContentComponent implements OnInit, AfterViewInit {
   authenticationService = inject(AuthenticationService);
 
   // version
-  title = 'Demo application for version numbering';
+  title = 'Demo application for version numberingdasdcasd';
   currentApplicationVersion = environment.appVersion;
 
   // public pops

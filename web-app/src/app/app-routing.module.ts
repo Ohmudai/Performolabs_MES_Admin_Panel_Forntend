@@ -13,7 +13,6 @@ const routes: Routes = [
     path: '',
     component: GuestComponent,
     children: [
-      { path: '', redirectTo: '', pathMatch: 'full' },
       // {
       //   path: '',
       //   loadComponent: () => import('./demo/pages/landing/landing.component').then((c) => c.LandingComponent)
@@ -61,7 +60,7 @@ const routes: Routes = [
     ]
   },
   {
-    path: '',
+    path: 'admin',
     component: AdminComponent,
     canActivateChild: [AuthGuardChild],
     children: [

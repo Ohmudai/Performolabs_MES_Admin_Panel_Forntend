@@ -1,1 +1,92 @@
-<p>add works!</p>
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Company" [customHeader]="true">
+
+      <!-- Header -->
+      <div class="app-card-header">
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <h5 class="mb-0">Add user</h5>
+          <button class="btn btn-primary" (click)="goToList()">List</button>
+        </div>
+      </div>
+
+      <form class="space-y-4" name="companyForm" id="companyForm" #companyForm="ngForm" autocomplete="off">
+
+        <!-- Row 1 -->
+        <div class="row">
+          <div class="col-md-4">
+            <pl-text name="name" id="name" title="Company Name" required="true" >
+            </pl-text>
+          </div>
+
+          <div class="col-md-4">
+            <pl-text name="phone_no" id="phone_no" title="Phone Number" >
+            </pl-text>
+          </div>
+
+          <div class="col-md-4">
+            <pl-text name="address1" id="address1" title="Address 1" required="true" >
+            </pl-text>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="row mt-2">
+          <div class="col-md-4">
+            <pl-text name="address2" id="address2" title="Address 2" >
+            </pl-text>
+          </div>
+
+          <div class="col-md-4">
+            <pl-text name="city" id="city" title="City" required="true" >
+            </pl-text>
+          </div>
+
+          <div class="col-md-4">
+            <pl-text name="state" id="state" title="State" required="true" >
+            </pl-text>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="row mt-2">
+          <div class="col-md-4">
+            <pl-text name="country" id="country" title="Country" required="true">
+            </pl-text>
+          </div>
+
+          <div class="col-md-4">
+            <pl-text name="gst_in" id="gst_in" title="GST IN" required="true">
+            </pl-text>
+          </div>
+
+          <div class="col-md-4">
+            <pl-text name="pan_no" id="pan_no" title="PAN NO" >
+            </pl-text>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="row mt-2">
+          <div class="col-md-4">
+            <pl-select id="status" name="status" title="Status" bindValue="value" bindLabel="name">
+            </pl-select>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Save Button -->
+      <div class="row mt-3">
+        <div class="col-md-12 text-end">
+          <button type="button" class="btn btn-primary" >
+
+          Save
+            
+          </button>
+        </div>
+      </div>
+
+    </app-card>
+  </div>
+</div>

@@ -13,6 +13,7 @@
   (NavCollapse)="this.navCollapsed = !this.navCollapsed"
   (NavCollapsedMob)="navMobClick()"
 />
+
 <div class="pcoded-main-container">
   <div
     class="pcoded-wrapper"
@@ -24,6 +25,7 @@
           <div class="page-wrapper">
             <app-breadcrumb />
             <router-outlet></router-outlet>
+            
           </div>
         </div>
       </div>
@@ -36,4 +38,5 @@
     'navbar-collapsed': navCollapsed
   }"
 />
+
 <app-configuration />

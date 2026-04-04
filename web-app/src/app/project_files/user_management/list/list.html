@@ -19,25 +19,24 @@
                 S.No
                 <i class="feather icon-arrow-up ms-1 text-muted"></i>
               </th>
-              <th>Color</th>
-              <th>Status</th>
+              <th>Email</th>
+              <th>User Name</th>
               <th>Edit</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let color of colorList; let i = index">
+            <tr *ngFor="let item of user; let i = index">
               <td>{{ i + 1 }}</td>
-              <td>{{ color.color_name }}</td>
-              <td>{{ color.status }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.userName }}</td>
               <td>
-                <button class="btn btn-sm" style="border: none; background: transparent; padding: 0" (click)="editColor(color)">
-                  <i class="feather icon-edit-2 text-dark" style="font-size: 1.1rem; font-weight: bold"></i>
+                <button class="btn btn-sm btn-primary" (click)="editUser(item)">
+                  Edit
                 </button>
               </td>
             </tr>
-            <tr *ngIf="!colorList || colorList.length === 0">
-              <td colspan="4" class="text-center text-muted py-4">No data available</td>
-            </tr>
+          
+            
           </tbody>
         </table>
       </div>

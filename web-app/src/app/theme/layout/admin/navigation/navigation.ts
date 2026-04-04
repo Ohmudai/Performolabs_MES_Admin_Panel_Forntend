@@ -43,7 +43,13 @@ export const NavigationItems: NavigationItem[] = [
             id: 'view_user',
             title: 'View Users',
             type: 'item',
-            url: '/users/list'
+            url: '/admin/users/list'
+          },
+          {
+            id: 'add_user',
+            title: 'Add Users',
+            type: 'item',
+            url: '/admin/users/add'
           }
         ]
       }

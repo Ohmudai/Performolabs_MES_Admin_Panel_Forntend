@@ -13,6 +13,17 @@ import { HttpService } from 'src/app/theme/shared/service/http.service';
 export class List implements OnInit {
   isLoading: boolean = false;
   userList: any[] = [];
+  user: any[] = [{
+    name: 'John Doe',
+    email: "john.doe@example.com",
+    userName: "johndoe",
+  },
+  {
+    name: 'Jane Smith',
+    email: "jane.smith@example.com",
+    userName: "janesmith",
+  }
+];
 
   constructor(
     private router: Router,
@@ -57,10 +68,11 @@ export class List implements OnInit {
   }
 
   goToAdd() {
-    // this.router.navigate(['/com_md/masters/color/add']);
+    this.router.navigate(['/admin/users/add']);
   }
 
-  editColor(color: any) {
-    // TODO: Navigate to edit page with color ID
+  editUser(userId: any) {
+    // TODO: Navigate to edit page with user ID
+    console.log('Edit user with ID:', userId);
   }
 }
