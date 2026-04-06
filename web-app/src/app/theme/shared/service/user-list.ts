@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-
+import { environment } from 'src/environments/environment';
 export interface User {
   user_id: number;
   username: string;
@@ -22,7 +22,7 @@ interface ApiResponse {
   providedIn: 'root',
 })
 export class UserList {
-  private apiUrl = 'http://127.0.0.1:8000/api/admin/client-user-list/';
+  private apiUrl = `${environment.apiUrl}/api/admin/client-user-list/`;
 
   constructor(private http: HttpClient) {}
 
