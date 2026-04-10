@@ -16,6 +16,8 @@ export class List implements OnInit {
   isLoading: boolean = false;
   users: User[] = [];
   selectedUser:any = {};
+  searchText: string = '';
+filteredUsers: User[] = [];
 
   constructor(
     private router: Router,
@@ -31,6 +33,7 @@ export class List implements OnInit {
     this.userService.getUsers().subscribe({
       next: (data) => {
         this.users = data;
+this.filteredUsers = data;
         this.isLoading = false;
         this.cd.detectChanges();
       },
@@ -72,5 +75,19 @@ export class List implements OnInit {
     this.selectedUser = { ...user };
     this.modalService.open(templateRef, { size: 'lg',centered: true });
   }
+  filterData() {
+  const search = this.searchText.toLowerCase().trim();
+
+  if (!search) {
+    this.filteredUsers = this.users;
+    return;
+  }
+
+  this.filteredUsers = this.users.filter(user =>
+    Object.keys(user).some(key =>
+      String((user as any)[key]).toLowerCase().includes(search)
+    )
+  );
+}
 
 }
