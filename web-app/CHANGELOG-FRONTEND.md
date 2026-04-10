@@ -158,3 +158,14 @@ All Docker deployments to development environment.
 - **Commit**: 174cd034722ac73fded6bb499d61f0654c379e6b
 
 ---
+
+## frontend-dev-2026.04.10.0451 - 2026-04-10 04:53
+- **Branch**: feature/company-management
+- **Environment**: Development
+- **Type**: Regular
+- **Workflow**: #3
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.04.10.0451
+- **Deployed by**: Performolabs
+- **Commit**: 7fd43997c40f60b5268cda0e7209475892cd852f
+
+---
