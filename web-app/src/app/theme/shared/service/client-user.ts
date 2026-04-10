@@ -36,7 +36,8 @@ export class ClientUserService {
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('token');
     return new HttpHeaders({
-      Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`,
+      
     });
   }
 
@@ -60,7 +61,7 @@ export class ClientUserService {
 
   // Add user api
   createUser(payload: any): Observable<any> {
-    return this.http.post(`${this.baseUrl}/client-user`, payload, { headers: this.getHeaders() });
+    return this.http.post(`${this.baseUrl}/client-user/`, payload, { headers: this.getHeaders() });
   }
 
   // Update user api
