@@ -53,7 +53,7 @@ export class AuthenticationService implements OnDestroy {
     const token = this.getToken();
     if (!token) return;
 
-    this.ws = new WebSocket(`${environment.wsUrl}/ws/user/?token=${token}`);
+    this.ws = new WebSocket(`${environment.wsUrl}/ws/user/?admin_token=${token}`);
 
     // this.ws.onopen = () => console.log('WebSocket connected');
 
@@ -128,7 +128,7 @@ export class AuthenticationService implements OnDestroy {
   }
 
   login(email: string, password: string) {
-    return this.http.post<User>(`${environment.apiUrl}/api/user/login/`, { email, password }).pipe(
+    return this.http.post<User>(`${environment.apiUrl}/api/admin/login/`, { email, password }).pipe(
       tap((data: User) => {
         const userDetails = {
           user: {

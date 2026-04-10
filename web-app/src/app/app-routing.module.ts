@@ -65,7 +65,7 @@ const routes: Routes = [
     canActivateChild: [AuthGuardChild],
     children: [
       {
-        path: 'users',
+        path: 'client_users',
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/user_management/user-managment-module').then((m) => m.UserModule),
         data: { roles: [Role.Admin, Role.User] }

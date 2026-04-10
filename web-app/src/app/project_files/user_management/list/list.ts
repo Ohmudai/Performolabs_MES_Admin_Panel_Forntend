@@ -1,9 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
-import { HttpService } from 'src/app/theme/shared/service/http.service';
-import { UserList, User } from 'src/app/theme/shared/service/user-list';
-
+// import { UserList, User } from 'src/app/theme/shared/service/user-list';
+import { ClientUserService, User } from 'src/app/theme/shared/service/client-user';
 @Component({
   selector: 'app-list',
   standalone: true,
@@ -14,49 +13,38 @@ import { UserList, User } from 'src/app/theme/shared/service/user-list';
 export class List implements OnInit {
   isLoading: boolean = false;
   users: User[] = [];
-  user: any[] = [{
-    name: 'John Doe',
-    email: "john.doe@example.com",
-    userName: "johndoe",
-  },
-  {
-    name: 'Jane Smith',
-    email: "jane.smith@example.com",
-    userName: "janesmith",
-  }
-];
 
   constructor(
     private router: Router,
-    private HttpService: HttpService,
     private cd: ChangeDetectorRef,
-    private userService: UserList
+    private userService: ClientUserService
   ) {}
 
   ngOnInit() {
-     this.userService.getUsers().subscribe({
-      next: (data) => {this.users = data
-        console.log('the users are :',this.users);
-      },
-      error: (err) => console.error('Error fetching users', err)
-    });
-    
-  }
+    this.isLoading = true;
 
+    this.userService.getUsers().subscribe({
+      next: (data) => {
+        this.users = data;
+        this.isLoading = false;
+        this.cd.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error fetching users', err);
+        this.isLoading = false;
+      }
+    });
+  }
 
   goToAdd() {
-    this.router.navigate(['/admin/users/add']);
-  
+    this.router.navigate(['/admin/client_users/add']);
   }
 
-  editUser(userId: any) {
-    // TODO: Navigate to edit page with user ID
-    console.log('Edit user with ID:', userId);
+  editUser(user: User) {
+    this.router.navigate(['/admin/client_users/edit', user.user_id]);
   }
-  
 
-  deleteUser(userId: any) {
-    // TODO: Implement user deletion logic
-    console.log('Delete user with ID:', userId);
+  deleteUser(user: User) {
+    console.log('Delete user with ID:', user.user_id);
   }
 }

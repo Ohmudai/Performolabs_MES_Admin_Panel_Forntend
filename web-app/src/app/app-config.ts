@@ -11,5 +11,5 @@ export class GradientConfig {
   static i18n = 'en'; // en, fr, ro, cn
 }
 
-export const DASHBOARD_PATH = 'admin';
+export const DASHBOARD_PATH = 'admin/client_users/list';
 export const DOCS_LINK = 'https://codedthemes.gitbook.io/gradient-able-angular';
