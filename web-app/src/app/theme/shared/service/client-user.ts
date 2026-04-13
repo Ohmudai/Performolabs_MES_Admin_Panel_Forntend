@@ -73,4 +73,8 @@ export class ClientUserService {
   deleteUser(id: any): Observable<any> {
     return this.http.delete(`${this.baseUrl}/client-user/${id}/`, { headers: this.getHeaders() });
   }
+
+  bulkuserDelete(user_ids: any): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/normal-user/bulk-delete/`, { headers: this.getHeaders(), body: { user_ids } });
+}
 }

@@ -189,6 +189,9 @@ export class Add implements OnInit {
     if (!this.formData.email || !this.validateEmail()) return false;
     if (!this.isEditMode && (!this.formData.password || !this.validatePassword())) return false;
     if (!this.formData.tenant_id) return false;
+    if (!this.formData.company_id) return false;
+    if (!this.formData.department_id) return false;
+    if (!this.formData.role_id) return false;
 
     // Check optional fields if they have values
     if (this.formData.phone_number && !this.validatePhone()) return false;
