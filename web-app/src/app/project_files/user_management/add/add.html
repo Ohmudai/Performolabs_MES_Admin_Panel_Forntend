@@ -187,6 +187,7 @@
               class="form-select"
               [class.is-invalid]="formSubmitted && !formData.tenant_id"
               [(ngModel)]="formData.tenant_id"
+              (change)="onTenantChange()"
               required
             >
               <option [ngValue]="null" disabled>Select Tenant</option>
@@ -196,27 +197,55 @@
           </div>
 
           <div class="col-md-3">
-            <label>Company</label>
-            <select name="company_id" class="form-select" [(ngModel)]="formData.company_id">
+            <label>
+              Company
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              name="company_id"
+              class="form-select"
+              [class.is-invalid]="formSubmitted && !formData.company_id"
+              [(ngModel)]="formData.company_id"
+              (change)="onCompanyChange()"
+            >
               <option [ngValue]="null">Select Company</option>
               <option *ngFor="let c of companyList" [value]="c.id">{{ c.name }}</option>
             </select>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_id">Company is required</div>
           </div>
 
           <div class="col-md-3">
-            <label>Department</label>
-            <select name="department_id" class="form-select" [(ngModel)]="formData.department_id">
+            <label>
+              Department
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              name="department_id"
+              class="form-select"
+              [class.is-invalid]="formSubmitted && !formData.department_id"
+              [(ngModel)]="formData.department_id"
+            >
               <option [ngValue]="null">Select Department</option>
               <option *ngFor="let d of departmentList" [value]="d.id">{{ d.name }}</option>
             </select>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.department_id">Department is required</div>
           </div>
 
           <div class="col-md-3">
-            <label>Role</label>
-            <select name="role_id" class="form-select" [(ngModel)]="formData.role_id">
+            <label>
+              Role
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              name="role_id"
+              class="form-select"
+              [class.is-invalid]="formSubmitted && !formData.role_id"
+              [(ngModel)]="formData.role_id"
+            >
               <option [ngValue]="null">Select Role</option>
               <option *ngFor="let r of roleList" [value]="r.id">{{ r.name }}</option>
             </select>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.role_id">Role is required</div>
           </div>
         </div>
       </form>

@@ -12,17 +12,17 @@ const routes: Routes = [
       {
         path: 'analytics',
         loadComponent: () => import('./dash-analytics/dash-analytics.component').then((c) => c.DashAnalyticsComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'sale',
         loadComponent: () => import('./dash-sale/dash-sale.component').then((c) => c.DashSaleComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'finance',
         loadComponent: () => import('./finance/finance.component').then((c) => c.FinanceComponent),
-        data: { roles: [Role.Admin] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

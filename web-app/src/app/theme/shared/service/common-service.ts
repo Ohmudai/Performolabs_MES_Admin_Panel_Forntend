@@ -47,22 +47,35 @@ export class CommonService {
       .pipe(map((res) => res.data));
   }
 
-  getCompanies(): Observable<any[]> {
+  getCompanies(tenantId?: number): Observable<any[]> {
+    let params: any = {};
+
+    if (tenantId) {
+      params.tenant_id = tenantId;
+    }
+
     return this.http
       .get<ApiListResponse>(`${this.baseUrl}/companies/`, {
-        headers: this.getHeaders()
+        headers: this.getHeaders(),
+        params
       })
       .pipe(map((res) => res.data));
   }
 
-  getDepartments(): Observable<any[]> {
+  getDepartments(companyId?: number): Observable<any[]> {
+    let params: any = {};
+
+    if (companyId) {
+      params.company_id = companyId;
+    }
+
     return this.http
       .get<ApiListResponse>(`${this.baseUrl}/departments/`, {
-        headers: this.getHeaders()
+        headers: this.getHeaders(),
+        params
       })
       .pipe(map((res) => res.data));
   }
-
   getRoles(): Observable<any[]> {
     // return this.http.get<any[]>('/api/admin/roles/');
     return this.http

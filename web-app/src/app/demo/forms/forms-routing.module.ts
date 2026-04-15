@@ -12,32 +12,32 @@ const routes: Routes = [
       {
         path: 'basic',
         loadComponent: () => import('./basic-elements/basic-elements.component').then((c) => c.BasicElementsComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'advance',
         loadComponent: () => import('./form-advance/form-advance.component').then((c) => c.FormAdvanceComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'validation',
         loadComponent: () => import('./form-validation/form-validation.component').then((c) => c.FormValidationComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'masking',
         loadComponent: () => import('./form-masking/form-masking.component').then((c) => c.FormMaskingComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'picker',
         loadComponent: () => import('./form-picker/form-picker.component').then((c) => c.FormPickerComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'select',
         loadComponent: () => import('./form-select/form-select.component').then((c) => c.FormSelectComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

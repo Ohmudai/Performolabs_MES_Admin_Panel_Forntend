@@ -12,17 +12,17 @@ const routes: Routes = [
       {
         path: 'create',
         loadComponent: () => import('./ticket-create/ticket-create.component').then((c) => c.TicketCreateComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'list',
         loadComponent: () => import('./ticket-list/ticket-list.component').then((c) => c.TicketListComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'details',
         loadComponent: () => import('./ticket-details/ticket-details.component').then((c) => c.TicketDetailsComponent),
-        data: { roles: [Role.Admin] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

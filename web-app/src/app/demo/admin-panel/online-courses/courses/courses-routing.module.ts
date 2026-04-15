@@ -12,7 +12,7 @@ const routes: Routes = [
       {
         path: 'view',
         loadComponent: () => import('./courses-view/courses-view.component').then((c) => c.CoursesViewComponent),
-        data: { role: [Role.Admin, Role.User] }
+        data: { role: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'add',

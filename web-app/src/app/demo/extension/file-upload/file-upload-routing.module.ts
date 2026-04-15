@@ -12,12 +12,12 @@ const routes: Routes = [
       {
         path: 'dropzone',
         loadComponent: () => import('./dropzone/dropzone.component').then((c) => c.DropzoneComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'files-dropzone',
         loadComponent: () => import('./files-uploader/files-uploader.component').then((c) => c.FilesUploaderComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

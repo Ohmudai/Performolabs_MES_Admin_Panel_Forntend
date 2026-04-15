@@ -10,17 +10,17 @@ const routes: Routes = [
       {
         path: 'statistic',
         loadComponent: () => import('./widget-statistic/widget-statistic.component').then((c) => c.WidgetStatisticComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'data',
         loadComponent: () => import('./widget-data/widget-data.component').then((c) => c.WidgetDataComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'chart',
         loadComponent: () => import('./widget-chart/widget-chart.component').then((c) => c.WidgetChartComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

@@ -12,12 +12,12 @@ const routes: Routes = [
       {
         path: 'text-editor',
         loadComponent: () => import('./text-editor/text-editor.component').then((c) => c.TextEditorComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'quill-editor',
         loadComponent: () => import('./quill-editor/quill-editor.component').then((c) => c.QuillEditorComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

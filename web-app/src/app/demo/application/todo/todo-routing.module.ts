@@ -12,7 +12,7 @@ const routes: Routes = [
       {
         path: 'basic',
         loadComponent: () => import('./todo-list/todo-list.component').then((c) => c.TodoListComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

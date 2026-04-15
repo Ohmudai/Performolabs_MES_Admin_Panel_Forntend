@@ -26,11 +26,11 @@ export interface NavigationItem {
 
 export const NavigationItems: NavigationItem[] = [
   {
-    id: 'tenant_management_group',
-    title: 'Tenant Details',
+    id: 'company_management_group',
+    title: 'Company Details',
     type: 'group',
     icon: 'feather icon-settings',
-    role: [Role.Admin, Role.User],
+    role: [Role.Admin, Role.SuperAdmin],
     isMainParent: true,
 
     children: [
@@ -39,7 +39,7 @@ export const NavigationItems: NavigationItem[] = [
         title: 'Company Details',
         type: 'collapse',
         icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.User],
+        role: [Role.Admin, Role.SuperAdmin],
         children: [
           {
             id: 'tenant_view_user',
@@ -68,7 +68,7 @@ export const NavigationItems: NavigationItem[] = [
     title: 'Client Users',
     type: 'group',
     icon: 'feather icon-settings',
-    role: [Role.Admin, Role.User],
+    role: [Role.Admin, Role.SuperAdmin],
     isMainParent: true,
     children: [
       {
@@ -76,7 +76,7 @@ export const NavigationItems: NavigationItem[] = [
         title: 'User Management',
         type: 'collapse',
         icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.User],
+        role: [Role.Admin, Role.SuperAdmin],
         children: [
           {
             id: 'client_view_user',
@@ -99,79 +99,79 @@ export const NavigationItems: NavigationItem[] = [
         ]
       }
     ]
-  },
-  {
-    id: 'client_admin_management_group',
-    title: 'Client Admins',
-    type: 'group',
-    icon: 'feather icon-settings',
-    role: [Role.Admin, Role.User],
-    isMainParent: true,
-    children: [
-      {
-        id: 'client_admin_user_management',
-        title: 'User Management',
-        type: 'collapse',
-        icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.User],
-        children: [
-          {
-            id: 'client_admin_view_user',
-            title: 'View Users',
-            type: 'item',
-            url: '/client_user/users/list'
-          },
-          {
-            id: 'client_admin_add_user',
-            title: 'Add Users',
-            type: 'item',
-            url: '/client_user/users/add'
-          },
-          {
-            id: 'client_admin_edit_user',
-            title: 'Edit User',
-            type: 'item',
-            url: '/client_user/users/edit/:id'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'admin_panel_user_management_group',
-    title: 'Admin Panel Users',
-    type: 'group',
-    icon: 'feather icon-settings',
-    role: [Role.Admin, Role.User],
-    isMainParent: true,
-    children: [
-      {
-        id: 'admin_panel_user_management',
-        title: 'User Management',
-        type: 'collapse',
-        icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.User],
-        children: [
-          {
-            id: 'admin_panel_view_user',
-            title: 'View Users',
-            type: 'item',
-            url: '/admin/users/list'
-          },
-          {
-            id: 'admin_panel_add_user',
-            title: 'Add Users',
-            type: 'item',
-            url: '/admin/users/add'
-          },
-          {
-            id: 'admin_panel_edit_user',
-            title: 'Edit User',
-            type: 'item',
-            url: '/admin/users/edit/:id'
-          }
-        ]
-      }
-    ]
   }
+  // {
+  //   id: 'client_admin_management_group',
+  //   title: 'Client Admins',
+  //   type: 'group',
+  //   icon: 'feather icon-settings',
+  //   role: [Role.Admin, Role.SuperAdmin],
+  //   isMainParent: true,
+  //   children: [
+  //     {
+  //       id: 'client_admin_user_management',
+  //       title: 'User Management',
+  //       type: 'collapse',
+  //       icon: 'feather icon-briefcase',
+  //       role: [Role.Admin, Role.SuperAdmin],
+  //       children: [
+  //         {
+  //           id: 'client_admin_view_user',
+  //           title: 'View Users',
+  //           type: 'item',
+  //           url: '/client_user/users/list'
+  //         },
+  //         {
+  //           id: 'client_admin_add_user',
+  //           title: 'Add Users',
+  //           type: 'item',
+  //           url: '/client_user/users/add'
+  //         },
+  //         {
+  //           id: 'client_admin_edit_user',
+  //           title: 'Edit User',
+  //           type: 'item',
+  //           url: '/client_user/users/edit/:id'
+  //         }
+  //       ]
+  //     }
+  //   ]
+  // },
+  // {
+  //   id: 'admin_panel_user_management_group',
+  //   title: 'Admin Panel Users',
+  //   type: 'group',
+  //   icon: 'feather icon-settings',
+  //   role: [Role.Admin, Role.SuperAdmin],
+  //   isMainParent: true,
+  //   children: [
+  //     {
+  //       id: 'admin_panel_user_management',
+  //       title: 'User Management',
+  //       type: 'collapse',
+  //       icon: 'feather icon-briefcase',
+  //       role: [Role.Admin, Role.SuperAdmin],
+  //       children: [
+  //         {
+  //           id: 'admin_panel_view_user',
+  //           title: 'View Users',
+  //           type: 'item',
+  //           url: '/admin/users/list'
+  //         },
+  //         {
+  //           id: 'admin_panel_add_user',
+  //           title: 'Add Users',
+  //           type: 'item',
+  //           url: '/admin/users/add'
+  //         },
+  //         {
+  //           id: 'admin_panel_edit_user',
+  //           title: 'Edit User',
+  //           type: 'item',
+  //           url: '/admin/users/edit/:id'
+  //         }
+  //       ]
+  //     }
+  //   ]
+  // }
 ];

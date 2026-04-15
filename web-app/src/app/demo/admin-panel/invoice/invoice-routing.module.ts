@@ -12,7 +12,7 @@ const routes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () => import('./invoice-dashboard/invoice-dashboard.component').then((c) => c.InvoiceDashboardComponent),
-        data: { role: [Role.Admin, Role.User] }
+        data: { role: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'create',
@@ -22,12 +22,12 @@ const routes: Routes = [
       {
         path: 'details',
         loadComponent: () => import('./invoice-details/invoice-details.component').then((c) => c.InvoiceDetailsComponent),
-        data: { role: [Role.Admin, Role.User] }
+        data: { role: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'list',
         loadComponent: () => import('./invoice-list/invoice-list.component').then((c) => c.InvoiceListComponent),
-        data: { role: [Role.Admin, Role.User] }
+        data: { role: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'edit',

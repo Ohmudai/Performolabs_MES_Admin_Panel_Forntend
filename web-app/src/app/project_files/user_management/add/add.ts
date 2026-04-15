@@ -6,7 +6,8 @@ import { SelectBoxComponent } from 'src/app/form_components/select-box/select.co
 import { Router, ActivatedRoute } from '@angular/router';
 import { ClientUserService } from 'src/app/theme/shared/service/client-user';
 import { CommonService } from 'src/app/theme/shared/service/common-service';
-
+import { ToastrService } from 'ngx-toastr';
+import { HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-add',
   imports: [SharedModule, FormsModule],
@@ -57,7 +58,8 @@ export class Add implements OnInit {
     private route: ActivatedRoute,
     private clientUserService: ClientUserService,
     private commonService: CommonService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit() {
@@ -74,7 +76,25 @@ export class Add implements OnInit {
       }
     });
   }
+  onTenantChange() {
+    this.formData.company_id = null;
+    this.formData.department_id = null;
 
+    if (!this.formData.tenant_id) return;
+
+    this.commonService.getCompanies(this.formData.tenant_id).subscribe((res) => {
+      this.companyList = res;
+    });
+  }
+  onCompanyChange() {
+    this.formData.department_id = null;
+
+    if (!this.formData.company_id) return;
+
+    this.commonService.getDepartments(this.formData.company_id).subscribe((res) => {
+      this.departmentList = res;
+    });
+  }
   loadDropdowns() {
     this.commonService.getTenants().subscribe((res) => {
       this.tenantList = res;
@@ -187,6 +207,9 @@ export class Add implements OnInit {
     if (!this.formData.email || !this.validateEmail()) return false;
     if (!this.isEditMode && (!this.formData.password || !this.validatePassword())) return false;
     if (!this.formData.tenant_id) return false;
+    if (!this.formData.company_id) return false;
+    if (!this.formData.department_id) return false;
+    if (!this.formData.role_id) return false;
 
     // Check optional fields if they have values
     if (this.formData.phone_number && !this.validatePhone()) return false;
@@ -254,25 +277,38 @@ export class Add implements OnInit {
     this.clientUserService.createUser(cleanData).subscribe({
       next: () => {
         this.goToList();
+        this.toastr.success('User created successfully');
       },
       error: (error) => {
-        console.error('Error creating user:', error);
         // Handle duplicate username/email errors here
-        if (error.error?.message?.includes('username')) {
-          alert('Username already exists');
-        } else if (error.error?.message?.includes('email')) {
-          alert('Email already exists');
-        } else {
-          alert('Error creating user. Please try again.');
+        if (error) {
+          if (error.error.error.includes('username')) {
+            this.toastr.error('Username already exists');
+          } else if (error.error.error.includes('email')) {
+            this.toastr.error('Email already exists');
+          } else {
+            this.toastr.error('Error creating user. Please try again.');
+          }
         }
       }
     });
+  }
+
+  private handleErrorMessage(errorMessage: string) {
+    if (errorMessage.toLowerCase().includes('username')) {
+      this.toastr.warning('Username already exists');
+    } else if (errorMessage.toLowerCase().includes('email')) {
+      this.toastr.warning('Email already exists');
+    } else {
+      this.toastr.error(errorMessage || 'Error creating user. Please try again.');
+    }
   }
 
   updateUser(cleanData: any) {
     this.clientUserService.updateUser(this.userId, cleanData).subscribe({
       next: () => {
         this.goToList();
+        this.toastr.success('User updated successfully');
       },
       error: (error) => {
         console.error('Error updating user:', error);

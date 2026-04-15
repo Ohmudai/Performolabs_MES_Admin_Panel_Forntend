@@ -12,7 +12,7 @@ const routes: Routes = [
       {
         path: 'grid',
         loadComponent: () => import('./gallery-grid/gallery-grid.component').then((c) => c.GalleryGridComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }
