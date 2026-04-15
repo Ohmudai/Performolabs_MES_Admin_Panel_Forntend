@@ -72,6 +72,7 @@ this.filteredUsers = data;
         this.userService.getUsers().subscribe({
         next: (data) => {
           console.log('Updated users after deletion:', data);
+          this.filteredUsers = data;
           this.users = data;      
           this.cd.detectChanges();
           this.toastr.success('User deleted successfully');

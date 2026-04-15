@@ -107,7 +107,8 @@
 <!-- Modal Template deleteAllModal -->
 <ng-template #deleteAllModal let-modal>
   <div class="modal-header border-0 position-relative">
-    <h4 class="modal-title w-100 text-center">Are you sure you want to delete all/selected users?</h4>
+    <h4 class="modal-title w-100 text-center " *ngIf="selectedUsers.length === 0">Are you sure you want to delete all users?</h4>
+    <h4 class="modal-title w-100 text-center " *ngIf="selectedUsers.length > 0">Are you sure you want to delete selected users?</h4>
     <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
   </div>
   <div class="modal-footer border-0 justify-content-center">
