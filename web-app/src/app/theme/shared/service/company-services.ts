@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { User } from './user-list';
 
 export interface Company {
   id: number;
@@ -45,7 +44,7 @@ export class CompanyService {
       .pipe(map((res) => res.data));
   }
 
-  // Get user by id api
+  // Get company by id api
   getCompanyById(id: any): Observable<Company> {
     return this.http
       .get<ApiSingleResponse>(`${this.baseUrl}/companies/${id}`, {
@@ -69,7 +68,4 @@ export class CompanyService {
     return this.http.delete(`${this.baseUrl}/companies/${id}/`, { headers: this.getHeaders() });
   }
 
-  bulkuserDelete(user_ids: any): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/normal-user/bulk-delete/`, { headers: this.getHeaders(), body: { user_ids } });
-}
 }
