@@ -43,22 +43,16 @@ export const NavigationItems: NavigationItem[] = [
         children: [
           {
             id: 'tenant_view_user',
-            title: 'View Users',
+            title: 'View Companies',
             type: 'item',
-            url: '/admin/users/list'
+            url: '/admin/company/list'
           },
           {
             id: 'tenant_add_user',
-            title: 'Add Users',
+            title: 'Add Companies',
             type: 'item',
-            url: '/admin/users/add'
+            url: '/admin/company/add'
           },
-          {
-            id: 'tenant_edit_user',
-            title: 'Edit User',
-            type: 'item',
-            url: '/admin/users/edit/:id' // dynamic route param
-          }
         ]
       }
     ]
