@@ -76,7 +76,25 @@ export class Add implements OnInit {
       }
     });
   }
+  onTenantChange() {
+    this.formData.company_id = null;
+    this.formData.department_id = null;
 
+    if (!this.formData.tenant_id) return;
+
+    this.commonService.getCompanies(this.formData.tenant_id).subscribe((res) => {
+      this.companyList = res;
+    });
+  }
+  onCompanyChange() {
+    this.formData.department_id = null;
+
+    if (!this.formData.company_id) return;
+
+    this.commonService.getDepartments(this.formData.company_id).subscribe((res) => {
+      this.departmentList = res;
+    });
+  }
   loadDropdowns() {
     this.commonService.getTenants().subscribe((res) => {
       this.tenantList = res;
@@ -228,14 +246,11 @@ export class Add implements OnInit {
     if (this.isEditMode && !cleanData.password) {
       delete cleanData.password;
     }
-   
 
     if (this.isEditMode) {
       this.updateUser(cleanData);
-     
     } else {
       this.createUser(cleanData);
-    
     }
   }
 
@@ -262,19 +277,16 @@ export class Add implements OnInit {
     this.clientUserService.createUser(cleanData).subscribe({
       next: () => {
         this.goToList();
-          this.toastr.success('User created successfully');
+        this.toastr.success('User created successfully');
       },
       error: (error) => {
-        
         // Handle duplicate username/email errors here
         if (error) {
-          if(error.error.error.includes('username')) {
+          if (error.error.error.includes('username')) {
             this.toastr.error('Username already exists');
-          }
-          else if(error.error.error.includes('email')) {
+          } else if (error.error.error.includes('email')) {
             this.toastr.error('Email already exists');
-          }
-          else {
+          } else {
             this.toastr.error('Error creating user. Please try again.');
           }
         }
@@ -282,23 +294,21 @@ export class Add implements OnInit {
     });
   }
 
-
-
-private handleErrorMessage(errorMessage: string) {
-  if (errorMessage.toLowerCase().includes('username')) {
-    this.toastr.warning('Username already exists');
-  } else if (errorMessage.toLowerCase().includes('email')) {
-    this.toastr.warning('Email already exists');
-  } else {
-    this.toastr.error(errorMessage || 'Error creating user. Please try again.');
+  private handleErrorMessage(errorMessage: string) {
+    if (errorMessage.toLowerCase().includes('username')) {
+      this.toastr.warning('Username already exists');
+    } else if (errorMessage.toLowerCase().includes('email')) {
+      this.toastr.warning('Email already exists');
+    } else {
+      this.toastr.error(errorMessage || 'Error creating user. Please try again.');
+    }
   }
-}
 
   updateUser(cleanData: any) {
     this.clientUserService.updateUser(this.userId, cleanData).subscribe({
       next: () => {
         this.goToList();
-         this.toastr.success('User updated successfully');
+        this.toastr.success('User updated successfully');
       },
       error: (error) => {
         console.error('Error updating user:', error);

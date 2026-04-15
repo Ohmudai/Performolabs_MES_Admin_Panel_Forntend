@@ -12,17 +12,17 @@ const routes: Routes = [
       {
         path: 'list',
         loadComponent: () => import('./task-list/task-list.component').then((c) => c.TaskListComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'board',
         loadComponent: () => import('./task-board/task-board.component').then((c) => c.TaskBoardComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'detail',
         loadComponent: () => import('./task-detail/task-detail.component').then((c) => c.TaskDetailComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

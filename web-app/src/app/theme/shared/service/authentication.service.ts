@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 
 import { environment } from 'src/environments/environment';
 import { User } from '../_helpers/user';
+import { Role } from '../_helpers/role';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService implements OnDestroy {
@@ -18,32 +19,39 @@ export class AuthenticationService implements OnDestroy {
   private currentUserSignal = signal<User | null>(null);
   private loadingSignal = signal<boolean>(false);
   private sessionInvalidHandled = false;
+
   isLogin: boolean = false;
 
+  private reconnectAttempts = 0;
+  private maxReconnectAttempts = 5;
+
   constructor(private toastr: ToastrService) {
-    const storedUser = localStorage.getItem('currentUser');
-    if (storedUser) {
-      try {
-        const userData = JSON.parse(storedUser);
-        if (userData.token) {
-          this.fetchCurrentUser().subscribe({
-            next: () => {
-              this.isLogin = true;
-              this.sessionInvalidHandled = false;
-              this.connectWebSocket();
-            },
-            error: () => this.logout()
-          });
-        }
-      } catch (error) {
-        console.error('Error parsing stored user data:', error);
-        localStorage.removeItem('currentUser');
-      }
+    const userData = this.getStoredUser();
+
+    if (userData.token) {
+      this.isLogin = true;
+
+      this.fetchCurrentUser().subscribe({
+        next: () => {
+          this.sessionInvalidHandled = false;
+          this.connectWebSocket();
+        },
+        error: () => this.logout()
+      });
+    }
+  }
+
+  private getStoredUser(): any {
+    try {
+      return JSON.parse(localStorage.getItem('currentUser') || '{}');
+    } catch {
+      return {};
     }
   }
 
   handleSessionInvalid(): void {
     if (this.sessionInvalidHandled) return;
+
     this.sessionInvalidHandled = true;
     this.toastr.warning('Your account was logged in somewhere else.', 'Session Ended');
     this.Autologout();
@@ -55,7 +63,9 @@ export class AuthenticationService implements OnDestroy {
 
     this.ws = new WebSocket(`${environment.wsUrl}/ws/user/?admin_token=${token}`);
 
-    // this.ws.onopen = () => console.log('WebSocket connected');
+    this.ws.onopen = () => {
+      this.reconnectAttempts = 0;
+    };
 
     this.ws.onmessage = (event) => {
       try {
@@ -69,8 +79,8 @@ export class AuthenticationService implements OnDestroy {
     };
 
     this.ws.onclose = () => {
-      if (this.isLogin) {
-        console.warn('WebSocket closed, reconnecting in 5s...');
+      if (this.isLogin && this.reconnectAttempts < this.maxReconnectAttempts) {
+        this.reconnectAttempts++;
         setTimeout(() => this.connectWebSocket(), 5000);
       }
     };
@@ -90,27 +100,18 @@ export class AuthenticationService implements OnDestroy {
   }
 
   fetchCurrentUser(): Observable<User> {
-    this.ngZone.run(() => this.loadingSignal.set(true));
+    this.loadingSignal.set(true);
 
-    // this.loadingSignal.set(true);
-    const storedUser = localStorage.getItem('currentUser');
+    const userData = this.getStoredUser();
 
-    if (storedUser) {
-      const user: User = JSON.parse(storedUser);
-      this.ngZone.run(() => {
-        this.currentUserSignal.set(user);
-        this.loadingSignal.set(false);
-      });
-      // this.currentUserSignal.set(user);
-      // this.loadingSignal.set(false);
-      return of(user);
+    if (userData.token) {
+      this.currentUserSignal.set(userData);
+      this.loadingSignal.set(false);
+      return of(userData);
     } else {
-      this.ngZone.run(() => this.loadingSignal.set(false));
+      this.loadingSignal.set(false);
       this.logout();
       return throwError(() => new Error('No user found'));
-      // this.loadingSignal.set(false);
-      // this.logout();
-      // return throwError(() => new Error('No user found'));
     }
   }
 
@@ -123,18 +124,17 @@ export class AuthenticationService implements OnDestroy {
   }
 
   public get currentUserName(): string | null {
-    const currentUser = this.currentUserValue;
-    return currentUser ? currentUser.user.name : 'John Doe';
+    return this.currentUserValue?.user?.name || 'John Doe';
   }
 
   login(email: string, password: string) {
-    return this.http.post<User>(`${environment.apiUrl}/api/user/login/`, { email, password }).pipe(
-      tap((data: User) => {
+    return this.http.post<User>(`${environment.apiUrl}/api/admin/login/`, { email, password }).pipe(
+      switchMap((data: User) => {
         const userDetails = {
           user: {
             id: data.user.id,
             email: data.user.email,
-            role: 'User'
+            role: Role.SuperAdmin
           },
           token: data.token,
           refresh_token: data.refresh_token
@@ -143,21 +143,13 @@ export class AuthenticationService implements OnDestroy {
         localStorage.setItem('currentUser', JSON.stringify(userDetails));
         this.sessionInvalidHandled = false;
 
-        this.fetchCurrentUser().subscribe({
-          next: () => {
+        return this.fetchCurrentUser().pipe(
+          tap(() => {
             this.isLogin = true;
             this.connectWebSocket();
-            setTimeout(() => {
-              this.toastr.success('Login successful!', 'Success');
-            });
-          },
-          error: (error) => {
-            console.error('Error fetching user after login:', error);
-            this.isLogin = true;
-            this.currentUserSignal.set(data);
-            this.connectWebSocket();
-          }
-        });
+            this.toastr.success('Login successful!', 'Success');
+          })
+        );
       })
     );
   }
@@ -170,17 +162,10 @@ export class AuthenticationService implements OnDestroy {
     this.disconnectWebSocket();
     this.sessionInvalidHandled = false;
 
-    this.http.post<any>(`${environment.apiUrl}/api/user/logout/`, {}).subscribe(() => {
-      localStorage.removeItem('currentUser');
-      this.isLogin = false;
-      this.currentUserSignal.set(null);
-      this.loadingSignal.set(false);
-      this.router.navigate(['/login']);
+    this.http.post<any>(`${environment.apiUrl}/api/admin/logout/`, {}).subscribe({
+      error: () => {}
     });
-  }
 
-  Autologout() {
-    this.disconnectWebSocket();
     localStorage.removeItem('currentUser');
     this.isLogin = false;
     this.currentUserSignal.set(null);
@@ -188,57 +173,70 @@ export class AuthenticationService implements OnDestroy {
     this.router.navigate(['/login']);
   }
 
-  // --- REFRESH TOKEN ---
+  Autologout() {
+    this.disconnectWebSocket();
+
+    localStorage.removeItem('currentUser');
+    this.isLogin = false;
+    this.currentUserSignal.set(null);
+    this.loadingSignal.set(false);
+    this.router.navigate(['/login']);
+  }
+
   refreshToken(): Observable<any> {
-    const storedUser: any = localStorage.getItem('currentUser');
-    const userData = JSON.parse(storedUser || '{}');
+    const userData = this.getStoredUser();
 
     if (!userData.refresh_token) {
       return throwError(() => new Error('No refresh token found'));
     }
 
-    return this.http.post<any>(`${environment.apiUrl}/api/user/refresh-token/`, { refresh_token: userData.refresh_token }).pipe(
-      tap((response) => {
-        if (response.token) userData.token = response.token;
-        if (response.refresh_token) userData.refresh_token = response.refresh_token;
-        localStorage.setItem('currentUser', JSON.stringify(userData));
-      }),
-      catchError((error) => {
-        console.error('Refresh token failed', error);
-        return throwError(() => error);
+    return this.http
+      .post<any>(`${environment.apiUrl}/api/admin/refresh-token/`, {
+        refresh_token: userData.refresh_token
       })
-    );
+      .pipe(
+        tap((response) => {
+          if (response.token) userData.token = response.token;
+          if (response.refresh_token) userData.refresh_token = response.refresh_token;
+
+          localStorage.setItem('currentUser', JSON.stringify(userData));
+        }),
+        catchError((error) => {
+          console.error('Refresh token failed', error);
+          return throwError(() => error);
+        })
+      );
   }
 
   getToken(): string | null {
-    const storedUser = localStorage.getItem('currentUser');
-    if (storedUser) {
-      try {
-        const userData = JSON.parse(storedUser);
-        return userData.token || null;
-      } catch {
-        return null;
-      }
-    }
-    return null;
+    return this.getStoredUser().token || null;
   }
 
-  // --- REGISTER ---
   register(id: string, email: string, password: string, firstName?: string, lastName?: string): Observable<User> {
-    return this.http.post<User[]>(`${environment.apiUrl}/api/account/register`, { id, email, password, firstName, lastName }).pipe(
-      switchMap((response) => {
-        const users: User[] = Array.isArray(response) ? response : [response];
-        const registeredUser = users.find((u: any) => u.email === email);
-
-        if (!registeredUser) throw new Error('Registration successful but user not found in response');
-
-        return this.login(email, password);
-      }),
-      catchError((error) => {
-        console.error('Registration error:', error);
-        throw error;
+    return this.http
+      .post<User[]>(`${environment.apiUrl}/api/account/register`, {
+        id,
+        email,
+        password,
+        firstName,
+        lastName
       })
-    );
+      .pipe(
+        switchMap((response) => {
+          const users: User[] = Array.isArray(response) ? response : [response];
+          const registeredUser = users.find((u: any) => u.email === email);
+
+          if (!registeredUser) {
+            throw new Error('Registration successful but user not found');
+          }
+
+          return this.login(email, password);
+        }),
+        catchError((error) => {
+          console.error('Registration error:', error);
+          throw error;
+        })
+      );
   }
 
   ngOnDestroy(): void {

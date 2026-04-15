@@ -12,17 +12,17 @@ const routes: Routes = [
       {
         path: 'basic',
         loadComponent: () => import('./invoice-basic/invoice-basic.component').then((c) => c.InvoiceBasicComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'summary',
         loadComponent: () => import('./invoice-summary/invoice-summary.component').then((c) => c.InvoiceSummaryComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'list',
         loadComponent: () => import('./invoice-list/invoice-list.component').then((c) => c.InvoiceListComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

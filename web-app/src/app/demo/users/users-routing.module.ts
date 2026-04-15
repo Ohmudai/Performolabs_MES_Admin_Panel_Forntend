@@ -12,17 +12,17 @@ const routes: Routes = [
       {
         path: 'profile',
         loadComponent: () => import('./user-profile/user-profile.component').then((c) => c.UserProfileComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'card',
         loadComponent: () => import('./users-card/users-card.component').then((c) => c.UsersCardComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'list',
         loadComponent: () => import('./users-list/users-list.component').then((c) => c.UsersListComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

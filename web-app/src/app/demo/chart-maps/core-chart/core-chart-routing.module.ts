@@ -12,17 +12,17 @@ const routes: Routes = [
       {
         path: 'apex',
         loadComponent: () => import('./crt-apex/crt-apex.component').then((m) => m.ApexChartComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'chart-js',
         loadComponent: () => import('./crt-chart-js/crt-chart-js.component').then((c) => c.CrtChartJsComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'peity',
         loadComponent: () => import('./crt-peity/crt-peity.component').then((c) => c.CrtPeityComponent),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

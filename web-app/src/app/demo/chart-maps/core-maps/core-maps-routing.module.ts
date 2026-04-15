@@ -12,7 +12,7 @@ const routes: Routes = [
       {
         path: 'google',
         loadChildren: () => import('./google-maps/google-maps.module').then((module) => module.GoogleMapsModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   }

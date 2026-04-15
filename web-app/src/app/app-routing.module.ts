@@ -49,7 +49,7 @@ const routes: Routes = [
         path: 'auth',
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./demo/pages/authentication/authentication.module').then((m) => m.AuthenticationModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
 
       {
@@ -68,7 +68,7 @@ const routes: Routes = [
         path: 'client_users',
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/user_management/user-managment-module').then((m) => m.UserModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },
