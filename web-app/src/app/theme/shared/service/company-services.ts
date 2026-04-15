@@ -6,6 +6,18 @@ import { environment } from 'src/environments/environment';
 export interface Company {
   id: number;
   name: string;
+  company_type: string;
+  address: string;
+  email: string;
+  website: string;
+  registration_number: string;
+  code: string;
+  phone: string;
+  tax_id: string;
+  tenant_id: number;
+  created_at: string;
+  updated_at: string | null;
+  deleted_at: string | null;
 }
 
 interface ApiListResponse {
