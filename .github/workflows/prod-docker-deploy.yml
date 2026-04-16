@@ -34,7 +34,7 @@ env:
   DOCKER_IMAGE_NAME: admin-prod-mes-frontend
   CONTAINER_NAME: admin-prod-mes-frontend-app
   NETWORK_NAME: admin-prod-frontend-network
-  DOMAIN_URL: https://admin.mes.performolabs.in
+  DOMAIN_URL: https://admin.mes.performolabs.com
   APP_DIR: web-app
 
 jobs:
