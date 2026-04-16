@@ -52,12 +52,6 @@ export const NavigationItems: NavigationItem[] = [
             title: 'Add Users',
             type: 'item',
             url: '/admin/users/add'
-          },
-          {
-            id: 'tenant_edit_user',
-            title: 'Edit User',
-            type: 'item',
-            url: '/admin/users/edit/:id' // dynamic route param
           }
         ]
       }
