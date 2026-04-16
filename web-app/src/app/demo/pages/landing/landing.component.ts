@@ -88,7 +88,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     {
       icon: 'ti ti-dashboard',
       title: 'Made for Performance',
-      description: 'Speed, Easy to customize, Flexible to use are 3 top most key factors for Gradient Able Admin Template.',
+      description: '',
       delay: '0.4s'
     },
     {

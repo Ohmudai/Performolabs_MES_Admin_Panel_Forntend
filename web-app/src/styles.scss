@@ -2,7 +2,7 @@
 
 /**======================================================================
 =========================================================================
-Template Name: Gradient Able Admin Template
+Template Name: mes Admin Template
 Author: Codedscss/themes
 supports: https://codedscss/themes.com/submit-ticket/
 File: style.css
@@ -32,8 +32,6 @@ File: style.css
 @import 'scss/settings/custom-variables';
 @import 'scss/settings/theme-variables';
 
-
-
 // bootstrap
 @import 'node_modules/bootstrap/scss/mixins';
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
@@ -46,8 +44,6 @@ File: style.css
 body.gradient-ltr {
   @import 'node_modules/bootstrap/scss/utilities';
   @import 'node_modules/bootstrap/scss/utilities/api';
-
-
 }
 
 // ng module
@@ -101,10 +97,8 @@ body.gradient-rtl {
 
 @import 'scss/layout-dark';
 
-
-@import "ag-grid-community/styles/ag-grid.css";
-@import "ag-grid-community/styles/ag-theme-alpine.css";
-
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-alpine.css';
 
 /* Example override */
 .form-control {
