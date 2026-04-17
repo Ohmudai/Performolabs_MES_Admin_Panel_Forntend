@@ -1,0 +1,439 @@
+name: Web Prod Docker Deploy Frontend
+
+on:
+  workflow_dispatch:
+    inputs:
+      dev_branch:
+        description: "Dev Branch to deploy from"
+        required: true
+        default: "dev-frontend"
+      main_branch:
+        description: "Main development branch"
+        required: true
+        default: "main"
+      reroll:
+        description: "Redeploy without merging?"
+        required: true
+        default: false
+        type: boolean
+      rollback_version:
+        description: "Optional: Rollback to specific Docker image tag. Leave empty for normal deployment."
+        required: false
+        default: ""
+      health_check_strict:
+        description: "Make health check strict (fail workflow if endpoint down)?"
+        required: true
+        default: false
+        type: boolean
+      image_tag:
+        description: "Docker image tag (defaults to timestamp)"
+        required: false
+        default: ""
+
+env:
+  DOCKER_IMAGE_NAME: admin-prod-mes-frontend
+  CONTAINER_NAME: admin-prod-mes-frontend-app
+  NETWORK_NAME: admin-prod-frontend-network
+  DOMAIN_URL: https://admin.mes.performolabs.com
+  APP_DIR: web-app
+
+jobs:
+  build-docker-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      image_tag: ${{ steps.version.outputs.image_tag }}
+      rollback_mode: ${{ env.ROLLBACK_MODE }}
+
+    steps:
+      - name: Configure Git user
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Determine deployment mode
+        id: mode
+        run: |
+          if [ -n "${{ github.event.inputs.rollback_version }}" ]; then
+            echo "ROLLBACK_MODE=true" >> $GITHUB_ENV
+            echo "mode=rollback" >> $GITHUB_OUTPUT
+            echo "Rollback mode: ${{ github.event.inputs.rollback_version }}"
+          else
+            echo "ROLLBACK_MODE=false" >> $GITHUB_ENV
+            echo "mode=normal" >> $GITHUB_OUTPUT
+            echo "Normal mode"
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.main_branch }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Merge source branch (normal mode only)
+      - name: Merge Source Branch
+        if: env.ROLLBACK_MODE == 'false' && github.event.inputs.reroll == 'false'
+        run: |
+          git fetch origin ${{ github.event.inputs.main_branch }}
+          git checkout -B ${{ github.event.inputs.main_branch }} origin/${{ github.event.inputs.main_branch }}
+          git fetch origin ${{ github.event.inputs.dev_branch }}
+
+          if git merge-base --is-ancestor origin/${{ github.event.inputs.dev_branch }} HEAD; then
+            echo "Already merged"
+          else
+            git merge origin/${{ github.event.inputs.dev_branch }} --no-ff -m "Merge ${{ github.event.inputs.dev_branch }} → ${{ github.event.inputs.main_branch }} | Workflow #${{ github.run_number }}"
+            git push origin ${{ github.event.inputs.main_branch }}
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Registry
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Generate version tags
+        id: version
+        run: |
+          if [ "${{ github.event.inputs.image_tag }}" != "" ]; then
+            IMAGE_TAG="${{ github.event.inputs.image_tag }}"
+          else
+            IMAGE_TAG="frontend-dev-$(date +'%Y.%m.%d.%H%M')"
+          fi
+
+          UNIFIED_TIMESTAMP=$(date +'%Y%m%d%H%M%S')
+
+          if [ "${{ env.ROLLBACK_MODE }}" = "true" ]; then
+            # For rollback, use the rollback version as tag
+            IMAGE_TAG="${{ github.event.inputs.rollback_version }}"
+            VERSION_INFO="rollback-$IMAGE_TAG-$UNIFIED_TIMESTAMP"
+          else
+            VERSION_INFO="$IMAGE_TAG"
+          fi
+
+          echo "image_tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
+          echo "version=$VERSION_INFO" >> $GITHUB_OUTPUT
+          echo "timestamp=$UNIFIED_TIMESTAMP" >> $GITHUB_OUTPUT
+          echo "deploy_tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Build Angular and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: web-app
+          file: web-app/Dockerfile.prod
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:${{ steps.version.outputs.image_tag }}
+            ${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:prod-latest
+          labels: |
+            version=${{ steps.version.outputs.image_tag }}
+            build-date=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+            commit-sha=${{ github.sha }}
+            environment=development
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            CONFIGURATION=development
+
+      - name: Create changelog (normal mode only)
+        if: env.ROLLBACK_MODE == 'false'
+        run: |
+          git checkout ${{ github.event.inputs.main_branch }}
+          git pull origin ${{ github.event.inputs.main_branch }}
+
+          # Determine changelog location
+          if [ -f "${{ env.APP_DIR }}/CHANGELOG-PROD.md" ]; then
+            CHANGELOG_PATH="${{ env.APP_DIR }}/CHANGELOG-PROD.md"
+          elif [ -f "CHANGELOG-PROD.md" ]; then
+            CHANGELOG_PATH="CHANGELOG-PROD.md"
+          else
+            # Default to web-app directory if no changelog exists
+            CHANGELOG_PATH="${{ env.APP_DIR }}/CHANGELOG-PROD.md"
+            mkdir -p ${{ env.APP_DIR }}
+            echo "# Angular Frontend Docker Deployment Changelog" > $CHANGELOG_PATH
+            echo "" >> $CHANGELOG_PATH
+            echo "All Docker deployments to development environment." >> $CHANGELOG_PATH
+            echo "" >> $CHANGELOG_PATH
+            echo "=========================================" >> $CHANGELOG_PATH
+            echo "" >> $CHANGELOG_PATH
+          fi
+
+          DEPLOY_TYPE="Regular"
+          if [ "${{ github.event.inputs.reroll }}" = "true" ]; then
+            DEPLOY_TYPE="Reroll"
+          fi
+
+          {
+            echo ""
+            echo "## ${{ steps.version.outputs.image_tag }} - $(date +'%Y-%m-%d %H:%M')"
+            echo "- **Branch**: ${{ github.event.inputs.dev_branch }}"
+            echo "- **Environment**: Development"
+            echo "- **Type**: $DEPLOY_TYPE"
+            echo "- **Workflow**: #${{ github.run_number }}"
+            echo "- **Docker Image**: ${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:${{ steps.version.outputs.image_tag }}"
+            echo "- **Deployed by**: ${{ github.actor }}"
+            echo "- **Commit**: ${{ github.sha }}"
+            echo ""
+            echo "---"
+          } > /tmp/changelog-entry.md
+
+          # Use CHANGELOG_PATH variable
+          cat $CHANGELOG_PATH /tmp/changelog-entry.md > /tmp/combined.md
+          mv /tmp/combined.md $CHANGELOG_PATH
+          git add $CHANGELOG_PATH
+
+          git commit -m "Update CHANGELOG: ${{ steps.version.outputs.image_tag }} frontend deployment"
+          git push origin ${{ github.event.inputs.main_branch }}
+
+  deploy-docker-container:
+    needs: build-docker-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Pre-flight DigitalOcean server check
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USERNAME }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          port: 22
+          script: |
+            echo "=== Pre-flight Server Check ==="
+            echo "Host: $(hostname)"
+            echo "Date: $(date)"
+
+            echo "Checking Docker installation..."
+            if ! command -v docker &> /dev/null; then
+              echo "Installing Docker..."
+              curl -fsSL https://get.docker.com -o get-docker.sh
+              sudo sh get-docker.sh
+              sudo usermod -aG docker $USER
+            else
+              echo "Docker version: $(docker --version)"
+            fi
+
+            echo "Checking disk space..."
+            df -h /
+
+            echo "Checking memory..."
+            free -h
+
+            echo "Checking existing containers..."
+            docker ps -a --filter "name=${{ env.CONTAINER_NAME }}" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+      - name: Deploy to DigitalOcean
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USERNAME }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          port: 22
+          script: |
+            set -e
+
+            echo "=== Starting Angular Frontend Deployment to DigitalOcean ==="
+
+            # Login to Docker registry
+            echo "Logging into Docker registry..."
+            echo "${{ secrets.DOCKER_TOKEN }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+            # Set variables
+            DOCKER_ORG_NAME="${{ secrets.DOCKER_ORG_NAME }}"
+            IMAGE_TAG="${{ needs.build-docker-image.outputs.image_tag }}"
+            IMAGE_NAME="$DOCKER_ORG_NAME/${{ env.DOCKER_IMAGE_NAME }}:$IMAGE_TAG"
+            CONTAINER_NAME="${{ env.CONTAINER_NAME }}"
+
+            echo "Pulling Docker image: $IMAGE_NAME"
+            docker pull $IMAGE_NAME
+
+            # Stop and remove old container
+            echo "Stopping and removing old container..."
+            docker stop $CONTAINER_NAME 2>/dev/null || true
+            docker rm $CONTAINER_NAME 2>/dev/null || true
+
+            # Remove old images to save space
+            echo "Cleaning up old images..."
+            docker image prune -af --filter "until=72h" 2>/dev/null || true
+
+            # Create directories for nginx cache/logs if needed
+            echo "Creating directories for nginx..."
+            sudo mkdir -p /var/docker/mes-dev-frontend/{nginx-cache,nginx-logs}
+            sudo chown -R 1000:1000 /var/docker/mes-dev-frontend 2>/dev/null || true
+
+            # Deploy new container
+            echo "Starting new Angular container on port 8095..."
+
+            docker run -d \
+              --name $CONTAINER_NAME \
+              --restart unless-stopped \
+              -p 8095:80 \
+              -v /var/docker/mes-dev-frontend/nginx-cache:/var/cache/nginx \
+              -v /var/docker/mes-dev-frontend/nginx-logs:/var/log/nginx \
+              -e ENVIRONMENT="development" \
+              $IMAGE_NAME
+
+            echo "Container started successfully on port 8095!"
+
+            # Verify Nginx is running on host
+            echo "Checking host Nginx status..."
+            systemctl status nginx --no-pager | grep "Active:"
+
+            echo ""
+            echo "=== Container Status ==="
+            docker ps --filter "name=$CONTAINER_NAME" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+      - name: Health Check - Strict
+        if: ${{ github.event.inputs.health_check_strict == 'true' }}
+        run: |
+          echo "=== Strict Health Check ==="
+          echo "Testing: ${{ env.DOMAIN_URL }}"
+
+          # Allow time for container to fully start
+          echo "Waiting 15 seconds for container to stabilize..."
+          sleep 15
+
+          MAX_ATTEMPTS=8
+          ATTEMPT_DELAY=5
+
+          for i in $(seq 1 $MAX_ATTEMPTS); do
+            echo "Attempt $i/$MAX_ATTEMPTS..."
+            
+            HTTP_CODE=$(curl -I -s -o /dev/null -w "%{http_code}" --max-time 15 "${{ env.DOMAIN_URL }}" 2>/dev/null || echo "000")
+            
+            if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ]; then
+              echo "Health check PASSED: HTTP $HTTP_CODE"
+              exit 0
+            elif [ "$HTTP_CODE" = "000" ]; then
+              echo "Connection failed (attempt $i)"
+            else
+              echo "Received HTTP $HTTP_CODE (attempt $i)"
+            fi
+            
+            if [ $i -lt $MAX_ATTEMPTS ]; then
+              echo "Waiting $ATTEMPT_DELAY seconds..."
+              sleep $ATTEMPT_DELAY
+            fi
+          done
+
+          echo "Health check FAILED after $MAX_ATTEMPTS attempts"
+
+          # Get container logs for debugging
+          echo ""
+          echo "=== Debugging Container ==="
+          ssh -o StrictHostKeyChecking=no \
+              -i <(echo "${{ secrets.DO_SSH_KEY }}") \
+              ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} \
+              "docker logs ${{ env.CONTAINER_NAME }} --tail 50" || echo "Could not fetch logs"
+
+          echo "Workflow failing due to strict health check"
+          exit 1
+
+      - name: Health Check - Optional
+        if: ${{ github.event.inputs.health_check_strict == 'false' }}
+        continue-on-error: true
+        run: |
+          echo "=== Optional Health Check ==="
+          echo "Testing: ${{ env.DOMAIN_URL }}"
+
+          sleep 10
+
+          MAX_ATTEMPTS=3
+          for i in $(seq 1 $MAX_ATTEMPTS); do
+            echo "Attempt $i/$MAX_ATTEMPTS..."
+            
+            HTTP_CODE=$(curl -I -s -o /dev/null -w "%{http_code}" --max-time 10 "${{ env.DOMAIN_URL }}" 2>/dev/null || echo "000")
+            
+            if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ]; then
+              echo "Health check: Endpoint is responding (HTTP $HTTP_CODE)"
+              exit 0
+            else
+              echo "Connection failed or unexpected response (attempt $i)"
+            fi
+            
+            if [ $i -lt $MAX_ATTEMPTS ]; then
+              sleep 3
+            fi
+          done
+
+          echo "Health check: Could not reach endpoint after $MAX_ATTEMPTS attempts"
+          echo "Note: This is non-blocking. Deployment completed."
+
+      - name: Log Deployment to Google Sheets
+        if: always()
+        run: |
+          COMMIT_SHA="${GITHUB_SHA:0:7}"
+          DEPLOY_STATUS="${{ job.status }}"
+
+          if [ "${{ env.ROLLBACK_MODE }}" = "true" ]; then
+            REMARKS="Rollback to ${{ github.event.inputs.rollback_version }}"
+            VERSION_TAG="${{ github.event.inputs.rollback_version }}"
+          elif [ "${{ github.event.inputs.reroll }}" = "true" ]; then
+            REMARKS="Reroll deployment"
+            VERSION_TAG="${{ needs.build-docker-image.outputs.image_tag }}"
+          else
+            REMARKS="Regular deployment"
+            VERSION_TAG="${{ needs.build-docker-image.outputs.image_tag }}"
+          fi
+
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"project\": \"mes-dev-frontend\",
+              \"server\": \"DigitalOcean\",
+              \"environment\": \"Development\",
+              \"buildConfig\": \"docker-angular\",
+              \"fromBranch\": \"${{ github.event.inputs.dev_branch }}\",
+              \"toBranch\": \"${{ github.event.inputs.main_branch }}\",
+              \"commitId\": \"$COMMIT_SHA\",
+              \"pipelineLink\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\",
+              \"versionTag\": \"$VERSION_TAG\",
+              \"dockerImage\": \"${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:$VERSION_TAG\",
+              \"deployedBy\": \"${{ github.actor }}\",
+              \"status\": \"$DEPLOY_STATUS\",
+              \"remarks\": \"$REMARKS - Workflow #${{ github.run_number }} | Health Check: ${{ github.event.inputs.health_check_strict }}\"
+            }" \
+            "${{ secrets.GOOGLE_SHEETS_WEBHOOK_URL }}"
+
+          echo "Deployment logged. Status: $DEPLOY_STATUS"
+
+  cleanup:
+    needs: [build-docker-image, deploy-docker-container]
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deployment Summary
+        run: |
+          echo ""
+          echo "  ANGULAR FRONTEND DEPLOYMENT COMPLETE"
+          echo ""
+          echo "Deployment Details:"
+          if [ "${{ env.ROLLBACK_MODE }}" = "true" ]; then
+            echo "  • Mode: Rollback"
+          else
+            echo "  • Mode: Normal"
+          fi
+          echo "  • Docker Image: ${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:${{ needs.build-docker-image.outputs.image_tag }}"
+          echo "  • Branch: ${{ github.event.inputs.dev_branch }} → ${{ github.event.inputs.main_branch }}"
+          echo "  • Reroll: ${{ github.event.inputs.reroll }}"
+          echo "  • Application Directory: ${{ env.APP_DIR }}"
+          echo ""
+          echo "Server Info (DigitalOcean):"
+          echo "  • Host: ${{ secrets.DO_HOST }}"
+          echo "  • Container: ${{ env.CONTAINER_NAME }}"
+          echo "  • Port: 8095:80 (container) → Host Nginx (80/443)"
+          echo "  • Restart Policy: unless-stopped"
+          echo ""
+          echo "Verification:"
+          echo "  • URL: ${{ env.DOMAIN_URL }}"
+          echo "  • Health Check: ${{ github.event.inputs.health_check_strict == 'true' && 'Strict ✓' || 'Optional' }}"
+          echo ""
+          echo "Changelog: ${{ env.APP_DIR }}/CHANGELOG-PROD.md in ${{ github.event.inputs.main_branch }}"
+          echo ""
+          echo "Rollback Command:"
+          echo "  docker run -d -p 8095:80 ${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:<previous-tag>"
+          echo ""

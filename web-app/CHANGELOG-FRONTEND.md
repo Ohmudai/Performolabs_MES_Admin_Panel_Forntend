@@ -3,9 +3,9 @@
 All Docker deployments to development environment.
 
 =========================================
- 
 
 ## frontend-dev-2026.02.26.0723 - 2026-02-26 07:25
+
 - **Branch**: feature/foundation_models
 - **Environment**: Development
 - **Type**: Reroll
@@ -17,6 +17,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.02.26.0738 - 2026-02-26 07:39
+
 - **Branch**: feature/foundation_models
 - **Environment**: Development
 - **Type**: Reroll
@@ -28,6 +29,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.02.26.0801 - 2026-02-26 08:04
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -39,6 +41,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.02.26.0909 - 2026-02-26 09:13
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -50,6 +53,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.03.0427 - 2026-03-03 04:30
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -61,6 +65,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.05.0451 - 2026-03-05 04:55
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -72,6 +77,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.05.0528 - 2026-03-05 05:32
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -83,6 +89,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.05.0539 - 2026-03-05 05:42
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -94,6 +101,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.05.0546 - 2026-03-05 05:50
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -105,6 +113,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.05.0557 - 2026-03-05 06:01
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -116,6 +125,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.13.0522 - 2026-03-13 05:26
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -127,6 +137,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.03.27.0607 - 2026-03-27 06:11
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -138,6 +149,7 @@ All Docker deployments to development environment.
 ---
 
 ## frontend-dev-2026.04.01.0545 - 2026-04-01 05:46
+
 - **Branch**: feature/feature_name
 - **Environment**: Development
 - **Type**: Reroll
@@ -145,5 +157,75 @@ All Docker deployments to development environment.
 - **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.04.01.0545
 - **Deployed by**: Performolabs
 - **Commit**: 5a9d4eddd15869b25c1c85d5e49c89a6aae493e2
+
+---
+
+## frontend-dev-2026.04.06.1306 - 2026-04-06 13:07
+
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #2
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.04.06.1306
+- **Deployed by**: Performolabs
+- **Commit**: 174cd034722ac73fded6bb499d61f0654c379e6b
+
+---
+
+## frontend-dev-2026.04.10.0451 - 2026-04-10 04:53
+
+- **Branch**: feature/company-management
+- **Environment**: Development
+- **Type**: Regular
+- **Workflow**: #3
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.04.10.0451
+- **Deployed by**: Performolabs
+- **Commit**: 7fd43997c40f60b5268cda0e7209475892cd852f
+
+---
+
+## frontend-dev-2026.04.15.0853 - 2026-04-15 08:54
+
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #4
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.04.15.0853
+- **Deployed by**: Performolabs
+- **Commit**: cff8d496325fba391be710769d2a2113c73f9882
+
+---
+
+## frontend-dev-2026.04.16.0858 - 2026-04-16 09:00
+
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #5
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.04.16.0858
+- **Deployed by**: Performolabs
+- **Commit**: 304f2857ab4e3b6e599411112f7b2ffb644d34cb
+
+---
+
+## frontend-dev-2026.04.16.0934 - 2026-04-16 09:36
+- **Branch**: dev-frontend
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #3
+- **Docker Image**: performolabssolutions/admin-prod-mes-frontend:frontend-dev-2026.04.16.0934
+- **Deployed by**: Performolabs
+- **Commit**: ddb5c8fcebfa3ea28edbd9559089be920767e1e1
+
+---
+
+## frontend-dev-2026.04.16.0946 - 2026-04-16 09:47
+- **Branch**: dev-frontend
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #4
+- **Docker Image**: performolabssolutions/admin-prod-mes-frontend:frontend-dev-2026.04.16.0946
+- **Deployed by**: Performolabs
+- **Commit**: 53f178f2f9c81e0037ca501c56797e713aaa550e
 
 ---

@@ -52,7 +52,7 @@ export const NavigationItems: NavigationItem[] = [
             title: 'Add Companies',
             type: 'item',
             url: '/admin/company/add'
-          },
+          }
         ]
       }
     ]
