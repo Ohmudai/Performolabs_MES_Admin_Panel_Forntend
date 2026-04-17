@@ -75,6 +75,12 @@ const routes: Routes = [
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/company_management/company-management-module').then((m) => m.CompanyManagementModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'tenant',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () => import('./project_files/tenant_management/tenant-management-module').then((m) => m.TenantManagementModule),
+        data: { roles: [Role.Admin, Role.User] }
       }
     ]
   },

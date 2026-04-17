@@ -80,4 +80,5 @@ export class CompanyService {
     return this.http.delete(`${this.baseUrl}/companies/${id}/`, { headers: this.getHeaders() });
   }
 
+ 
 }

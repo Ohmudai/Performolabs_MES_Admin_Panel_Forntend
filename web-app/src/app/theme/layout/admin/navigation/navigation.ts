@@ -35,7 +35,7 @@ export const NavigationItems: NavigationItem[] = [
 
     children: [
       {
-        id: 'tenant_user_management',
+        id: 'company_management',
         title: 'Company Details',
         type: 'collapse',
         icon: 'feather icon-briefcase',
@@ -84,88 +84,75 @@ export const NavigationItems: NavigationItem[] = [
             type: 'item',
             url: '/admin/client_users/add'
           }
-          // {
-          //   id: 'client_edit_user',
-          //   title: 'Edit User',
-          //   type: 'item',
-          //   url: '/admin/client_users/edit/:id'
-          // }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tenant_management_group',
+    title: 'Tenants Management',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.User],
+    children: [
+      {
+        id: 'tenant_management',
+        title: 'Tenant Details',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.User],
+        children: [
+          {
+            id: 'tenant_view_user',
+            title: 'View Tenants',
+            type: 'item',
+            url: '/admin/tenant/list'
+          },
+          {
+            id: 'tenant_add_user',
+            title: 'Add Tenants',
+            type: 'item',
+            url: '/admin/tenant/add'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'admin_panel_user_management_group',
+    title: 'Admin Panel Users',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.User],
+    isMainParent: true,
+    children: [
+      {
+        id: 'admin_panel_user_management',
+        title: 'User Management',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.User],
+        children: [
+          {
+            id: 'admin_panel_view_user',
+            title: 'View Users',
+            type: 'item',
+            url: '/admin/users/list'
+          },
+          {
+            id: 'admin_panel_add_user',
+            title: 'Add Users',
+            type: 'item',
+            url: '/admin/users/add'
+          },
+          {
+            id: 'admin_panel_edit_user',
+            title: 'Edit User',
+            type: 'item',
+            url: '/admin/users/edit/:id'
+          }
         ]
       }
     ]
   }
-  // {
-  //   id: 'client_admin_management_group',
-  //   title: 'Client Admins',
-  //   type: 'group',
-  //   icon: 'feather icon-settings',
-  //   role: [Role.Admin, Role.SuperAdmin],
-  //   isMainParent: true,
-  //   children: [
-  //     {
-  //       id: 'client_admin_user_management',
-  //       title: 'User Management',
-  //       type: 'collapse',
-  //       icon: 'feather icon-briefcase',
-  //       role: [Role.Admin, Role.SuperAdmin],
-  //       children: [
-  //         {
-  //           id: 'client_admin_view_user',
-  //           title: 'View Users',
-  //           type: 'item',
-  //           url: '/client_user/users/list'
-  //         },
-  //         {
-  //           id: 'client_admin_add_user',
-  //           title: 'Add Users',
-  //           type: 'item',
-  //           url: '/client_user/users/add'
-  //         },
-  //         {
-  //           id: 'client_admin_edit_user',
-  //           title: 'Edit User',
-  //           type: 'item',
-  //           url: '/client_user/users/edit/:id'
-  //         }
-  //       ]
-  //     }
-  //   ]
-  // },
-  // {
-  //   id: 'admin_panel_user_management_group',
-  //   title: 'Admin Panel Users',
-  //   type: 'group',
-  //   icon: 'feather icon-settings',
-  //   role: [Role.Admin, Role.SuperAdmin],
-  //   isMainParent: true,
-  //   children: [
-  //     {
-  //       id: 'admin_panel_user_management',
-  //       title: 'User Management',
-  //       type: 'collapse',
-  //       icon: 'feather icon-briefcase',
-  //       role: [Role.Admin, Role.SuperAdmin],
-  //       children: [
-  //         {
-  //           id: 'admin_panel_view_user',
-  //           title: 'View Users',
-  //           type: 'item',
-  //           url: '/admin/users/list'
-  //         },
-  //         {
-  //           id: 'admin_panel_add_user',
-  //           title: 'Add Users',
-  //           type: 'item',
-  //           url: '/admin/users/add'
-  //         },
-  //         {
-  //           id: 'admin_panel_edit_user',
-  //           title: 'Edit User',
-  //           type: 'item',
-  //           url: '/admin/users/edit/:id'
-  //         }
-  //       ]
-  //     }
-  //   ]
-  // }
 ];
