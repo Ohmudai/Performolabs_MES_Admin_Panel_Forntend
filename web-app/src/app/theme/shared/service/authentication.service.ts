@@ -128,7 +128,7 @@ export class AuthenticationService implements OnDestroy {
   }
 
   login(email: string, password: string) {
-    return this.http.post<User>(`${environment.apiUrl}/api/user/login/`, { email, password }).pipe(
+    return this.http.post<User>(`${environment.apiUrl}/api/login/`, { email, password }).pipe(
       tap((data: User) => {
         const userDetails = {
           user: {

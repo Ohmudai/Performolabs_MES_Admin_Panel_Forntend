@@ -12,6 +12,8 @@ export interface User {
   last_name: string;
   phone_number: string;
   designation: string | null;
+  role_id: number;
+  role__name: string;
 }
 
 interface ApiListResponse {
@@ -77,4 +79,12 @@ export class ClientUserService {
   bulkuserDelete(user_ids: any): Observable<any> {
     return this.http.delete(`${this.baseUrl}/normal-user/bulk-delete/`, { headers: this.getHeaders(), body: { user_ids } });
 }
+
+ //bulk upload user api
+  bulkUploadCompanies(file: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(`${this.baseUrl}/client-user/bulk-upload/`, formData, { headers: this.getHeaders() });
+  }
 }

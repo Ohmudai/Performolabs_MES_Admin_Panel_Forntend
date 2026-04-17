@@ -27,7 +27,7 @@ export interface NavigationItem {
 export const NavigationItems: NavigationItem[] = [
   {
     id: 'tenant_management_group',
-    title: 'Tenant Details',
+    title: 'Company Management',
     type: 'group',
     icon: 'feather icon-settings',
     role: [Role.Admin, Role.User],
@@ -35,7 +35,7 @@ export const NavigationItems: NavigationItem[] = [
 
     children: [
       {
-        id: 'tenant_user_management',
+        id: 'company_management',
         title: 'Company Details',
         type: 'collapse',
         icon: 'feather icon-briefcase',
@@ -84,49 +84,36 @@ export const NavigationItems: NavigationItem[] = [
             type: 'item',
             url: '/admin/client_users/add'
           }
-          // {
-          //   id: 'client_edit_user',
-          //   title: 'Edit User',
-          //   type: 'item',
-          //   url: '/admin/client_users/edit/:id'
-          // }
         ]
       }
     ]
   },
   {
-    id: 'client_admin_management_group',
-    title: 'Client Admins',
+    id: 'tenant_management_group',
+    title: 'Tenants Management',
     type: 'group',
     icon: 'feather icon-settings',
     role: [Role.Admin, Role.User],
-    isMainParent: true,
     children: [
       {
-        id: 'client_admin_user_management',
-        title: 'User Management',
+        id: 'tenant_management',
+        title: 'Tenant Details',
         type: 'collapse',
         icon: 'feather icon-briefcase',
         role: [Role.Admin, Role.User],
         children: [
           {
-            id: 'client_admin_view_user',
-            title: 'View Users',
+            id: 'tenant_view_user',
+            title: 'View Tenants',
             type: 'item',
-            url: '/client_user/users/list'
+            url: '/admin/tenant/list'
           },
           {
-            id: 'client_admin_add_user',
-            title: 'Add Users',
+            id: 'tenant_add_user',
+            title: 'Add Tenants',
             type: 'item',
-            url: '/client_user/users/add'
+            url: '/admin/tenant/add'
           },
-          {
-            id: 'client_admin_edit_user',
-            title: 'Edit User',
-            type: 'item',
-            url: '/client_user/users/edit/:id'
-          }
         ]
       }
     ]

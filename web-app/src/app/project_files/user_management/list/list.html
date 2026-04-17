@@ -2,10 +2,20 @@
   <div class="col-sm-12">
     <app-card cardTitle="Color List" [customHeader]="true">
       <div class="app-card-header">
-        <div class="d-flex align-items-center justify-content-between w-100">
-          <div class="w-50">
-            <label class="form-label" style="font-weight: 500">Search</label>
-            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
+        <div class="d-flex align-items-center justify-content-between gap-col-5 w-100">
+          <div class="d-flex align-items-end gap-3">
+            <!-- Search -->
+            <div class="flex-grow-1">
+              <label class="form-label fw-medium">Search</label>
+              <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
+            </div>
+
+            <!-- Filter Text -->
+            <div class="filter-text" [class.active-filter-text]="isFilterActive"
+            (click)="onFilterByAdmin()"
+            >
+            Filter by Admin
+          </div>
           </div>
           <div class="d-flex justify-content-between w-25">
             <div class="position-relative">
@@ -107,8 +117,8 @@
 <!-- Modal Template deleteAllModal -->
 <ng-template #deleteAllModal let-modal>
   <div class="modal-header border-0 position-relative">
-    <h4 class="modal-title w-100 text-center " *ngIf="selectedUsers.length === 0">Are you sure you want to delete all users?</h4>
-    <h4 class="modal-title w-100 text-center " *ngIf="selectedUsers.length > 0">Are you sure you want to delete selected users?</h4>
+    <h4 class="modal-title w-100 text-center" *ngIf="selectedUsers.length === 0">Are you sure you want to delete all users?</h4>
+    <h4 class="modal-title w-100 text-center" *ngIf="selectedUsers.length > 0">Are you sure you want to delete selected users?</h4>
     <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
   </div>
   <div class="modal-footer border-0 justify-content-center">
