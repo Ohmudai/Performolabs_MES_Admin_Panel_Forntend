@@ -1,0 +1,47 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="User" [customHeader]="true">
+      <div class="app-card-header">
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <h5 class="mb-0">{{ isEditMode ? 'Edit' : 'Add' }} User</h5>
+          <button class="btn btn-primary" (click)="goToList()">List</button>
+        </div>
+      </div>
+
+      <form #companyForm="ngForm" autocomplete="off">
+        <div class="row row-gap-4">
+          <div class="row mt-2">
+            <div class="col-md-4">
+              <label>
+                Tenant Name
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                name="name"
+                class="form-control"
+                [class.is-invalid]="formSubmitted && (!formData.name)"
+                [class.is-valid]="formData.name"
+                [(ngModel)]="formData.name"
+                required
+                autocomplete="off"
+                
+              />
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.name">Company name is required</div>
+            </div>
+            
+          </div>
+
+         
+        </div>
+      </form>
+
+      <div class="row mt-3">
+        <div class="col-md-12 text-end">
+          <button type="button" class="btn btn-primary" (click)="saveTenant()">{{ isEditMode ? 'Update' : 'Save' }}</button>
+          <button type="button" class="btn btn-secondary ms-2" (click)="goToList()">Cancel</button>
+        </div>
+      </div>
+    </app-card>
+  </div>
+</div>
