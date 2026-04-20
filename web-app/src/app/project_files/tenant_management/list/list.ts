@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
 // import { UserList, User } from 'src/app/theme/shared/service/user-list';
 import { ClientUserService, User } from 'src/app/theme/shared/service/client-user';
+import { TenantService } from 'src/app/theme/shared/service/tenant-services';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 @Component({
@@ -14,10 +15,10 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class List implements OnInit {
   isLoading: boolean = false;
-  users: User[] = [];
-  selectedUser:any = {};
+  tenants: any[] = [];
+  selectedTenant:any = {};
   searchText: string = '';
-filteredUsers: User[] = [];
+filteredTenants: any[] = [];
 isDropdownOpen = false;
 selectedFile?: File | null = null;
 fileTypeError:boolean = false;
@@ -37,6 +38,7 @@ fileSizeError = false;
     private router: Router,
     private cd: ChangeDetectorRef,
     private userService: ClientUserService,
+    private tenantService: TenantService,
     private modalService: NgbModal,
      private toastr: ToastrService
   ) {}
@@ -44,192 +46,73 @@ fileSizeError = false;
   ngOnInit() {
     this.isLoading = true;
 
-    this.userService.getUsers().subscribe({
+    this.tenantService.getTenants().subscribe({
       next: (data) => {
-        this.users = data;
-this.filteredUsers = data;
+        this.tenants = data;
+        this.filteredTenants = data;
         this.isLoading = false;
         this.cd.detectChanges();
       },
       error: (err) => {
-        console.error('Error fetching users', err);
+        console.error('Error fetching tenants', err);
         this.isLoading = false;
       }
     });
   }
 
   goToAdd() {
-    this.router.navigate(['/admin/client_users/add']);
+    this.router.navigate(['/admin/tenant/add']);
   }
 
-  editUser(user: User) {
-    this.router.navigate(['/admin/client_users/edit', user.user_id]);
+  editTenant(tenant: any) {
+    this.router.navigate(['/admin/tenant/edit', tenant.id]);
   }
 
-   deleteUser(user: any) {
-     this.userService.deleteUser(user.user_id).subscribe({
-      next: (deletedUser) => {
-        this.userService.getUsers().subscribe({
+   deleteTenant(tenant : any) {
+     this.tenantService.deleteTenant(tenant.id).subscribe({
+      next: (deletedTenant) => {
+        this.tenantService.getTenants().subscribe({
         next: (data) => {
-          console.log('Updated users after deletion:', data);
-          this.filteredUsers = data;
-          this.users = data;      
+          this.filteredTenants = data;
+          this.tenants = data;      
           this.cd.detectChanges();
-          this.toastr.success('User deleted successfully');
+          this.toastr.success('Tenant deleted successfully');
           this.modalService.dismissAll(); 
         },
-        error: (err) => {console.error('Error fetching updated users', err)
-          this.toastr.error('Failed to delete users');}
+        error: (err) => {
+          this.modalService.dismissAll();
+          this.toastr.error(err.error.error);}
       });
+
+    
       
 
+      },
+      error: (err) => { 
+        console.log(err.error) 
+        this.modalService.dismissAll(); 
+        this.toastr.error(err.error.error);
       }
     });
   }
-   openDeleteModal(templateRef: any,user:any) {
-    this.selectedUser = { ...user };
+   openDeleteModal(templateRef: any,tenant:any) {
+    this.selectedTenant = { ...tenant };
     this.modalService.open(templateRef, { size: 'lg',centered: true });
   }
   filterData() {
   const search = this.searchText.toLowerCase().trim();
 
   if (!search) {
-    this.filteredUsers = this.users;
+    this.filteredTenants = this.tenants;
     return;
   }
 
-  this.filteredUsers = this.users.filter(user =>
-    Object.keys(user).some(key =>
-      String((user as any)[key]).toLowerCase().includes(search)
+  this.filteredTenants = this.tenants.filter(tenant =>
+    Object.keys(tenant).some(key =>
+      String((tenant as any)[key]).toLowerCase().includes(search)
     )
   );
 }
-toggleDropdown() {
-  this.isDropdownOpen = !this.isDropdownOpen;
-}
-openBulkUploadModal(templateRef: any) {
-  this.modalService.open(templateRef, { size: 'lg', centered: true }); 
-  this.isDropdownOpen = false; 
-  this.fileTypeError = false;
-  this.selectedFile = null;
-}
-handleFileInput(event: any) {
-  this.selectedFile = event.target.files[0];
-// 2MB file size limit
-  const maxSizeInMB = 2;
-  const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
-  this.fileSizeError = false;
-  this.fileTypeError = false;
-  this.fileError = false;
-  if (!this.selectedFile) {
-    this.fileError = true;
-    return;
-  }
 
-  if (!this.allowedFileTypes.includes(this.selectedFile.type)) {
-    this.fileTypeError = true;
-    
-    return;
-  }
-
-   
-
-  if (this.selectedFile.size > maxSizeInBytes) {
-    this.fileSizeError = true;
-    return;
-  }
-
- 
-}
-submitBulkUpload() {
-  this.isFileSubmitted = true;
-
-  if(this.isFileSubmitted && !this.selectedFile) {
-    this.fileError = true;
-    return;
-  }
-  this.userService.bulkUploadCompanies(this.selectedFile!).subscribe({
-    next: (response:any) => {
-      this.userService.getUsers().subscribe({
-        next: (data) => {
-          this.users = data;
-          this.filteredUsers = data;
-          this.selectedUsers = [];
-          this.cd.detectChanges();
-          this.toastr.success(response.message);
-          this.modalService.dismissAll();
-        },
-        error: (err) => {
-          console.error('Error fetching updated users', err);
-          this.toastr.error('Failed to upload user');
-        }
-      });
-    }
-  });
-}
-
-selectUser(user: any, event: any) {
-  if (event.target.checked) {
-    this.selectedUsers.push(user.user_id);
-  } else {
-    this.selectedUsers = this.selectedUsers.filter(u => u !== user.user_id);
-  }
-
-}
-deleteAllSelectedUser() {
-  if(this.selectedUsers.length === 0) {
-    this.modalService.dismissAll();
-    const allusers_ids = this.users.map(user => user.user_id);
-    this.userService.bulkuserDelete(allusers_ids).subscribe({
-    next: (response) => {
-      this.userService.getUsers().subscribe({
-        next: (data) => {
-          this.users = data;
-          this.filteredUsers = data;
-          this.selectedUsers = [];
-          this.cd.detectChanges();
-          this.toastr.success(response.message);
-          this.modalService.dismissAll();
-        },
-        error: (err) => {
-          console.error('Error fetching updated users', err);
-          this.toastr.error('Failed to delete selected users');
-        }
-      });
-    }
-  })
-    
-  }
-  else{
-    this.userService.bulkuserDelete(this.selectedUsers).subscribe({
-    next: (response) => {
-      this.userService.getUsers().subscribe({
-        next: (data) => {
-          this.users = data;
-          this.filteredUsers = data;
-          this.selectedUsers = [];
-          this.cd.detectChanges();
-          this.toastr.success(response.message);
-          this.modalService.dismissAll();
-        },
-        error: (err) => {
-          console.error('Error fetching updated users', err);
-          this.toastr.error('Failed to delete selected users');
-        }
-      });
-    }
-  })
-  }
-}
-
-openDeleteAllModal(templateRef:any) {
-    this.modalService.open(templateRef, { size: 'lg',centered: true });
-  }
-  downloadSampleFile() {
-  const link = document.createElement('a');
-  link.href = '/assets/files/bulkUploadSample.xlsx'; 
-  link.download = 'bulkUpload_sample.xlsx';
-  link.click();
-}
 
 }
