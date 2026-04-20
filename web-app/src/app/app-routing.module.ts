@@ -80,7 +80,7 @@ const routes: Routes = [
         path: 'tenant',
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/tenant_management/tenant-management-module').then((m) => m.TenantManagementModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },

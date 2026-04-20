@@ -42,13 +42,13 @@ export const NavigationItems: NavigationItem[] = [
         role: [Role.Admin, Role.SuperAdmin],
         children: [
           {
-            id: 'tenant_view_user',
+            id: 'company_view_user',
             title: 'View Companies',
             type: 'item',
             url: '/admin/company/list'
           },
           {
-            id: 'tenant_add_user',
+            id: 'company_add_user',
             title: 'Add Companies',
             type: 'item',
             url: '/admin/company/add'
@@ -93,14 +93,14 @@ export const NavigationItems: NavigationItem[] = [
     title: 'Tenants Management',
     type: 'group',
     icon: 'feather icon-settings',
-    role: [Role.Admin, Role.User],
+    role: [Role.Admin, Role.SuperAdmin],
     children: [
       {
         id: 'tenant_management',
         title: 'Tenant Details',
         type: 'collapse',
         icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.User],
+        role: [Role.Admin, Role.SuperAdmin],
         children: [
           {
             id: 'tenant_view_user',
@@ -123,7 +123,7 @@ export const NavigationItems: NavigationItem[] = [
     title: 'Admin Panel Users',
     type: 'group',
     icon: 'feather icon-settings',
-    role: [Role.Admin, Role.User],
+    role: [Role.Admin, Role.SuperAdmin],
     isMainParent: true,
     children: [
       {
@@ -131,7 +131,7 @@ export const NavigationItems: NavigationItem[] = [
         title: 'User Management',
         type: 'collapse',
         icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.User],
+        role: [Role.Admin, Role.SuperAdmin],
         children: [
           {
             id: 'admin_panel_view_user',
