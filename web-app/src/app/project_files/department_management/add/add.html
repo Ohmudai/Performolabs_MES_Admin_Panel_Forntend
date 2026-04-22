@@ -1,0 +1,156 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="User" [customHeader]="true">
+      <div class="app-card-header">
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <h5 class="mb-0">{{ isEditMode ? 'Edit' : 'Add' }} User</h5>
+          <button class="btn btn-primary" (click)="goToList()">List</button>
+        </div>
+      </div>
+
+      <form #userForm="ngForm" autocomplete="off">
+        <div class="row">
+          <div class="col-md-4">
+            <label>
+              Department Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              name="department_name"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && (!formData.name)"
+              [class.is-valid]="formData.name"
+              [(ngModel)]="formData.name"
+              required
+              autocomplete="off"
+              
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.name">Department name is required</div>
+            <small class="text-muted">3-50 characters, letters, numbers, and underscores only</small>
+          </div>
+
+          <div class="col-md-4">
+            <label>
+              Code
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              name="code"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && (!formData.code)"
+              [class.is-valid]="formData.code"
+              [(ngModel)]="formData.code"
+              required
+              autocomplete="off"
+              
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.code">Code is required</div>
+          </div>
+          <div class="col-md-4">
+            <label>Description</label>
+            <input
+              type="text"
+              name="description"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && !formData.description "
+              [class.is-valid]="formData.description "
+              [(ngModel)]="formData.description"
+              
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.description ">
+              Description must be 2-50 characters and contain only letters and spaces
+            </div>
+          </div>
+
+          
+        </div>
+
+        <div class="row mt-2">
+          
+
+          <div class="col-md-4">
+            <label>Cost Center Code</label>
+            <input
+              type="text"
+              name="cost_center_code"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && !formData.cost_center_code"
+              [class.is-valid]="formData.cost_center_code"
+              [(ngModel)]="formData.cost_center_code"
+              
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.cost_center_code">
+              Cost center code is required
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label>Manager</label>
+            <input
+              type="text"
+              name="manager"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && !formData.manager"
+              [class.is-valid]="formData.manager "
+              [(ngModel)]="formData.manager"
+              
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.manager">
+              Manager is required
+            </div>
+            <small class="text-muted">10-15 digits only</small>
+          </div>
+          <div class="col-md-4">
+            <label>
+              Status
+              <span class="text-danger">*</span>
+            </label>
+            <select name="status_id" class="form-select" [(ngModel)]="formData.is_active" required>
+              <option *ngFor="let s of statusList" [value]="s.value">{{ s.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mt-2">
+          
+          <div class="col-md-3">
+            <label>
+              Tenant
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              name="tenant_id"
+              class="form-select"
+              [class.is-invalid]="formSubmitted && !formData.tenant"
+              [(ngModel)]="formData.tenant"
+              required
+            >
+              <option [ngValue]="null" disabled>Select Tenant</option>
+              <option *ngFor="let t of tenantList" [value]="t.id">{{ t.name }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.tenant">Tenant is required</div>
+          </div>
+           <div class="col-md-3">
+            <label>Company
+              <span class="text-danger">*</span>
+            </label>
+            <select name="company_id" class="form-select" [class.is-invalid]="formSubmitted && !formData.company" [(ngModel)]="formData.company">
+              <option [ngValue]="null">Select Company</option>
+              <option *ngFor="let c of companyList" [value]="c.id">{{ c.name }}</option>
+            </select>
+             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company">Company is required</div>
+          </div>
+        </div>
+      </form>
+
+      <div class="row mt-3">
+        <div class="col-md-12 text-end">
+          <button type="button" class="btn btn-primary" (click)="saveUser()">{{ isEditMode ? 'Update' : 'Save' }}</button>
+          <button type="button" class="btn btn-secondary ms-2" (click)="goToList()">Cancel</button>
+        </div>
+      </div>
+    </app-card>
+  </div>
+</div>

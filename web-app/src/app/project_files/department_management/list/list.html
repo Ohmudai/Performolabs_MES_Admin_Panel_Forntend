@@ -1,0 +1,74 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Color List" [customHeader]="true">
+      <div class="app-card-header">
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <div class="w-50">
+            <label class="form-label" style="font-weight: 500">Search</label>
+            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
+          </div>
+   
+            <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
+          
+        
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>
+                S.No
+                <i class="feather icon-arrow-up ms-1 text-muted"></i>
+              </th>
+              <th>Department Name</th>
+              <th>Department Code</th>
+              <th>Description</th>
+              <th>Manager</th>
+              <th>Cost Center Code</th>
+              
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let department of filteredDepartments; let i = index">
+             
+              <td>{{ i + 1 }}</td>
+              <td>{{ department.name? department.name: 'N/A' }}</td>
+                <td>{{ department.code? department.code: 'N/A' }}</td>
+                <td>{{ department.description? department.description: 'N/A' }}</td>
+                <td>{{ department.manager? department.manager: 'N/A' }}</td>
+                <td>{{ department.cost_center_code? department.cost_center_code: 'N/A' }}</td>
+              <td>
+                <button class="btn btn-sm btn-primary " (click)="editDepartment(department)">Edit</button>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-danger" (click)="openDeleteModal(deleteModal, department)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+  </div>
+</div>
+
+
+<!-- Modal Template deleteModal -->
+<ng-template #deleteModal let-modal>
+  <div class="modal-header border-0 position-relative">
+    <h4 class="modal-title w-100 text-center">Are you sure you want to delete this department?</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-footer border-0 justify-content-center">
+    <button class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button class="btn btn-danger" (click)="deleteDepartment(selectedDepartment)">Delete</button>
+  </div>
+</ng-template>
+
+
+
+
+

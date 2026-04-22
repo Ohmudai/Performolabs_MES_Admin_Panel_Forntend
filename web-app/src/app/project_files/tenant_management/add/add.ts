@@ -48,7 +48,6 @@ export class Add implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private companyService: CompanyService,
     private commonService: CommonService,
     private tenantService: TenantService,
     private cd: ChangeDetectorRef,
