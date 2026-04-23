@@ -119,37 +119,60 @@ export const NavigationItems: NavigationItem[] = [
     ]
   },
   {
-    id: 'admin_panel_user_management_group',
-    title: 'Admin Panel Users',
+    id: 'tenant_management_group',
+    title: 'Tenants Management',
     type: 'group',
     icon: 'feather icon-settings',
     role: [Role.Admin, Role.SuperAdmin],
-    isMainParent: true,
     children: [
       {
-        id: 'admin_panel_user_management',
-        title: 'User Management',
+        id: 'roles_management',
+        title: 'Roles Management',
         type: 'collapse',
         icon: 'feather icon-briefcase',
         role: [Role.Admin, Role.SuperAdmin],
         children: [
           {
-            id: 'admin_panel_view_user',
-            title: 'View Users',
+            id: 'role_view',
+            title: 'View Roles',
             type: 'item',
-            url: '/admin/users/list'
+            url: '/admin/roles/list'
           },
           {
-            id: 'admin_panel_add_user',
-            title: 'Add Users',
+            id: 'role_add',
+            title: 'Add Roles',
             type: 'item',
-            url: '/admin/users/add'
+            url: '/admin/roles/add'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tenant_management_group',
+    title: 'Department Management',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.SuperAdmin],
+    children: [
+      {
+        id: 'department_management',
+        title: 'Department Management',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.SuperAdmin],
+        children: [
+          {
+            id: 'department_view',
+            title: 'View Departments',
+            type: 'item',
+            url: '/admin/department/list'
           },
           {
-            id: 'admin_panel_edit_user',
-            title: 'Edit User',
+            id: 'department_add',
+            title: 'Add Departments',
             type: 'item',
-            url: '/admin/users/edit/:id'
+            url: '/admin/department/add'
           }
         ]
       }
