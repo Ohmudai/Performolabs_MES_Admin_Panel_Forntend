@@ -80,20 +80,20 @@ const routes: Routes = [
         path: 'tenant',
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/tenant_management/tenant-management-module').then((m) => m.TenantManagementModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'roles',
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/role_management/role-management-module').then((m) => m.RoleManagementModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'department',
         canActivateChild: [AuthGuardChild],
         loadChildren: () =>
           import('./project_files/department_management/department-management-module').then((m) => m.DepartmentManagementModule),
-        data: { roles: [Role.Admin, Role.User] }
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },

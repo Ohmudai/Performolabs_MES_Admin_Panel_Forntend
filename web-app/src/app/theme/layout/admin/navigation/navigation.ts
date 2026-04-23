@@ -90,7 +90,7 @@ export const NavigationItems: NavigationItem[] = [
   },
   {
     id: 'tenant_management_group',
-    title: 'Tenants Management',
+    title: 'Tenant Management',
     type: 'group',
     icon: 'feather icon-settings',
     role: [Role.Admin, Role.SuperAdmin],
@@ -120,14 +120,14 @@ export const NavigationItems: NavigationItem[] = [
   },
   {
     id: 'tenant_management_group',
-    title: 'Tenants Management',
+    title: 'Role Management',
     type: 'group',
     icon: 'feather icon-settings',
     role: [Role.Admin, Role.SuperAdmin],
     children: [
       {
         id: 'roles_management',
-        title: 'Roles Management',
+        title: 'Role Management',
         type: 'collapse',
         icon: 'feather icon-briefcase',
         role: [Role.Admin, Role.SuperAdmin],
@@ -157,7 +157,7 @@ export const NavigationItems: NavigationItem[] = [
     children: [
       {
         id: 'department_management',
-        title: 'Department Management',
+        title: 'Departments',
         type: 'collapse',
         icon: 'feather icon-briefcase',
         role: [Role.Admin, Role.SuperAdmin],
