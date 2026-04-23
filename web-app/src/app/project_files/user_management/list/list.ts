@@ -24,6 +24,7 @@ fileTypeError:boolean = false;
 fileError:boolean = false;
 isFileSubmitted:boolean = false;
 fileSizeError = false;
+isFilterActive = false;
 
  allowedFileTypes = [
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -72,6 +73,7 @@ this.filteredUsers = data;
         this.userService.getUsers().subscribe({
         next: (data) => {
           console.log('Updated users after deletion:', data);
+          this.filteredUsers = data;
           this.users = data;      
           this.cd.detectChanges();
           this.toastr.success('User deleted successfully');
@@ -147,8 +149,24 @@ submitBulkUpload() {
     this.fileError = true;
     return;
   }
-  console.log('Submitting file:', this.selectedFile);
-  this.modalService.dismissAll();
+  this.userService.bulkUploadCompanies(this.selectedFile!).subscribe({
+    next: (response:any) => {
+      this.userService.getUsers().subscribe({
+        next: (data) => {
+          this.users = data;
+          this.filteredUsers = data;
+          this.selectedUsers = [];
+          this.cd.detectChanges();
+          this.toastr.success(response.message);
+          this.modalService.dismissAll();
+        },
+        error: (err) => {
+          console.error('Error fetching updated users', err);
+          this.toastr.error('Failed to upload user');
+        }
+      });
+    }
+  });
 }
 
 selectUser(user: any, event: any) {
@@ -214,5 +232,12 @@ openDeleteAllModal(templateRef:any) {
   link.download = 'bulkUpload_sample.xlsx';
   link.click();
 }
-
+onFilterByAdmin() { 
+  this.isFilterActive = !this.isFilterActive;
+  if (this.isFilterActive) {
+    this.filteredUsers = this.users.filter(user => user.role__name.toLocaleLowerCase() === 'admin');
+  } else {
+    this.filteredUsers = this.users;
+  }
+}
 }

@@ -145,13 +145,13 @@ jobs:
           git pull origin ${{ github.event.inputs.main_branch }}
 
           # Determine changelog location
-          if [ -f "${{ env.APP_DIR }}/CHANGELOG-FRONTEND.md" ]; then
-            CHANGELOG_PATH="${{ env.APP_DIR }}/CHANGELOG-FRONTEND.md"
-          elif [ -f "CHANGELOG-FRONTEND.md" ]; then
-            CHANGELOG_PATH="CHANGELOG-FRONTEND.md"
+          if [ -f "${{ env.APP_DIR }}/CHANGELOG-PROD.md" ]; then
+            CHANGELOG_PATH="${{ env.APP_DIR }}/CHANGELOG-PROD.md"
+          elif [ -f "CHANGELOG-PROD.md" ]; then
+            CHANGELOG_PATH="CHANGELOG-PROD.md"
           else
             # Default to web-app directory if no changelog exists
-            CHANGELOG_PATH="${{ env.APP_DIR }}/CHANGELOG-FRONTEND.md"
+            CHANGELOG_PATH="${{ env.APP_DIR }}/CHANGELOG-PROD.md"
             mkdir -p ${{ env.APP_DIR }}
             echo "# Angular Frontend Docker Deployment Changelog" > $CHANGELOG_PATH
             echo "" >> $CHANGELOG_PATH
@@ -432,7 +432,7 @@ jobs:
           echo "  • URL: ${{ env.DOMAIN_URL }}"
           echo "  • Health Check: ${{ github.event.inputs.health_check_strict == 'true' && 'Strict ✓' || 'Optional' }}"
           echo ""
-          echo "Changelog: ${{ env.APP_DIR }}/CHANGELOG-FRONTEND.md in ${{ github.event.inputs.main_branch }}"
+          echo "Changelog: ${{ env.APP_DIR }}/CHANGELOG-PROD.md in ${{ github.event.inputs.main_branch }}"
           echo ""
           echo "Rollback Command:"
           echo "  docker run -d -p 8095:80 ${{ secrets.DOCKER_ORG_NAME }}/${{ env.DOCKER_IMAGE_NAME }}:<previous-tag>"

@@ -98,12 +98,16 @@ export class Add implements OnInit {
   loadDropdowns() {
     this.commonService.getTenants().subscribe((res) => {
       this.tenantList = res;
+      this.cd.detectChanges();
     });
     this.commonService.getCompanies().subscribe((res) => {
       this.companyList = res;
+      this.cd.detectChanges();
+
     });
     this.commonService.getDepartments().subscribe((res) => {
       this.departmentList = res;
+      this.cd.detectChanges();
     });
     this.commonService.getRoles().subscribe((res) => {
       const seen = new Map();
@@ -114,6 +118,7 @@ export class Add implements OnInit {
         }
         return false;
       });
+      this.cd.detectChanges();
     });
   }
 

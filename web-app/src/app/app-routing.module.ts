@@ -69,6 +69,31 @@ const routes: Routes = [
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/user_management/user-managment-module').then((m) => m.UserModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'company',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () => import('./project_files/company_management/company-management-module').then((m) => m.CompanyManagementModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'tenant',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () => import('./project_files/tenant_management/tenant-management-module').then((m) => m.TenantManagementModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'roles',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () => import('./project_files/role_management/role-management-module').then((m) => m.RoleManagementModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'department',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/department_management/department-management-module').then((m) => m.DepartmentManagementModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },
