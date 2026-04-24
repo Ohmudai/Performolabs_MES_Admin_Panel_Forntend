@@ -2,8 +2,8 @@
   <div class="col-sm-12">
     <app-card cardTitle="Color List" [customHeader]="true">
       <div class="app-card-header">
-        <div class="d-flex align-items-center justify-content-between gap-col-5 w-100">
-          <div class="d-flex align-items-end gap-3">
+        <div class="d-flex align-items-center justify-content-between gap-col-5 w-100 ">
+          <div class="d-flex flex-column flex-md-row align-items-start align-items-md-end gap-3 custom-width">
             <!-- Search -->
             <div class="flex-grow-1">
               <label class="form-label fw-medium">Search</label>
@@ -16,10 +16,22 @@
             >
             Filter by Admin
           </div>
-          </div>
-          <div class="d-flex justify-content-between w-25">
+          <div class="d-md-none d-flex flex-column flex-md-row justify-content-between w-100 gap-2">
             <div class="position-relative">
-              <button class="btn btn-primary" (click)="toggleDropdown()">Bulk Action</button>
+              <button class="btn btn-primary w-100" (click)="toggleDropdown()">Bulk Action</button>
+
+              <ul class="dropdown-menu show" *ngIf="isDropdownOpen" style="position: absolute">
+                <li><button class="dropdown-item" (click)="openBulkUploadModal(bulkUploadModal)">Bulk upload</button></li>
+                <li><button class="dropdown-item" (click)="downloadSampleFile()">Download sample Excel file</button></li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
+            <button class="btn btn-danger" (click)="openDeleteAllModal(deleteAllModal)">Delete All</button>
+          </div>
+          </div>
+          <div class=" d-none d-md-flex flex-column flex-md-row justify-content-between w-25 gap-2">
+            <div class="position-relative">
+              <button class="btn btn-primary " (click)="toggleDropdown() ">Bulk Action</button>
 
               <ul class="dropdown-menu show" *ngIf="isDropdownOpen" style="position: absolute">
                 <li><button class="dropdown-item" (click)="openBulkUploadModal(bulkUploadModal)">Bulk upload</button></li>

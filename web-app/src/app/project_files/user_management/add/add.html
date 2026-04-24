@@ -128,9 +128,9 @@
               (blur)="validatePhone()"
             />
             <div class="invalid-feedback" *ngIf="formSubmitted && formData.phone_number && !validatePhone()">
-              Please enter a valid phone number (10-15 digits)
+              Please enter a valid phone number (10-12 digits)
             </div>
-            <small class="text-muted">10-15 digits only</small>
+            <small class="text-muted">10-12 digits only</small>
           </div>
         </div>
 
@@ -187,6 +187,7 @@
               class="form-select"
               [class.is-invalid]="formSubmitted && !formData.tenant_id"
               [(ngModel)]="formData.tenant_id"
+              (ngModelChange)="ontenantChange($event)"
               required
             >
               <option [ngValue]="null" disabled>Select Tenant</option>
