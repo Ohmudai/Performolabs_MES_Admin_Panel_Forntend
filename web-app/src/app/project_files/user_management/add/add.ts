@@ -16,7 +16,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class Add implements OnInit {
   isEditMode = false;
-  userId: any;
+  userId: any
   formSubmitted = false;
 
   formData: any = {
@@ -36,9 +36,9 @@ export class Add implements OnInit {
   };
 
   tenantList: any[] = [];
- companyList:any
+ companyList:any[] = [];
   departmentList: any[] = [];
-  roleList: any[] = [];
+  roleList: any[]  = [];
   statusList = [
     { name: 'Active', value: 1 },
     { name: 'Inactive', value: 0 }
@@ -83,7 +83,7 @@ export class Add implements OnInit {
       this.cd.detectChanges();
     });
     if(!this.formData.tenant_id){
-      this.companyList = null;
+      this.companyList = [];
     }
     if(!this.formData.tenant_id){
       this.departmentList = [];
@@ -141,7 +141,6 @@ this.commonService.getDepartments().subscribe((res) => {
   loadUserData() {
     this.clientUserService.getUserById(this.userId).subscribe((res: any) => {
       const userData = res.data || res;
-      console.log('Fetched user data:', userData);
       setTimeout(() => {
         this.formData = {
           ...userData,

@@ -153,7 +153,6 @@ submitBulkUpload() {
   }
   this.userService.bulkUploadCompanies(this.selectedFile!).subscribe({
     next: (response:any) => {
-      console.log('Bulk upload response:');
       this.userService.getUsers().subscribe({
         next: (data) => {
           this.users = data;
