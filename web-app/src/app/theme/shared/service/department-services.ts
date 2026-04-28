@@ -45,7 +45,7 @@ export class DepartmentService {
     });
   }
 
-  // Fetch all Company list
+  // Fetch all department list
   getDepartments(): Observable<Department[]> {
     return this.http
       .get<ApiListResponse>(`${this.baseUrl}/departments/`, {

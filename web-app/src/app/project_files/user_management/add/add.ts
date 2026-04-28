@@ -49,7 +49,7 @@ export class Add implements OnInit {
     username: /^[a-zA-Z0-9_]{3,50}$/,
     email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
     password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-    phone: /^[0-9]{10,15}$/,
+    phone: /^[0-9]{10,12}$/,
     name: /^[a-zA-Z\s]{2,50}$/
   };
 
@@ -100,24 +100,52 @@ export class Add implements OnInit {
       this.tenantList = res;
       this.cd.detectChanges();
     });
-    this.commonService.getCompanies().subscribe((res) => {
+    if (!this.formData.tenant_id) {
+      this.companyList = [];
+    }
+    if (!this.formData.tenant_id) {
+      this.departmentList = [];
+    }
+    if (!this.formData.tenant_id) {
+      this.roleList = [];
+    }
+  }
+  loadCompaniesById(companyId: any) {
+    this.commonService.getCompaniesById(companyId).subscribe((res) => {
       this.companyList = res;
       this.cd.detectChanges();
-
     });
-    this.commonService.getDepartments().subscribe((res) => {
-      this.departmentList = res;
+  }
+
+  ontenantChange(tenantId: number) {
+    console.log('Selected tenant ID:', tenantId);
+    const companyId = this.tenantList.find((tenant) => tenant.id === Number(tenantId))?.company_id;
+
+    this.commonService.getCompaniesById(companyId).subscribe((res) => {
+      const data = res;
+
+      this.companyList = Array.isArray(data) ? data : [data];
       this.cd.detectChanges();
     });
+
     this.commonService.getRoles().subscribe((res) => {
       const seen = new Map();
-      this.roleList = res.filter((role: any) => {
-        if (!seen.has(role.name)) {
-          seen.set(role.name, true);
-          return true;
-        }
-        return false;
-      });
+
+      this.roleList = res
+        .filter((role: any) => role.tenant_id === Number(tenantId))
+        .filter((role: any) => {
+          if (!seen.has(role.name)) {
+            console.log('Adding role to list:', role.name);
+            seen.set(role.name, true);
+            return true;
+          }
+          return false;
+        });
+      this.cd.detectChanges();
+    });
+
+    this.commonService.getDepartments().subscribe((res) => {
+      this.departmentList = res.filter((dept: any) => dept.tenant === Number(tenantId));
       this.cd.detectChanges();
     });
   }
@@ -130,8 +158,10 @@ export class Add implements OnInit {
           ...userData,
           password: '',
           username: userData.username || '',
-          email: userData.email || ''
+          email: userData.email || '',
+          company_id: userData.company_id || null
         };
+        this.ontenantChange(Number(userData.tenant_id));
         this.cd.detectChanges();
       });
     });
@@ -285,28 +315,10 @@ export class Add implements OnInit {
         this.toastr.success('User created successfully');
       },
       error: (error) => {
-        // Handle duplicate username/email errors here
-        if (error) {
-          if (error.error.error.includes('username')) {
-            this.toastr.error('Username already exists');
-          } else if (error.error.error.includes('email')) {
-            this.toastr.error('Email already exists');
-          } else {
-            this.toastr.error('Error creating user. Please try again.');
-          }
-        }
+        // Handle duplicate email errors here
+        this.toastr.error(error.error.error);
       }
     });
-  }
-
-  private handleErrorMessage(errorMessage: string) {
-    if (errorMessage.toLowerCase().includes('username')) {
-      this.toastr.warning('Username already exists');
-    } else if (errorMessage.toLowerCase().includes('email')) {
-      this.toastr.warning('Email already exists');
-    } else {
-      this.toastr.error(errorMessage || 'Error creating user. Please try again.');
-    }
   }
 
   updateUser(cleanData: any) {
@@ -316,8 +328,13 @@ export class Add implements OnInit {
         this.toastr.success('User updated successfully');
       },
       error: (error) => {
-        console.error('Error updating user:', error);
-        alert('Error updating user. Please try again.');
+        if (error) {
+          if (error.error.message.includes(`${cleanData.email}`)) {
+            this.toastr.error('Email already exists');
+          } else {
+            this.toastr.error('Error creating user. Please try again.');
+          }
+        }
       }
     });
   }

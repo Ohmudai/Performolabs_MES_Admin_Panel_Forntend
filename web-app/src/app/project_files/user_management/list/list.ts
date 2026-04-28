@@ -5,6 +5,7 @@ import { SharedModule } from 'src/app/theme/shared/shared.module';
 import { ClientUserService, User } from 'src/app/theme/shared/service/client-user';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
+import { colorSchemeDark } from 'ag-grid-community';
 @Component({
   selector: 'app-list',
   standalone: true,
@@ -64,6 +65,7 @@ this.filteredUsers = data;
   }
 
   editUser(user: User) {
+    
     this.router.navigate(['/admin/client_users/edit', user.user_id]);
   }
 
@@ -161,10 +163,15 @@ submitBulkUpload() {
           this.modalService.dismissAll();
         },
         error: (err) => {
+          this.modalService.dismissAll();
           console.error('Error fetching updated users', err);
           this.toastr.error('Failed to upload user');
         }
       });
+    },
+    error: (err) => {
+      this.modalService.dismissAll();
+      this.toastr.error(err.error?.message);
     }
   });
 }

@@ -187,7 +187,7 @@ export class AuthenticationService implements OnDestroy {
     const userData = this.getStoredUser();
 
     if (!userData.refresh_token) {
-      return throwError(() => new Error('No refresh token found'));
+      return throwError(() => new Error('Invalid User'));
     }
 
     return this.http

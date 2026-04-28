@@ -61,6 +61,14 @@ export class CommonService {
       })
       .pipe(map((res) => res.data));
   }
+  getCompaniesById(companyId: any): Observable<any[]> {
+    return this.http
+      .get<ApiListResponse>(`${this.baseUrl}/companies/${companyId}/`, {
+        headers: this.getHeaders()
+      })
+      .pipe(map((res) => res.data));
+  }
+
 
   getDepartments(companyId?: number): Observable<any[]> {
     let params: any = {};
