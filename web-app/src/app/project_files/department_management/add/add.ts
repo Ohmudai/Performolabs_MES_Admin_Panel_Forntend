@@ -7,7 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { DepartmentService } from 'src/app/theme/shared/service/department-services';
 import { CommonService } from 'src/app/theme/shared/service/common-service';
 import { ToastrService } from 'ngx-toastr';
-import { HttpErrorResponse } from '@angular/common/http';
+import { ClientUserService } from 'src/app/theme/shared/service/client-user';
 @Component({
   selector: 'app-add',
   imports: [SharedModule, FormsModule],
@@ -27,23 +27,24 @@ export class Add implements OnInit {
     is_active: 1,
     tenant: null,
     company: null,
-    manager:'',
+    manager: null
   };
 
   tenantList: any[] = [];
   companyList: any[] = [];
   departmentList: any[] = [];
   roleList: any[] = [];
+  managerList: any[] = [];
   statusList = [
     { name: 'Active', value: 1 },
     { name: 'Inactive', value: 0 }
   ];
 
-  
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private commonService: CommonService,
+    private clientUserService: ClientUserService,
     private departmentService: DepartmentService,
     private cd: ChangeDetectorRef,
     private toastr: ToastrService
@@ -72,7 +73,6 @@ export class Add implements OnInit {
     this.commonService.getCompanies().subscribe((res) => {
       this.companyList = res;
       this.cd.detectChanges();
-
     });
     this.commonService.getDepartments().subscribe((res) => {
       this.departmentList = res;
@@ -89,6 +89,10 @@ export class Add implements OnInit {
       });
       this.cd.detectChanges();
     });
+    this.clientUserService.getUsers().subscribe((res) => {
+      this.managerList = res;
+      this.cd.detectChanges();
+    });
   }
 
   loadUserData() {
@@ -97,7 +101,7 @@ export class Add implements OnInit {
       setTimeout(() => {
         this.formData = {
           ...departmentData,
-          is_active: departmentData.is_active ? 1 : 0,
+          is_active: departmentData.is_active ? 1 : 0
         };
         this.cd.detectChanges();
       });
@@ -109,21 +113,18 @@ export class Add implements OnInit {
     return this.formSubmitted && !this.formData[fieldName];
   }
 
- 
-
-
   isFormValid(): boolean {
     // Check required fields
-    if (!this.formData.name ) return false;
-    if (!this.formData.code ) return false;
-  
+    if (!this.formData.name) return false;
+    if (!this.formData.code) return false;
+
     if (!this.formData.tenant) return false;
     if (!this.formData.company) return false;
-  
+
     // Check optional fields if they have values
-    if (!this.formData.description ) return false;
-    if (!this.formData.cost_center_code ) return false;
-    if (!this.formData.manager ) return false;
+    if (!this.formData.description) return false;
+    if (!this.formData.cost_center_code) return false;
+    if (!this.formData.manager) return false;
 
     return true;
   }
@@ -149,34 +150,29 @@ export class Add implements OnInit {
     if (cleanData.description) cleanData.description = cleanData.description.trim();
     if (cleanData.cost_center_code) cleanData.cost_center_code = cleanData.cost_center_code.trim();
 
-
-
     // Remove password if empty in edit mode
     if (this.isEditMode && !cleanData.password) {
       delete cleanData.password;
     }
-   
 
     if (this.isEditMode) {
       this.updateDepartment(cleanData);
-     
     } else {
       this.createUser(cleanData);
-    
     }
   }
 
   resetForm() {
     this.formSubmitted = false;
     this.formData = {
-       name: '',
-    code: '',
-    description: '',
-    cost_center_code: '',
-    is_active: 1,
-    tenant_id: null,
-    company_id: null,
-    manager:'',
+      name: '',
+      code: '',
+      description: '',
+      cost_center_code: '',
+      is_active: 1,
+      tenant: null,
+      company: null,
+      manager: ''
     };
   }
 
@@ -184,7 +180,7 @@ export class Add implements OnInit {
     this.departmentService.createDepartment(cleanData).subscribe({
       next: () => {
         this.goToList();
-          this.toastr.success('Department created successfully');
+        this.toastr.success('Department created successfully');
       },
       error: (error) => {
         if (error) {
@@ -194,23 +190,21 @@ export class Add implements OnInit {
     });
   }
 
-
-
-private handleErrorMessage(errorMessage: string) {
-  if (errorMessage.toLowerCase().includes('username')) {
-    this.toastr.warning('Username already exists');
-  } else if (errorMessage.toLowerCase().includes('email')) {
-    this.toastr.warning('Email already exists');
-  } else {
-    this.toastr.error(errorMessage || 'Error creating user. Please try again.');
+  private handleErrorMessage(errorMessage: string) {
+    if (errorMessage.toLowerCase().includes('username')) {
+      this.toastr.warning('Username already exists');
+    } else if (errorMessage.toLowerCase().includes('email')) {
+      this.toastr.warning('Email already exists');
+    } else {
+      this.toastr.error(errorMessage || 'Error creating user. Please try again.');
+    }
   }
-}
 
   updateDepartment(cleanData: any) {
     this.departmentService.updateDepartment(this.departmentId, cleanData).subscribe({
       next: () => {
         this.goToList();
-         this.toastr.success('Department updated successfully');
+        this.toastr.success('Department updated successfully');
       },
       error: (error) => {
         this.toastr.error(error.error.error);
@@ -221,4 +215,21 @@ private handleErrorMessage(errorMessage: string) {
   goToList() {
     this.router.navigate(['/admin/department/list']);
   }
+  ontenantChange(tenantId: number) {
+    const selectedTenant = this.tenantList.find((tenant) => tenant.id == tenantId);
+    console.log('Selected Tenant:', selectedTenant);
+    const companyId = selectedTenant?.company_id;
+    console.log('Company ID:', companyId);
+    if (!companyId) {
+      console.error('Company ID missing');
+      return;
+    }
+    this.formData.company = companyId;
+    this.commonService.getCompaniesById(Number(companyId)).subscribe((res) => {
+      this.companyList = [res];
+      console.log('Company:', res);
+      this.cd.detectChanges();
+    });
+  }
+  onCompanyChange() {}
 }

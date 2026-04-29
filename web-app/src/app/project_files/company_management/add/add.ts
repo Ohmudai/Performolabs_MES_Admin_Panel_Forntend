@@ -1,14 +1,12 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
 import { FormsModule } from '@angular/forms';
-import { TextboxComponent } from 'src/app/form_components/text-box/text.component';
-import { SelectBoxComponent } from 'src/app/form_components/select-box/select.component';
-import { Router, ActivatedRoute,NavigationEnd } from '@angular/router';
-
+import { Router, ActivatedRoute } from '@angular/router';
+import { environment } from 'src/environments/environment';
 import { CompanyService } from 'src/app/theme/shared/service/company-services';
 import { CommonService } from 'src/app/theme/shared/service/common-service';
 import { ToastrService } from 'ngx-toastr';
-import { HttpErrorResponse } from '@angular/common/http';
+
 @Component({
   selector: 'app-add',
   imports: [SharedModule, FormsModule],
@@ -20,9 +18,15 @@ export class Add implements OnInit {
   companyId: any;
   formSubmitted = false;
 
+  logoFile: File | null = null;
+  faviconFile: File | null = null;
+
+  logoPreview: string | null = null;
+  faviconPreview: string | null = null;
+
   formData: any = {
     name: '',
-    tenant_id: '',
+    // tenant_id: '',
     company_type: '',
     address: '',
     email: '',
@@ -31,26 +35,9 @@ export class Add implements OnInit {
     code: '',
     phone: '',
     tax_id: ''
-
   };
 
   tenantList: any[] = [];
-  companyList: any[] = [];
-  departmentList: any[] = [];
-  roleList: any[] = [];
-  statusList = [
-    { name: 'Active', value: 1 },
-    { name: 'Inactive', value: 0 }
-  ];
-
-  // Validation patterns
-  validationPatterns = {
-    username: /^[a-zA-Z0-9_]{3,50}$/,
-    email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-    phone: /^[0-9]{10,15}$/,
-    name: /^[a-zA-Z\s]{2,50}$/,
-    tenant_id: /^[0-9]+$/
-  };
 
   constructor(
     private router: Router,
@@ -62,11 +49,9 @@ export class Add implements OnInit {
   ) {}
 
   ngOnInit() {
-   this.loadDropdowns();
-   
+    this.loadDropdowns();
 
     this.route.paramMap.subscribe((params) => {
-     
       this.companyId = params.get('id');
       this.isEditMode = !!this.companyId;
 
@@ -77,169 +62,208 @@ export class Add implements OnInit {
       }
     });
   }
+
   loadDropdowns() {
-    
     this.commonService.getTenants().subscribe((res) => {
       this.tenantList = res;
       this.cd.detectChanges();
     });
   }
 
-
   loadCompanyData() {
     this.companyService.getCompanyById(this.companyId).subscribe((res: any) => {
-      const companyData = res.data || res;
-      setTimeout(() => {
-        this.formData = {
-          ...companyData,
-          name: companyData.name || '',
-          tenant_id: companyData.tenant || ''
-        };
-        this.cd.detectChanges();
-      });
+      const data = res?.data || res;
+
+      this.formData = {
+        name: data.name || '',
+        // tenant_id: data.tenant_id || data.tenant || '',
+        company_type: data.company_type || '',
+        address: data.address || '',
+        email: data.email || '',
+        website: data.website || '',
+        registration_number: data.registration_number || '',
+        code: data.code || '',
+        phone: data.phone || '',
+        tax_id: data.tax_id || '',
+        logo: data.logo || '',
+        favicon: data.favicon || ''
+      };
+
+      const baseUrl = environment.apiUrl;
+
+      if (data.logo) {
+        this.logoPreview = this.getMediaUrl(data.logo);
+      }
+      console.log(this.logoPreview);
+      if (data.favicon) {
+        this.faviconPreview = this.getMediaUrl(data.favicon);
+      }
+      console.log(this.faviconPreview);
+      this.cd.detectChanges();
     });
   }
+  getMediaUrl(path: string | null): string | null {
+    if (!path) return null;
 
-  // Validation methods
+    const cleanPath = path.replace(/^\/?media\//, '/media/');
+
+    return `${environment.apiUrl}${cleanPath}`;
+  }
+  onFileChange(event: any, type: string) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
+    const maxSize = 2 * 1024 * 1024;
+    if (file.size > maxSize) {
+      this.toastr.error('File size should not exceed 2MB');
+      event.target.value = '';
+      return;
+    }
+    if (type === 'logo') {
+      if (!allowedTypes.includes(file.type)) {
+        this.toastr.error('Only PNG, Webp and JPG files are allowed');
+        event.target.value = '';
+        return;
+      }
+      this.logoFile = file;
+      this.logoPreview = URL.createObjectURL(file);
+    }
+
+    if (type === 'favicon') {
+      this.faviconFile = file;
+      this.faviconPreview = URL.createObjectURL(file);
+    }
+  }
+  validationPatterns = {
+    email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    phone: /^[0-9]{10,15}$/,
+    name: /^[a-zA-Z\s]{2,50}$/
+  };
+
   isFieldInvalid(fieldName: string): boolean {
     return this.formSubmitted && !this.formData[fieldName];
   }
 
- 
-
-
-  // validateTenantId(): boolean {
-  //   if (!this.formData.tenant_id) return false;
-  //   return this.validationPatterns.tenant_id.test(this.formData.tenant_id);
-  // }
-   validateEmail(): boolean {
+  validateEmail(): boolean {
     if (!this.formData.email) return false;
     return this.validationPatterns.email.test(this.formData.email);
   }
 
-validatePhone(): boolean {
+  validatePhone(): boolean {
     if (!this.formData.phone) return false;
     return this.validationPatterns.phone.test(this.formData.phone);
   }
-
   isFormValid(): boolean {
-    // Check required fields
-    if (!this.formData.name) return false;
-    if (!this.formData.email || !this.validateEmail()) return false;
-    if(!this.formData.tenant_id) return false;
-    if(!this.formData.company_type || this.formData.company_type.trim() === '') return false;
-    if(!this.formData.address || this.formData.address.trim() === '') return false;
-    if(!this.formData.code || this.formData.code.trim() === '') return false;
-    if(!this.formData.phone || this.formData.phone.trim() === '') return false;
-  
-
-    return true;
+    return (
+      !!this.formData.name &&
+      // !!this.formData.tenant_id &&
+      !!this.formData.company_type?.trim() &&
+      !!this.formData.address?.trim() &&
+      !!this.formData.code?.trim() &&
+      this.validateEmail() &&
+      this.validatePhone()
+    );
   }
 
   saveCompany() {
-    console.log('Form data before submission:', this.formData);
     this.formSubmitted = true;
 
     if (!this.isFormValid()) {
-      // Scroll to first error
       const firstError = document.querySelector('.is-invalid');
-      console.log('Form is invalid. First error field:');
       if (firstError) {
         firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       return;
     }
 
-    const cleanData = { ...this.formData };
+    const payloadData = { ...this.formData };
 
-    // Clean up data
-    if (cleanData.name) cleanData.name = cleanData.name.trim();
-    if(cleanData.company_type) cleanData.company_type = cleanData.company_type.trim();
-    if(cleanData.address) cleanData.address = cleanData.address.trim();
-    if(cleanData.email) cleanData.email = cleanData.email.trim();
-    if(cleanData.website) cleanData.website = cleanData.website.trim();
-    if(cleanData.registration_number) cleanData.registration_number = cleanData.registration_number.trim();
-    if(cleanData.code) cleanData.code = cleanData.code.trim();
-    if(cleanData.phone) cleanData.phone = cleanData.phone.trim();
-    if(cleanData.tax_id) cleanData.tax_id = cleanData.tax_id.trim();
+    // trim safe fields
+    Object.keys(payloadData).forEach((key) => {
+      if (typeof payloadData[key] === 'string') {
+        payloadData[key] = payloadData[key].trim();
+      }
+    });
 
-   
+    const payload = new FormData();
+
+    Object.entries(payloadData).forEach(([key, value]) => {
+      if (value !== null && value !== undefined && key !== 'logo' && key !== 'favicon') {
+        payload.append(key, value as any);
+      }
+    });
+
+    if (this.logoFile) payload.append('logo', this.logoFile);
+    if (this.faviconFile) payload.append('favicon', this.faviconFile);
 
     if (this.isEditMode) {
-      this.updateCompany(cleanData);
-     
+      this.updateCompany(payload);
     } else {
-      this.createCompany(cleanData);
-    
+      this.createCompany(payload);
     }
   }
 
   resetForm() {
     this.formSubmitted = false;
+
     this.formData = {
-      companyname: '',
-      tenant_id: '',
-      companyType: '',
+      name: '',
+      // tenant_id: '',
+      company_type: '',
       address: '',
       email: '',
       website: '',
-      registrationNumber: '',
-      companyCode: '',
-    
+      registration_number: '',
+      code: '',
+      phone: '',
+      tax_id: ''
     };
+
+    this.logoFile = null;
+    this.faviconFile = null;
+    this.logoPreview = null;
+    this.faviconPreview = null;
   }
 
-  createCompany(cleanData: any) {
-    this.companyService.createCompany(cleanData).subscribe({
+  createCompany(payload: FormData) {
+    this.companyService.createCompany(payload).subscribe({
       next: () => {
+        this.toastr.success('Company created successfully');
         this.goToList();
-          this.toastr.success('Company created successfully');
       },
       error: (error) => {
-        
-        // Handle duplicate username/email errors here
-        if (error) {
-          if(error.error.error.includes('username')) {
-            this.toastr.error('Username already exists');
-          }
-          else if(error.error.error.includes('email')) {
-            this.toastr.error('Email already exists');
-          }
-          else {
-            this.toastr.error('Error creating company. Please try again.');
-          }
+        const msg = error?.error?.error || '';
+
+        if (msg.includes('email')) {
+          this.toastr.error('Email already exists');
+        } else if (msg.includes('username')) {
+          this.toastr.error('Username already exists');
+        } else {
+          this.toastr.error('Error creating company');
         }
       }
     });
   }
 
-
-
-private handleErrorMessage(errorMessage: string) {
-  if (errorMessage.toLowerCase().includes('username')) {
-    this.toastr.warning('Username already exists');
-  } else if (errorMessage.toLowerCase().includes('email')) {
-    this.toastr.warning('Email already exists');
-  } else {
-    this.toastr.error(errorMessage || 'Error creating user. Please try again.');
-  }
-}
-
-  updateCompany(cleanData: any) {
-    console.log('Clean data for update:', cleanData);
-    this.companyService.updateCompany(this.companyId, cleanData).subscribe({
+  updateCompany(payload: FormData) {
+    this.companyService.updateCompany(this.companyId, payload).subscribe({
       next: () => {
+        this.toastr.success('Company updated successfully');
         this.goToList();
-         this.toastr.success('Company updated successfully');
       },
       error: (error) => {
-        console.error('Error updating company:', error);
-        alert('Error updating company. Please try again.');
+        console.error(error);
+        this.toastr.error('Error updating company');
       }
     });
   }
 
   goToList() {
     this.router.navigate(['/admin/company/list']);
+  }
+
+  ngOnDestroy() {
+    if (this.logoPreview) URL.revokeObjectURL(this.logoPreview);
+    if (this.faviconPreview) URL.revokeObjectURL(this.faviconPreview);
   }
 }

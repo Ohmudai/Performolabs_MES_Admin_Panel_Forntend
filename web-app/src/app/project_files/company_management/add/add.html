@@ -25,47 +25,67 @@
                 [(ngModel)]="formData.name"
                 required
                 autocomplete="off"
-                
               />
               <div class="invalid-feedback" *ngIf="formSubmitted && !formData.name">Company name is required</div>
             </div>
             <div class="col-md-4">
-              <label>Company Type
+              <label>
+                Company Type
                 <span class="text-danger">*</span>
               </label>
-              <input type="text" name="company_type" class="form-control" [(ngModel)]="formData.company_type" required autocomplete="off"
-               [class.is-invalid]="formSubmitted && (!formData.company_type)"
-                [class.is-valid]="formData.company_type" />
-                <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_type">Company type is required</div>
+              <input
+                type="text"
+                name="company_type"
+                class="form-control"
+                [(ngModel)]="formData.company_type"
+                required
+                autocomplete="off"
+                [class.is-invalid]="formSubmitted && (!formData.company_type)"
+                [class.is-valid]="formData.company_type"
+              />
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_type">Company type is required</div>
             </div>
             <div class="col-md-4">
-              <label>Company Code
+              <label>
+                Company Code
                 <span class="text-danger">*</span>
               </label>
-              <input type="text" name="code" class="form-control" [(ngModel)]="formData.code" required 
-              autocomplete="off" 
+              <input
+                type="text"
+                name="code"
+                class="form-control"
+                [(ngModel)]="formData.code"
+                required
+                autocomplete="off"
                 [class.is-invalid]="formSubmitted && (!formData.code)"
-                [class.is-valid]="formData.code" />
-                <div class="invalid-feedback" *ngIf="formSubmitted && !formData.code">Company code is required</div>
-
-                
+                [class.is-valid]="formData.code"
+              />
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.code">Company code is required</div>
             </div>
           </div>
 
           <div class="row mt-2">
             <div class="col-md-4">
-              <label>Email
+              <label>
+                Email
                 <span class="text-danger">*</span>
               </label>
-              <input type="text" name="email" class="form-control" [(ngModel)]="formData.email" required autocomplete="off" 
-              class="form-control"
-              [class.is-invalid]="formSubmitted && (!formData.email || !validateEmail())"
-              [class.is-valid]="formData.email && validateEmail()"
-              (blur)="validateEmail()"/>
+              <input
+                type="text"
+                name="email"
+                class="form-control"
+                [(ngModel)]="formData.email"
+                required
+                autocomplete="off"
+                class="form-control"
+                [class.is-invalid]="formSubmitted && (!formData.email || !validateEmail())"
+                [class.is-valid]="formData.email && validateEmail()"
+                (blur)="validateEmail()"
+              />
               <div class="invalid-feedback" *ngIf="formSubmitted && !formData.email">Email is required</div>
-            <div class="invalid-feedback" *ngIf="formSubmitted && formData.email && !validateEmail()">
-              Please enter a valid email address (e.g., user@example.com)
-            </div>
+              <div class="invalid-feedback" *ngIf="formSubmitted && formData.email && !validateEmail()">
+                Please enter a valid email address (e.g., user@example.com)
+              </div>
             </div>
             <div class="col-md-4">
               <label>Website</label>
@@ -85,14 +105,22 @@
           </div>
           <div class="row mt-2">
             <div class="col-md-4">
-              <label>Phone Number
+              <label>
+                Phone Number
                 <span class="text-danger">*</span>
               </label>
-              <input type="text" name="phone" class="form-control" [(ngModel)]="formData.phone" required autocomplete="off" 
-             [class.is-invalid]="formSubmitted && (!formData.phone || !validatePhone())"
-              [class.is-valid]="formData.phone && validatePhone()"
-              [(ngModel)]="formData.phone"
-              (blur)="validatePhone()" />
+              <input
+                type="text"
+                name="phone"
+                class="form-control"
+                [(ngModel)]="formData.phone"
+                required
+                autocomplete="off"
+                [class.is-invalid]="formSubmitted && (!formData.phone || !validatePhone())"
+                [class.is-valid]="formData.phone && validatePhone()"
+                [(ngModel)]="formData.phone"
+                (blur)="validatePhone()"
+              />
               <div class="invalid-feedback" *ngIf="formSubmitted && !formData.phone">Phone number is required</div>
               <div class="invalid-feedback" *ngIf="formSubmitted && formData.phone && !validatePhone()">
                 Please enter a valid phone number (10-15 digits)
@@ -100,22 +128,29 @@
               <!-- <small>Please enter a valid phone number (10-15 digits)</small> -->
             </div>
             <div class="col-md-4">
-              <label>Address
+              <label>
+                Address
                 <span class="text-danger">*</span>
               </label>
-              <input type="text" name="address" class="form-control" [(ngModel)]="formData.address" required autocomplete="off" 
-              [class.is-invalid]="formSubmitted && (!formData.address)"
-                [class.is-valid]="formData.address" />
-                <div class="invalid-feedback" *ngIf="formSubmitted && !formData.address">Address is required</div>
+              <input
+                type="text"
+                name="address"
+                class="form-control"
+                [(ngModel)]="formData.address"
+                required
+                autocomplete="off"
+                [class.is-invalid]="formSubmitted && (!formData.address)"
+                [class.is-valid]="formData.address"
+              />
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.address">Address is required</div>
             </div>
             <div class="col-md-4">
               <label>Tax ID</label>
               <input type="text" name="tax_id" class="form-control" [(ngModel)]="formData.tax_id" required autocomplete="off" />
             </div>
-            
           </div>
           <div class="row mt-2">
-            <div class="col-md-4">
+            <!-- <div class="col-md-4">
               <label>
                 Tenant
                 <span class="text-danger">*</span>
@@ -131,6 +166,29 @@
                 <option *ngFor="let t of tenantList" [value]="t.id">{{ t.name }}</option>
               </select>
               <div class="invalid-feedback" *ngIf="formSubmitted && !formData.tenant_id">Tenant is required</div>
+            </div> -->
+            <div class="col-md-4">
+              <label>Company Logo</label>
+              <input type="file" class="form-control" accept=".png,.jpg,.jpeg, .webp" (change)="onFileChange($event, 'logo')" />
+              <img *ngIf="logoPreview" [src]="logoPreview" width="100" />
+              <br />
+              <small class="text-muted">
+                Recommended size: 158 x 40 px.
+                <br />
+                Max file size: 2MB.
+              </small>
+            </div>
+
+            <div class="col-md-4">
+              <label>Favicon</label>
+              <input type="file" class="form-control" accept=".ico,image/png" (change)="onFileChange($event, 'favicon')" />
+              <img *ngIf="faviconPreview" [src]="faviconPreview" width="100" />
+              <br />
+              <small class="text-muted">
+                Recommended size: 29 x 32 px.
+                <br />
+                Max file size: 2MB.
+              </small>
             </div>
           </div>
         </div>

@@ -7,10 +7,8 @@
             <label class="form-label" style="font-weight: 500">Search</label>
             <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
           </div>
-   
-            <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
-          
-        
+
+          <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
         </div>
       </div>
 
@@ -27,22 +25,21 @@
               <th>Description</th>
               <th>Manager</th>
               <th>Cost Center Code</th>
-              
+
               <th>Edit</th>
               <th>Delete</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let department of filteredDepartments; let i = index">
-             
               <td>{{ i + 1 }}</td>
               <td>{{ department.name? department.name: 'N/A' }}</td>
-                <td>{{ department.code? department.code: 'N/A' }}</td>
-                <td>{{ department.description? department.description: 'N/A' }}</td>
-                <td>{{ department.manager? department.manager: 'N/A' }}</td>
-                <td>{{ department.cost_center_code? department.cost_center_code: 'N/A' }}</td>
+              <td>{{ department.code? department.code: 'N/A' }}</td>
+              <td>{{ department.description? department.description: 'N/A' }}</td>
+              <td>{{ getManagerName(department.manager) }}</td>
+              <td>{{ department.cost_center_code? department.cost_center_code: 'N/A' }}</td>
               <td>
-                <button class="btn btn-sm btn-primary " (click)="editDepartment(department)">Edit</button>
+                <button class="btn btn-sm btn-primary" (click)="editDepartment(department)">Edit</button>
               </td>
               <td>
                 <button class="btn btn-sm btn-danger" (click)="openDeleteModal(deleteModal, department)">Delete</button>
@@ -55,7 +52,6 @@
   </div>
 </div>
 
-
 <!-- Modal Template deleteModal -->
 <ng-template #deleteModal let-modal>
   <div class="modal-header border-0 position-relative">
@@ -67,8 +63,3 @@
     <button class="btn btn-danger" (click)="deleteDepartment(selectedDepartment)">Delete</button>
   </div>
 </ng-template>
-
-
-
-
-

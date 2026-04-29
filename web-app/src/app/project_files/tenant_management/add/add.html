@@ -25,14 +25,28 @@
                 [(ngModel)]="formData.name"
                 required
                 autocomplete="off"
-                
               />
               <div class="invalid-feedback" *ngIf="formSubmitted && !formData.name">Tenant name is required</div>
             </div>
-            
-          </div>
 
-         
+            <div class="col-md-4">
+              <label>
+                Company
+                <span class="text-danger">*</span>
+              </label>
+              <select
+                name="company_id"
+                class="form-select"
+                [class.is-invalid]="formSubmitted && !formData.company_id"
+                [(ngModel)]="formData.company_id"
+                required
+              >
+                <option [ngValue]="null" disabled>Select Company</option>
+                <option *ngFor="let t of companyList" [value]="t.id">{{ t.name }}</option>
+              </select>
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_id">Tenant is required</div>
+            </div>
+          </div>
         </div>
       </form>
 

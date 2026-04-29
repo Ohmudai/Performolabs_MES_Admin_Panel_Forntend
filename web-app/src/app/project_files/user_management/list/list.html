@@ -53,8 +53,9 @@
               <th>First Name</th>
               <th>Last Name</th>
               <th>Email</th>
-              <th>Phone Number</th>
+              <!-- <th>Phone Number</th> -->
               <th>Company Name</th>
+              <th>Tenant Name</th>
               <th>Designation</th>
               <th>Edit</th>
               <th>Delete</th>
@@ -68,8 +69,9 @@
               <td>{{ user.first_name? user.first_name: 'N/A' }}</td>
               <td>{{ user.last_name? user.last_name: 'N/A' }}</td>
               <td>{{ user.email? user.email: 'N/A' }}</td>
-              <td>{{ user.phone_number? user.phone_number: 'N/A' }}</td>
-              <td>{{ user.company_name? user.company_name: 'N/A' }}</td>
+              <!-- <td>{{ user.phone_number? user.phone_number: 'N/A' }}</td> -->
+              <td>{{ user.tenant__company__name? user.tenant__company__name: 'N/A' }}</td>
+              <td>{{ user.tenant__name? user.tenant__name: 'N/A' }}</td>
               <td>{{ user.designation? user.designation: 'N/A' }}</td>
               <td>
                 <button class="btn btn-sm btn-primary" (click)="editUser(user)">Edit</button>
