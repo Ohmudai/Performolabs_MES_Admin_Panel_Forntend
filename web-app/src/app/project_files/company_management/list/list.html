@@ -25,12 +25,12 @@
               <th>Company Name</th>
               <th>Company type</th>
               <th>Company Code</th>
-              <th>Registration Number</th>
+              <!-- <th>Registration Number</th> -->
               <th>Address</th>
               <th>Email</th>
               <th>Website</th>
               <th>Phone</th>
-             
+
               <th>Edit</th>
               <th>Delete</th>
             </tr>
@@ -42,14 +42,14 @@
               <td>{{ company.name? company.name: 'N/A' }}</td>
               <td>{{ company.company_type || 'N/A' }}</td>
               <td>{{ company.code || 'N/A' }}</td>
-              <td>{{ company.registration_number || 'N/A' }}</td>
+              <!-- <td>{{ company.registration_number || 'N/A' }}</td> -->
               <td>{{ company.address || 'N/A' }}</td>
               <td>{{ company.email || 'N/A' }}</td>
               <td>{{ company.website || 'N/A' }}</td>
               <td>{{ company.phone || 'N/A' }}</td>
-            
+
               <td>
-                <button class="btn btn-sm btn-primary " (click)="editCompany(company)">Edit</button>
+                <button class="btn btn-sm btn-primary" (click)="editCompany(company)">Edit</button>
               </td>
               <td>
                 <button class="btn btn-sm btn-danger" (click)="openDeleteModal(deleteModal, company)">Delete</button>
@@ -61,8 +61,6 @@
     </app-card>
   </div>
 </div>
-
-
 
 <!-- Modal Template deleteModal -->
 <ng-template #deleteModal let-modal>

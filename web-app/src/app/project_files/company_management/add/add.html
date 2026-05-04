@@ -91,7 +91,7 @@
               <label>Website</label>
               <input type="text" name="website" class="form-control" [(ngModel)]="formData.website" required autocomplete="off" />
             </div>
-            <div class="col-md-4">
+            <!-- <div class="col-md-4">
               <label>Registration Number</label>
               <input
                 type="text"
@@ -101,9 +101,7 @@
                 required
                 autocomplete="off"
               />
-            </div>
-          </div>
-          <div class="row mt-2">
+            </div> -->
             <div class="col-md-4">
               <label>
                 Phone Number
@@ -113,7 +111,6 @@
                 type="text"
                 name="phone"
                 class="form-control"
-                [(ngModel)]="formData.phone"
                 required
                 autocomplete="off"
                 [class.is-invalid]="formSubmitted && (!formData.phone || !validatePhone())"
@@ -127,6 +124,8 @@
               </div>
               <!-- <small>Please enter a valid phone number (10-15 digits)</small> -->
             </div>
+          </div>
+          <div class="row mt-2">
             <div class="col-md-4">
               <label>
                 Address
@@ -145,10 +144,40 @@
               <div class="invalid-feedback" *ngIf="formSubmitted && !formData.address">Address is required</div>
             </div>
             <div class="col-md-4">
+              <label>Country</label>
+              <input type="text" name="country" class="form-control" [(ngModel)]="formData.country" required autocomplete="off" />
+            </div>
+            <div class="col-md-4">
+              <label>State</label>
+              <input type="text" name="state" class="form-control" [(ngModel)]="formData.state" required autocomplete="off" />
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-md-4">
+              <label>City</label>
+              <input type="text" name="city" class="form-control" [(ngModel)]="formData.city" required autocomplete="off" />
+            </div>
+            <div class="col-md-4">
+              <label>Pin Code</label>
+              <input type="text" name="pin_code" class="form-control" [(ngModel)]="formData.pin_code" required autocomplete="off" />
+            </div>
+            <div class="col-md-4">
               <label>Tax ID</label>
               <input type="text" name="tax_id" class="form-control" [(ngModel)]="formData.tax_id" required autocomplete="off" />
             </div>
           </div>
+          <!-- <div class="row mt-2"></div> -->
+          <div class="row mt-2">
+            <div class="col-md-4">
+              <label>GST Number</label>
+              <input type="text" name="gst_no" class="form-control" [(ngModel)]="formData.gst_no" required autocomplete="off" />
+            </div>
+            <div class="col-md-4">
+              <label>HSN Code</label>
+              <input type="text" name="hsn_code" class="form-control" [(ngModel)]="formData.hsn_code" required autocomplete="off" />
+            </div>
+          </div>
+
           <div class="row mt-2">
             <!-- <div class="col-md-4">
               <label>
