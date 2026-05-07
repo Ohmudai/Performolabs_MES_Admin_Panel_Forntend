@@ -177,5 +177,29 @@ export const NavigationItems: NavigationItem[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'menu_mgmt',
+    title: 'Menu Management',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.SuperAdmin],
+    children: [
+      {
+        id: 'menu',
+        title: 'Menu',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.SuperAdmin],
+        children: [
+          {
+            id: 'menu',
+            title: 'Menu',
+            type: 'item',
+            url: '/admin/menu_mgmt/menu_group/list'
+          }
+        ]
+      }
+    ]
   }
 ];

@@ -34,8 +34,8 @@ bootstrapApplication(AppComponent, {
       FormsModule,
       ReactiveFormsModule,
       ToastrModule.forRoot({
-        timeOut: 5000,
-        positionClass: 'toast-top-center',
+        timeOut: 2000,
+        positionClass: 'toast-bottom-right',
         closeButton: true,
         progressBar: true,
         progressAnimation: 'increasing',
