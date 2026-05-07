@@ -3,7 +3,7 @@
     <app-card cardTitle="User" [customHeader]="true">
       <div class="app-card-header">
         <div class="d-flex align-items-center justify-content-between w-100">
-          <h5 class="mb-0">{{ isEditMode ? 'Edit' : 'Add' }} User</h5>
+          <h5 class="mb-0">{{ isEditMode ? 'Edit' : 'Add' }} Unit</h5>
           <button class="btn btn-primary" (click)="goToList()">List</button>
         </div>
       </div>
@@ -13,7 +13,7 @@
           <div class="row mt-2">
             <div class="col-md-4">
               <label>
-                Tenant Name
+                Unit Name
                 <span class="text-danger">*</span>
               </label>
               <input
@@ -26,7 +26,7 @@
                 required
                 autocomplete="off"
               />
-              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.name">Tenant name is required</div>
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.name">Unit name is required</div>
             </div>
 
             <div class="col-md-4">
@@ -44,7 +44,7 @@
                 <option [ngValue]="null" disabled>Select Company</option>
                 <option *ngFor="let t of companyList" [value]="t.id">{{ t.name }}</option>
               </select>
-              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_id">Tenant is required</div>
+              <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_id">Unit is required</div>
             </div>
           </div>
         </div>
