@@ -9,7 +9,7 @@ import { HttpService } from '../../../../theme/shared/service/http.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { BasePopupPositionParams } from 'node_modules/ag-grid-community/dist/types/src/agStack/interfaces/iPopup';
+
 
 @Component({
   selector: 'app-menu_group',
@@ -28,6 +28,7 @@ export class AddMenuGroupComponent {
     s_no: '1',
     status: true
   };
+
 
   constructor(private _activatedRoute: ActivatedRoute, private HttpService: HttpService, private _router: Router, private cd: ChangeDetectorRef) {
 

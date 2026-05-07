@@ -1,0 +1,119 @@
+<div class="row">
+  <div class="col-sm-12">
+
+    <app-card hidHeader="false">
+
+      <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
+
+        <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
+        
+      </div>
+
+
+      <form name="MenuConfigForm" id="MenuConfigForm" #MenuConfigForm="ngForm" autocomplete="off">
+
+        <div class="col-sm-12 " *ngFor="let group of MenuConfigFormData.group_list;let i = index;trackBy:Index"
+          [ngModelGroup]="i + ''" #menuForm="ngModelGroup">
+
+          <div class="w-full" style="height: 35px;" *ngIf=" group.name && group.name !==''">
+
+            <mat-checkbox [checked]=" group.checked" [(ngModel)]="group.checked" #checked="ngModel"
+              [name]="i+'main_name'" [indeterminate]="group.indeterminate" (change)="onGroupChange(group)"
+              form="menuForm">
+              <p style="color:rgb(33, 37, 127);font-weight: 600;font-size:0.9em;margin-top: 1.2em;"> <u>{{ group.name
+                  }}</u></p>
+            </mat-checkbox>
+
+          </div>
+
+          <div class="d-flex flex-column w-100"
+            *ngFor="let sub_group of group.sub_group_list;let j = index;trackBy:Index" [ngModelGroup]="j + ''"
+            #menuForm="ngModelGroup">
+
+            <div class="d-flex flex-column gap-2 w-100 ps-5" style="height: 35px;"
+              *ngIf="sub_group.name && sub_group.name !== ''">
+
+              <mat-checkbox [checked]="sub_group.checked" [(ngModel)]="sub_group.checked" #checked="ngModel"
+                [name]="i+'main_name'" [indeterminate]="sub_group.indeterminate"
+                (change)="onSubGroupChange(sub_group, group)" form="menuForm">
+                <p style="color:rgb(87, 10, 46);font-weight: 600;font-size:0.9em;margin-top: 1.2em;">{{ sub_group.name
+                  }}</p>
+              </mat-checkbox>
+
+            </div>
+
+            <form class="w-100" style="padding-left: 5.8em;" name="ChildForm" id="ChildForm" #ChildForm="ngForm"
+              autocomplete="off">
+
+              <div *ngFor="let child of sub_group.menu_list;let b = index ;trackBy:Index" [ngModelGroup]="b + ''"
+                #childForm="ngModelGroup">
+
+                <div class="d-flex flex-row gap-2 w-100" style="height: 35px;">
+
+                  <div class="w-25">
+
+                    <mat-checkbox [checked]="child.checked" [disabled]="sub_group.type === 'report'"
+                      [indeterminate]="child.indeterminate" [(ngModel)]="child.checked" [name]="b+'name'"
+                      (change)="onChildChange(child, sub_group, group)" form="childForm">
+                      <p style="color:black;font-weight: 400;font-size:0.9em;margin-top: 1.2em;;">{{ child.name }}</p>
+                    </mat-checkbox>
+
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center w-75">
+
+                    <mat-checkbox [checked]="child.add" [(ngModel)]="child.add_rights" [name]="b+'add'" form="childForm"
+                      (change)="onRightsChange(child, sub_group, group)">
+                      <p style="color:black;font-weight: 400;font-size:0.9em;margin-top: 1.2em;">Add</p>
+                    </mat-checkbox>
+
+                    <mat-checkbox [checked]="child.edit" [(ngModel)]="child.edit_rights" [name]="b+'edit'"
+                      form="childForm" (change)="onRightsChange(child, sub_group, group)">
+                      <p style="color:black;font-weight: 400;font-size:0.9em;margin-top: 1.2em;">Edit</p>
+                    </mat-checkbox>
+
+                    <mat-checkbox [checked]="child.delete" [(ngModel)]="child.delete_rights" [name]="b+'delete'"
+                      form="childForm" (change)="onRightsChange(child, sub_group, group)">
+                      <p style="color:black;font-weight: 400;font-size:0.9em;margin-top: 1.2em;">Delete</p>
+                    </mat-checkbox>
+
+                    <mat-checkbox [checked]="child.view" [(ngModel)]="child.view_rights" [name]="b+'view'"
+                      form="childForm" (change)="onRightsChange(child, sub_group, group)">
+                      <p style="color:black;font-weight: 400;font-size:0.9em;margin-top: 1.2em;">View</p>
+                    </mat-checkbox>
+
+                    <mat-checkbox [(ngModel)]="child.homepage" [name]="b+'homepage'" [disabled]="!child.checked"
+                      (change)="onHomePageSelect(child)" form="childForm">
+                      <mat-icon style="font-size:18px; margin-top: 0.8em;">home</mat-icon>
+                    </mat-checkbox>
+
+
+                  </div>
+
+                </div>
+
+
+              </div>
+
+
+            </form>
+
+          </div>
+
+
+        </div>
+
+      </form>
+
+      <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
+
+        <button class="btn btn-primary mb-2" (click)="save(); MenuConfigFormSubmitted=false"
+          [disabled]="MenuConfigFormSubmitted || MenuConfigForm.invalid || isHomePageAvailable()">
+          Save
+        </button>
+
+      </div>
+
+    </app-card>
+  </div>
+</div>

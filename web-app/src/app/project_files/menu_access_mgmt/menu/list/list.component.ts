@@ -86,8 +86,14 @@ export class ListMenuComponent implements OnInit {
   rowData: [] | null = [];
 
 
-  columnDefs: any[] = [{ headerName: 'S No', field: 's_no' }, { headerName: 'Name', field: 'name' }, { headerName: 'Menu ID', field: 'unique_id' },{ headerName: 'URL', field: 'url' }, { headerName: 'Status', field: 'status' }, {
-    headerName: 'Request',
+  columnDefs: any[] = [{ headerName: 'S No', field: 's_no' }, { headerName: 'Name', field: 'name' }, { headerName: 'Menu ID', field: 'unique_id' }, { headerName: 'URL', field: 'url' }, { headerName: 'Status', field: 'status' },
+  {
+    headerName: 'Icon',
+    cellRenderer: (params: any) => {
+      return `<i class="${params?.data?.icon || ''}"></i>`;
+    }
+  }, {
+    headerName: 'Edit',
     cellRenderer: (params: any) => {
       return `<button class="btn btn-primary btn-sm edit_btn">Edit</button>`;
     }
@@ -211,7 +217,7 @@ export class ListMenuComponent implements OnInit {
 
   goToAdd() {
     this._router.navigate(['/admin/menu_mgmt/menu'], {
-      queryParams: { menu_group_id: this.menu_group_id , menu_sub_group_id: this.menu_sub_group_id }
+      queryParams: { menu_group_id: this.menu_group_id, menu_sub_group_id: this.menu_sub_group_id }
     });
   }
 

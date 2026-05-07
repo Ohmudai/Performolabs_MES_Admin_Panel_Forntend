@@ -87,7 +87,12 @@ export class ListMenuSubGroupComponent implements OnInit {
 
 
   columnDefs: any[] = [{ headerName: 'S No', field: 's_no' }, { headerName: 'Name', field: 'name' }, { headerName: 'ID', field: 'unique_id' }, { headerName: 'Status', field: 'status' }, {
-    headerName: 'Request',
+    headerName: 'Icon',
+    cellRenderer: (params: any) => {
+      return `<i class="${params?.data?.icon || ''}"></i>`;
+    }
+  }, {
+    headerName: 'Edit',
     cellRenderer: (params: any) => {
       return `<button class="btn btn-primary btn-sm edit_btn">Edit</button>`;
     }

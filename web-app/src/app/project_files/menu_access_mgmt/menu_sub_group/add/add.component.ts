@@ -9,8 +9,7 @@ import { HttpService } from '../../../../theme/shared/service/http.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { BasePopupPositionParams } from 'node_modules/ag-grid-community/dist/types/src/agStack/interfaces/iPopup';
-
+import { icon_list } from './../../../../theme/layout/admin/navigation/icon';
 @Component({
   selector: 'app-menu_sub_group',
   standalone: true,
@@ -29,10 +28,13 @@ export class AddMenuSubGroupComponent {
     status: true
   };
 
+  icon_list : any = [];
+
   constructor(private _activatedRoute: ActivatedRoute, private HttpService: HttpService, private _router: Router, private cd: ChangeDetectorRef) {
 
     this._unsubscribeAll = new Subject();
 
+    this.icon_list = icon_list 
     this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
       if (params.has('menu_group_id')) {
         this.SubGroupFormData.menu_group_id = params.get('menu_group_id');

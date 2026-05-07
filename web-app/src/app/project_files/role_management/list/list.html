@@ -5,7 +5,8 @@
         <div class="d-flex align-items-center justify-content-between w-100">
           <div class="w-50">
             <label class="form-label" style="font-weight: 500">Search</label>
-            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
+            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText"
+              (input)="filterData()" />
           </div>
 
           <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
@@ -23,6 +24,7 @@
               <th>Roles</th>
               <th>Tenant Name</th>
               <th>Edit</th>
+              <th>Menu Config</th>
               <th>Delete</th>
             </tr>
           </thead>
@@ -33,6 +35,9 @@
               <td>{{ role.tenant__name? role.tenant__name: 'N/A' }}</td>
               <td>
                 <button class="btn btn-sm btn-primary" (click)="editTenant(role)">Edit</button>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-secondary" (click)="ConfigMenu(role)">Menu Config</button>
               </td>
               <td>
                 <button class="btn btn-sm btn-danger" (click)="openDeleteModal(deleteModal, role)">Delete</button>
