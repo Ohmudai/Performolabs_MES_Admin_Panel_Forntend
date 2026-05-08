@@ -18,18 +18,21 @@ export class List implements OnInit {
   users: User[] = [];
   selectedUser:any = {};
   searchText: string = '';
+isFilterActive :boolean = false
 filteredUsers: User[] = [];
-isDropdownOpen = false;
-selectedFile?: File | null = null;
-fileTypeError:boolean = false;
-fileError:boolean = false;
-isFileSubmitted:boolean = false;
-fileSizeError = false;
-isFilterActive = false;
-
- allowedFileTypes = [
+fileTypeError: boolean = false;
+  selectedFile?: File | null = null;
+  fileSizeError = false;
+  fileError: boolean = false;
+  isFileSubmitted: boolean = false;
+  showBulkUploadModal: boolean = false;
+  bulkUploadLoading: boolean = false;
+  bulkUploadResult: any = null;
+  allowedFileTypes = [
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'application/vnd.ms-excel'
+    'application/vnd.ms-excel',
+    'text/csv',
+    'application/csv'
   ];
   selectedUsers: any[] = [];
 
@@ -107,43 +110,50 @@ this.filteredUsers = data;
     )
   );
 }
-toggleDropdown() {
-  this.isDropdownOpen = !this.isDropdownOpen;
-}
-openBulkUploadModal(templateRef: any) {
-  this.modalService.open(templateRef, { size: 'lg', centered: true }); 
-  this.isDropdownOpen = false; 
-  this.fileTypeError = false;
-  this.selectedFile = null;
-}
-handleFileInput(event: any) {
-  this.selectedFile = event.target.files[0];
-// 2MB file size limit
-  const maxSizeInMB = 2;
-  const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
-  this.fileSizeError = false;
-  this.fileTypeError = false;
-  this.fileError = false;
-  if (!this.selectedFile) {
-    this.fileError = true;
-    return;
+// toggleDropdown() {
+//   this.isDropdownOpen = !this.isDropdownOpen;
+// } 
+openBulkUploadModal() {
+    this.showBulkUploadModal = true;
+    // this.bulkUploadFile = null;
+    // this.bulkUploadLoading = false;
+    // this.bulkUploadResult = null;
+    // this.isDropdownOpen = false;
+    this.fileTypeError = false;
+    this.selectedFile = null;
+    this.cd.detectChanges();
+  }
+  closeBulkUploadModal() {
+    this.showBulkUploadModal = false;
+    // this.bulkUploadFile = null;
+    this.bulkUploadResult = null;
+    this.cd.detectChanges();
   }
 
-  if (!this.allowedFileTypes.includes(this.selectedFile.type)) {
-    this.fileTypeError = true;
-    
-    return;
+ handleFileInput(event: any) {
+    this.selectedFile = event.target.files[0];
+    // 2MB file size limit
+    const maxSizeInMB = 2;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    this.fileSizeError = false;
+    this.fileTypeError = false;
+    this.fileError = false;
+    if (!this.selectedFile) {
+      this.fileError = true;
+      return;
+    }
+
+    if (!this.allowedFileTypes.includes(this.selectedFile.type)) {
+      this.fileTypeError = true;
+
+      return;
+    }
+
+    if (this.selectedFile.size > maxSizeInBytes) {
+      this.fileSizeError = true;
+      return;
+    }
   }
-
-   
-
-  if (this.selectedFile.size > maxSizeInBytes) {
-    this.fileSizeError = true;
-    return;
-  }
-
- 
-}
 submitBulkUpload() {
   this.isFileSubmitted = true;
 
@@ -175,7 +185,6 @@ submitBulkUpload() {
     }
   });
 }
-
 selectUser(user: any, event: any) {
   if (event.target.checked) {
     this.selectedUsers.push(user.user_id);
@@ -242,7 +251,10 @@ openDeleteAllModal(templateRef:any) {
 onFilterByAdmin() { 
   this.isFilterActive = !this.isFilterActive;
   if (this.isFilterActive) {
-    this.filteredUsers = this.users.filter(user => user.role__name.toLocaleLowerCase() === 'admin');
+    console.log(this.users);
+    this.filteredUsers = this.users.filter(user => user.role__name?.toLowerCase() === 'admin');
+    this.cd.detectChanges();
+    console.log(this.filteredUsers)
   } else {
     this.filteredUsers = this.users;
   }

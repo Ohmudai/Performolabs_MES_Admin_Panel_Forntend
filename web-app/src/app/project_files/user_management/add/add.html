@@ -19,43 +19,22 @@
               type="text"
               name="user_username"
               class="form-control"
-              [class.is-invalid]="formSubmitted && (!formData.username || !validateUsername())"
-              [class.is-valid]="formData.username && validateUsername()"
+              [class.is-invalid]="formSubmitted && (!formData.username)"
+              [class.is-valid]="formData.username "
               [(ngModel)]="formData.username"
               required
               autocomplete="off"
               (blur)="validateUsername()"
+              readonly="true"
             />
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.username">Username is required</div>
-            <div class="invalid-feedback" *ngIf="formSubmitted && formData.username && !validateUsername()">
+            <!-- <div class="invalid-feedback" *ngIf="formSubmitted && formData.username && !validateUsername()">
               Username must be 3-50 characters and can only contain letters, numbers, and underscores
-            </div>
-            <small class="text-muted">3-50 characters, letters, numbers, and underscores only</small>
+            </div> -->
+            <!-- <small class="text-muted">3-50 characters, letters, numbers, and underscores only</small> -->
           </div>
 
-          <div class="col-md-4">
-            <label>
-              Email
-              <span class="text-danger">*</span>
-            </label>
-            <input
-              type="email"
-              name="email"
-              class="form-control"
-              [class.is-invalid]="formSubmitted && (!formData.email || !validateEmail())"
-              [class.is-valid]="formData.email && validateEmail()"
-              [(ngModel)]="formData.email"
-              required
-              autocomplete="off"
-              (blur)="validateEmail()"
-            />
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.email">Email is required</div>
-            <div class="invalid-feedback" *ngIf="formSubmitted && formData.email && !validateEmail()">
-              Please enter a valid email address (e.g., user@example.com)
-            </div>
-          </div>
-
-          <div class="col-md-4">
+          <!-- <div class="col-md-4">
             <label>
               Password
               <span class="text-danger" *ngIf="!isEditMode">*</span>
@@ -80,42 +59,131 @@
             </div>
             <small class="text-muted" *ngIf="isEditMode">Leave blank to keep current password</small>
             <small class="text-muted" *ngIf="!isEditMode">Min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char</small>
+          </div> -->
+          <div class="col-md-4">
+            <label>First Name</label>
+            <span class="text-danger">*</span>
+            <input
+              type="text"
+              name="first_name"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && !formData.first_name && !validateFirstName()"
+              [class.is-valid]="!formData.first_name && validateFirstName()"
+              [(ngModel)]="formData.first_name"
+              (blur)="validateFirstName()"
+              (ngModelChange)="updateUsername()"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.first_name">
+              First name is required
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label>Last Name</label>
+            <span class="text-danger">*</span>
+            <input
+              type="text"
+              name="last_name"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && !formData.last_name && !validateLastName()"
+              [class.is-valid]="!formData.last_name && validateLastName()"
+              [(ngModel)]="formData.last_name"
+              (blur)="validateLastName()"
+              (ngModelChange)="updateUsername()"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.last_name && !validateLastName()">
+              Last name is required
+            </div>
           </div>
         </div>
 
         <div class="row mt-2">
           <div class="col-md-4">
-            <label>First Name</label>
+            <label class="mb-2">Email</label>
             <input
-              type="text"
-              name="first_name"
+              type="email"
+              name="email"
               class="form-control"
-              [class.is-invalid]="formSubmitted && formData.first_name && !validateFirstName()"
-              [class.is-valid]="formData.first_name && validateFirstName()"
-              [(ngModel)]="formData.first_name"
-              (blur)="validateFirstName()"
+              [class.is-invalid]="formSubmitted && ( !validateEmail())"
+               [class.is-valid]="formData.email && validateEmail()"
+              [(ngModel)]="formData.email"
+              required
+              autocomplete="off"
+              (blur)="validateEmail()"
             />
-            <div class="invalid-feedback" *ngIf="formSubmitted && formData.first_name && !validateFirstName()">
-              First name must be 2-50 characters and contain only letters and spaces
+            <div class="invalid-feedback" *ngIf="formSubmitted && !validateEmail()">
+              Please enter a valid email address (e.g., user@example.com)
             </div>
           </div>
-
           <div class="col-md-4">
-            <label>Last Name</label>
-            <input
-              type="text"
-              name="last_name"
-              class="form-control"
-              [class.is-invalid]="formSubmitted && formData.last_name && !validateLastName()"
-              [class.is-valid]="formData.last_name && validateLastName()"
-              [(ngModel)]="formData.last_name"
-              (blur)="validateLastName()"
-            />
-            <div class="invalid-feedback" *ngIf="formSubmitted && formData.last_name && !validateLastName()">
-              Last name must be 2-50 characters and contain only letters and spaces
+            <div>
+              <label for="password " class="mb-2 pl-input-label">Password</label>
+              <div class="input-group">
+                @if (!showpassword) {
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  [(ngModel)]="formData.password"
+                  placeholder="Enter password"
+                />
+                } @else {
+                <input
+                  type="text"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  [(ngModel)]="formData.password"
+                  placeholder="Enter password"
+                />
+                }
+
+                <span class="input-group-text">
+                  <i class="feather" (click)="togglePasswordVisibility()" [ngClass]="!showpassword ? 'icon-eye-off' : 'icon-eye'"></i>
+                </span>
+              </div>
+              <small class="d-flex justify-items-center gapx-1">
+                <input type="checkbox" (change)="toggleAutoGeneratePassword($event)" />
+                <small>Auto generate password</small>
+              </small>
             </div>
           </div>
+          <div class="col-md-4">
+            <div>
+              <label for="confirm_password " class="mb-2 pl-input-label">Confirm Password</label>
+              <div class="input-group mb-4">
+                @if (!showConfirmpassword) {
+                <input
+                  type="password"
+                  id="confirm_password"
+                  name="confirm_password"
+                  class="form-control"
+                  [(ngModel)]="formData.confirm_password"
+                  placeholder="Confirm password"
+                />
+                } @else {
+                <input
+                  type="text"
+                  id="confirm_password"
+                  name="confirm_password"
+                  class="form-control"
+                  [(ngModel)]="formData.confirm_password"
+                  placeholder="Confirm password"
+                />
+                }
 
+                <span class="input-group-text">
+                  <i
+                    class="feather"
+                    (click)="toggleConfirmPasswordVisibility()"
+                    [ngClass]="!showConfirmpassword ? 'icon-eye-off' : 'icon-eye'"
+                  ></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-2">
           <div class="col-md-4">
             <label>Phone Number</label>
             <input
@@ -132,9 +200,6 @@
             </div>
             <small class="text-muted">10-12 digits only</small>
           </div>
-        </div>
-
-        <div class="row mt-2">
           <div class="col-md-4">
             <label>Designation</label>
             <input
@@ -149,7 +214,6 @@
               Designation cannot exceed 100 characters
             </div>
           </div>
-
           <div class="col-md-4">
             <label>Employee ID</label>
             <input
@@ -164,7 +228,9 @@
               Employee ID cannot exceed 50 characters
             </div>
           </div>
+        </div>
 
+        <div class="row mt-2">
           <div class="col-md-4">
             <label>
               Status
@@ -174,10 +240,7 @@
               <option *ngFor="let s of statusList" [value]="s.value">{{ s.name }}</option>
             </select>
           </div>
-        </div>
-
-        <div class="row mt-2">
-          <div class="col-md-3">
+          <div class="col-md-4">
             <label>
               Tenant
               <span class="text-danger">*</span>
@@ -195,8 +258,7 @@
             </select>
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.tenant_id">Tenant is required</div>
           </div>
-
-          <div class="col-md-3">
+          <div class="col-md-4">
             <label>
               Company
               <span class="text-danger">*</span>
@@ -214,7 +276,11 @@
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_id">Company is required</div>
           </div>
 
-          <div class="col-md-3">
+        </div>
+
+        <div class="row mt-2">
+
+          <div class="col-md-4">
             <label>
               Department
               <span class="text-danger">*</span>
@@ -231,7 +297,7 @@
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.department_id">Department is required</div>
           </div>
 
-          <div class="col-md-3">
+          <div class="col-md-4">
             <label>
               Role
               <span class="text-danger">*</span>
@@ -255,6 +321,13 @@
           <button type="button" class="btn btn-primary" (click)="saveUser()">{{ isEditMode ? 'Update' : 'Save' }}</button>
           <button type="button" class="btn btn-secondary ms-2" (click)="goToList()">Cancel</button>
         </div>
+      </div>
+      <div *ngIf="formSubmitted && getFormErrors().length" class="alert alert-danger">
+        <ul class="mb-0">
+          <li *ngFor="let err of getFormErrors()">
+            {{ err }}
+          </li>
+        </ul>
       </div>
     </app-card>
   </div>

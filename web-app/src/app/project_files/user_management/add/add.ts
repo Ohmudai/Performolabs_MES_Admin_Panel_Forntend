@@ -18,11 +18,14 @@ export class Add implements OnInit {
   isEditMode = false;
   userId: any;
   formSubmitted = false;
+  showpassword:boolean=false
+  showConfirmpassword:boolean=false
 
   formData: any = {
     username: '',
     email: '',
     password: '',
+    confirm_password:'',
     first_name: '',
     last_name: '',
     phone_number: '',
@@ -46,7 +49,7 @@ export class Add implements OnInit {
 
   // Validation patterns
   validationPatterns = {
-    username: /^[a-zA-Z0-9_]{3,50}$/,
+    // username: /^[a-zA-Z0-9_]{3,50}$/,
     email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
     password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
     phone: /^[0-9]{10,12}$/,
@@ -173,12 +176,15 @@ export class Add implements OnInit {
   }
 
   validateUsername(): boolean {
-    if (!this.formData.username) return false;
-    return this.validationPatterns.username.test(this.formData.username);
+    if (!this.formData.username) 
+      return false;
+    return true
+   
   }
 
   validateEmail(): boolean {
-    if (!this.formData.email) return false;
+    // if (!this.formData.email) return false;
+     if (!this.formData.email) return true;
     return this.validationPatterns.email.test(this.formData.email);
   }
 
@@ -194,12 +200,12 @@ export class Add implements OnInit {
   }
 
   validateFirstName(): boolean {
-    if (!this.formData.first_name) return true;
+    if (!this.formData.first_name) return false;
     return this.validationPatterns.name.test(this.formData.first_name);
   }
 
   validateLastName(): boolean {
-    if (!this.formData.last_name) return true;
+    if (!this.formData.last_name) return false;
     return this.validationPatterns.name.test(this.formData.last_name);
   }
 
@@ -212,6 +218,7 @@ export class Add implements OnInit {
     if (!this.formData.designation) return true;
     return this.formData.designation.length <= 100;
   }
+ 
 
   getPasswordStrength(): string {
     if (!this.formData.password) return '';
@@ -239,7 +246,7 @@ export class Add implements OnInit {
   isFormValid(): boolean {
     // Check required fields
     if (!this.formData.username || !this.validateUsername()) return false;
-    if (!this.formData.email || !this.validateEmail()) return false;
+    if (!this.validateEmail()) return false;
     if (!this.isEditMode && (!this.formData.password || !this.validatePassword())) return false;
     if (!this.formData.tenant_id) return false;
     if (!this.formData.company_id) return false;
@@ -256,6 +263,7 @@ export class Add implements OnInit {
 
   saveUser() {
     this.formSubmitted = true;
+    console.log("the form data is ", this.formData)
 
     if (!this.isFormValid()) {
       // Scroll to first error
@@ -341,5 +349,108 @@ export class Add implements OnInit {
 
   goToList() {
     this.router.navigate(['/admin/client_users/list']);
+  }
+
+
+   updateUsername() {
+  const first = (this.formData.first_name || '').trim();
+  const last = (this.formData.last_name || '').trim();
+
+  this.formData.username = [first, last]
+    .filter(Boolean)
+    .join('.')
+    .toLowerCase();
+}
+
+generatePassword(length: number = 12): string {
+
+  const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const lower = 'abcdefghijklmnopqrstuvwxyz';
+  const numbers = '0123456789';
+
+  // ONLY allowed special chars from regex
+  const special = '@$!%*?&';
+
+  const allChars = upper + lower + numbers + special;
+
+  // Ensure at least one from each category
+  let passwordArray = [
+    upper[Math.floor(Math.random() * upper.length)],
+    lower[Math.floor(Math.random() * lower.length)],
+    numbers[Math.floor(Math.random() * numbers.length)],
+    special[Math.floor(Math.random() * special.length)]
+  ];
+
+  // Fill remaining length
+  for (let i = passwordArray.length; i < length; i++) {
+    passwordArray.push(
+      allChars[Math.floor(Math.random() * allChars.length)]
+    );
+  }
+
+  // Shuffle properly
+  for (let i = passwordArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [passwordArray[i], passwordArray[j]] = [passwordArray[j], passwordArray[i]];
+  }
+
+  return passwordArray.join('');
+}
+
+togglePasswordVisibility(){
+  this.showpassword=!this.showpassword
+  this.cd.detectChanges();
+}
+toggleConfirmPasswordVisibility(){
+  this.showConfirmpassword=!this.showConfirmpassword
+  this.cd.detectChanges();
+
+}
+toggleAutoGeneratePassword(event:any) {
+  console.log("generating")
+  if (event.target.checked) {
+    this.formData.password = this.generatePassword();
+    this.formData.confirm_password=this.formData.password
+    if(this.formData.password===this.formData.confirm_password){
+      console.log("password matched");
+    // }
+    
+  } else {
+    this.formData.password = '';
+    this.formData.confirm_password = '';
+  }
+}
+}
+passwordsMatch(): boolean {
+    if (this.isEditMode && !this.formData.password) return true;
+    return this.formData.password === this.formData.confirm_password;
+  }
+
+getFormErrors(): string[] {
+    const errors: string[] = [];
+    if (!this.formData.username || !this.formData.username.trim()) {
+      errors.push('Username is required');
+    }
+    if (!this.formData.first_name || !this.formData.first_name.trim()) {
+      errors.push('First Name is required');
+    }
+    if (!this.formData.last_name || !this.formData.last_name.trim()) {
+      errors.push('Last Name is required');
+    }
+
+  
+    if (!this.validatePhone()) {
+      errors.push('Invalid Phone Number');
+    }
+
+    if (!this.validatePassword()) {
+      errors.push('Password must be strong (min 8 chars, 1 uppercase, 1 number, 1 special char)');
+    }
+
+    if (!this.passwordsMatch()) {
+      errors.push('Passwords do not match');
+    }
+
+    return errors;
   }
 }
