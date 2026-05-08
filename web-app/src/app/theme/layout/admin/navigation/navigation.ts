@@ -88,36 +88,36 @@ export const NavigationItems: NavigationItem[] = [
       }
     ]
   },
-  {
-    id: 'tenant_management_group',
-    title: 'Unit Management',
-    type: 'group',
-    icon: 'feather icon-settings',
-    role: [Role.Admin, Role.SuperAdmin],
-    children: [
-      {
-        id: 'tenant_management',
-        title: 'Unit Details',
-        type: 'collapse',
-        icon: 'feather icon-briefcase',
-        role: [Role.Admin, Role.SuperAdmin],
-        children: [
-          {
-            id: 'tenant_view_user',
-            title: 'View Units',
-            type: 'item',
-            url: '/admin/tenant/list'
-          },
-          {
-            id: 'tenant_add_user',
-            title: 'Add Units',
-            type: 'item',
-            url: '/admin/tenant/add'
-          }
-        ]
-      }
-    ]
-  },
+  // {
+  //   id: 'tenant_management_group',
+  //   title: 'Unit Management',
+  //   type: 'group',
+  //   icon: 'feather icon-settings',
+  //   role: [Role.Admin, Role.SuperAdmin],
+  //   children: [
+  //     {
+  //       id: 'tenant_management',
+  //       title: 'Unit Details',
+  //       type: 'collapse',
+  //       icon: 'feather icon-briefcase',
+  //       role: [Role.Admin, Role.SuperAdmin],
+  //       children: [
+  //         {
+  //           id: 'tenant_view_user',
+  //           title: 'View Units',
+  //           type: 'item',
+  //           url: '/admin/tenant/list'
+  //         },
+  //         {
+  //           id: 'tenant_add_user',
+  //           title: 'Add Units',
+  //           type: 'item',
+  //           url: '/admin/tenant/add'
+  //         }
+  //       ]
+  //     }
+  //   ]
+  // },
   {
     id: 'tenant_management_group',
     title: 'Role Management',

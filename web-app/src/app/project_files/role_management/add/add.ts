@@ -68,8 +68,8 @@ export class Add implements OnInit {
     });
   }
   loadDropdowns() {
-    this.commonService.getTenants().subscribe((res) => {
-      this.tenantList = res;
+    this.commonService.getCompanies().subscribe((res) => {
+      this.companyList = res;
       this.cd.detectChanges();
     });
     if (!this.formData.tenant_id) {
@@ -116,7 +116,6 @@ export class Add implements OnInit {
   }
 
   saveTenant() {
-    console.log('Form data before submission:', this.formData);
     this.formSubmitted = true;
 
     if (!this.isFormValid()) {
@@ -187,13 +186,6 @@ export class Add implements OnInit {
   ontenantChange(tenantId: number) {
     console.log('Selected tenant ID:', tenantId);
     const companyId = this.tenantList.find((tenant) => tenant.id === Number(tenantId))?.company_id;
-
-    this.commonService.getCompaniesById(companyId).subscribe((res) => {
-      const data = res;
-
-      this.companyList = Array.isArray(data) ? data : [data];
-      this.cd.detectChanges();
-    });
 
     this.commonService.getRoles().subscribe((res) => {
       const seen = new Map();
