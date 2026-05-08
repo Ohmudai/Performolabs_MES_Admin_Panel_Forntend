@@ -94,6 +94,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('./project_files/department_management/department-management-module').then((m) => m.DepartmentManagementModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'menu_mgmt',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/menu_access_mgmt/menu_access_mgmt-module').then((m) => m.MenuAccessMgmtModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },

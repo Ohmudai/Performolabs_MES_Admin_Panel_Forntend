@@ -1,0 +1,82 @@
+<div class="row">
+  <div class="col-sm-12">
+
+    <app-card hidHeader="false">
+
+      <form class="space-y-4" name="SubGroupForm" id="SubGroupForm" #SubGroupForm="ngForm" autocomplete="off">
+
+        <div class="d-flex justify-content-end align-items-center">
+
+          <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
+
+        </div>
+
+        <div class="row gx-2">
+
+          <div class="col-md-2">
+
+            <pl-number name="s_no" id="s_no" title="S No" required [decimal]="0" [min]="1"
+              [(ngModel)]="SubGroupFormData.s_no">
+            </pl-number>
+
+          </div>
+
+          <div class="col-md-4">
+
+            <pl-text name="name" id="name" title="Sub Group name" required (change)="formatText()" [(ngModel)]="SubGroupFormData.name">
+            </pl-text>
+
+          </div>
+
+
+          <div class="col-md-4">
+
+            <pl-text name="unique_id" id="unique_id" title="ID" required readonly="true"
+              [(ngModel)]="SubGroupFormData.unique_id">
+            </pl-text>
+
+          </div>
+
+   
+
+
+        </div>
+
+        <div class="row gx-2">
+
+          <div class="col-md-6">
+
+            <pl-select id="icon" name="icon" title="Icon" bindValue="value" bindLabel="name" [options]="icon_list"
+              [(ngModel)]="SubGroupFormData.icon">
+            </pl-select>
+
+          </div>
+
+
+          <div class="col-md-2">
+
+            <pl-select id="status" name="status" title="Status" bindValue="value" bindLabel="name"
+              [options]="statusOptions" [(ngModel)]="SubGroupFormData.status">
+            </pl-select>
+
+          </div>
+
+   
+
+
+        </div>
+
+      </form>
+
+      <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
+
+        <button class="btn btn-primary mb-2" (click)="save();SaveCliked=false"
+          [disabled]="SubGroupForm.invalid || SaveCliked">
+          Save
+        </button>
+      </div>
+
+    </app-card>
+
+  </div>
+</div>

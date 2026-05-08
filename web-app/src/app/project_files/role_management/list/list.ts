@@ -16,11 +16,11 @@ import { ToastrService } from 'ngx-toastr';
 export class List implements OnInit {
   isLoading: boolean = false;
   roles: any[] = [];
-  selectedRole:any = {};
+  selectedRole: any = {};
   searchText: string = '';
-filteredRoles: any[] = [];
+  filteredRoles: any[] = [];
 
- allowedFileTypes = [
+  allowedFileTypes = [
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     'application/vnd.ms-excel'
   ];
@@ -34,8 +34,8 @@ filteredRoles: any[] = [];
     private tenantService: TenantService,
     private roleService: RoleService,
     private modalService: NgbModal,
-     private toastr: ToastrService
-  ) {}
+    private toastr: ToastrService
+  ) { }
 
   ngOnInit() {
     this.isLoading = true;
@@ -62,51 +62,58 @@ filteredRoles: any[] = [];
     this.router.navigate(['/admin/roles/edit', role.id]);
   }
 
-   deleteTenant(role : any) {
-     this.roleService.deleteRole(role.id).subscribe({
+  ConfigMenu(role: any) {
+    this.router.navigate(['/admin/roles/menu_config'], {
+      queryParams: { role_id: role.id }
+    });
+  }
+
+  deleteTenant(role: any) {
+    this.roleService.deleteRole(role.id).subscribe({
       next: (deletedRole) => {
         this.roleService.getRoles().subscribe({
-        next: (data) => {
-          this.filteredRoles = data;
-          this.roles = data;      
-          this.cd.detectChanges();
-          this.toastr.success('Role deleted successfully');
-          this.modalService.dismissAll(); 
-        },
-        error: (err) => {
-          this.modalService.dismissAll();
-          this.toastr.error(err.error.error);}
-      });
+          next: (data) => {
+            this.filteredRoles = data;
+            this.roles = data;
+            this.cd.detectChanges();
+            this.toastr.success('Role deleted successfully');
+            this.modalService.dismissAll();
+          },
+          error: (err) => {
+            this.modalService.dismissAll();
+            this.toastr.error(err.error.error);
+          }
+        });
 
-    
-      
+
+
 
       },
-      error: (err) => { 
-        console.log(err.error) 
-        this.modalService.dismissAll(); 
+      error: (err) => {
+        console.log(err.error)
+        this.modalService.dismissAll();
         this.toastr.error(err.error.error);
       }
     });
   }
-   openDeleteModal(templateRef: any,role:any) {
+  openDeleteModal(templateRef: any, role: any) {
     this.selectedRole = { ...role };
-    this.modalService.open(templateRef, { size: 'lg',centered: true });
+    this.modalService.open(templateRef, { size: 'lg', centered: true });
   }
   filterData() {
-  const search = this.searchText.toLowerCase().trim();
+    const search = this.searchText.toLowerCase().trim();
 
-  if (!search) {
-    this.filteredRoles = this.roles;
-    return;
+    if (!search) {
+      this.filteredRoles = this.roles;
+      return;
+    }
+
+    this.filteredRoles = this.roles.filter(role =>
+      Object.keys(role).some(key =>
+        String((role as any)[key]).toLowerCase().includes(search)
+      )
+    );
   }
-
-  this.filteredRoles = this.roles.filter(role =>
-    Object.keys(role).some(key =>
-      String((role as any)[key]).toLowerCase().includes(search)
-    )
-  );
-}
 
 
 }

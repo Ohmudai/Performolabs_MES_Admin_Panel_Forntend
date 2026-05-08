@@ -97,10 +97,21 @@ body.gradient-rtl {
 
 @import 'scss/layout-dark';
 
-@import 'ag-grid-community/styles/ag-grid.css';
-@import 'ag-grid-community/styles/ag-theme-alpine.css';
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
 
 /* Example override */
 .form-control {
   line-height: 1.2em;
+}
+
+/* ng-select invalid */
+.ng-select.is-invalid .ng-select-container {
+  border: 1px solid #dc3545 !important;
+}
+
+/* error text */
+.error-messages {
+  color: #dc3545;
+  font-size: 12px;
 }

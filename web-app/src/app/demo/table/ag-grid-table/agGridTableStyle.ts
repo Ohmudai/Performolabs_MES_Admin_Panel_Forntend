@@ -25,9 +25,9 @@ export function createAgGridTheme(isDarkMode: string) {
     menuBackgroundColor: isDarkMode === 'dark' ? '#2a3139' : '#fff',
     headerRowBorder: true,
     rowBorder: true,
-    headerFontSize: 10,
+    headerFontSize: 11,
     headerTextColor: 'var(--bs-table-color)',
-    spacing: '6px',
-    dataFontSize: 8
+    spacing: '8px',
+    dataFontSize: 11
   });
 }
