@@ -18,7 +18,7 @@
             <input
               type="text"
               name="user_username"
-              class="form-control"
+              class="form-control custom-read-only"
               [class.is-invalid]="formSubmitted && (!formData.username)"
               [class.is-valid]="formData.username "
               [(ngModel)]="formData.username"
@@ -73,9 +73,7 @@
               (blur)="validateFirstName()"
               (ngModelChange)="updateUsername()"
             />
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.first_name">
-              First name is required
-            </div>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.first_name">First name is required</div>
           </div>
           <div class="col-md-4">
             <label>Last Name</label>
@@ -90,9 +88,7 @@
               (blur)="validateLastName()"
               (ngModelChange)="updateUsername()"
             />
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.last_name && !validateLastName()">
-              Last name is required
-            </div>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.last_name && !validateLastName()">Last name is required</div>
           </div>
         </div>
 
@@ -104,7 +100,7 @@
               name="email"
               class="form-control"
               [class.is-invalid]="formSubmitted && ( !validateEmail())"
-               [class.is-valid]="formData.email && validateEmail()"
+              [class.is-valid]="formData.email && validateEmail()"
               [(ngModel)]="formData.email"
               required
               autocomplete="off"
@@ -275,11 +271,9 @@
             </select>
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company_id">Company is required</div>
           </div>
-
         </div>
 
         <div class="row mt-2">
-
           <div class="col-md-4">
             <label>
               Department
@@ -324,9 +318,7 @@
       </div>
       <div *ngIf="formSubmitted && getFormErrors().length" class="alert alert-danger">
         <ul class="mb-0">
-          <li *ngFor="let err of getFormErrors()">
-            {{ err }}
-          </li>
+          <li *ngFor="let err of getFormErrors()">{{ err }}</li>
         </ul>
       </div>
     </app-card>
