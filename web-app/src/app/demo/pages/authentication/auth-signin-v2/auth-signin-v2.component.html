@@ -35,20 +35,23 @@
         </ul> -->
         <h3 class="mb-4 f-w-400 text-center">SignIn</h3>
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-          <div class="input-group mb-3">
+         <div class="input-group mb-3">
             <span class="input-group-text" id="basic-addon1"><i class="feather icon-mail"></i></span>
             <input
               class="form-control"
-              [class.is-invalid]="loginForm.get('email')!.hasError('required') && loginForm.get('email')!.touched"
-              type="email"
-              id="email"
-              placeholder="Enter email"
-              formControlName="email"
+              [class.is-invalid]="submitted && loginForm.get('identifier')!.hasError('required') && loginForm.get('identifier')!.touched"
+              type="text"
+              id="identifier"
+              placeholder="Enter email, username or phone number"
+              formControlName="identifier"
             />
 
-            <div *ngIf="loginForm.get('email')!.hasError('required') && loginForm.get('email')!.touched" class="invalid-feedback">
-              <div>Email is required and must be valid</div>
+            <div *ngIf="loginForm.get('identifier')!.hasError('required') && loginForm.get('identifier')!.touched" class="invalid-feedback">
+              <div>Email, Username or Phone number is required and must be valid</div>
             </div>
+            <small class="text-danger" *ngIf="submitted && loginForm.get('identifier')?.hasError('invalidIdentifier')">
+              Enter a valid Email, Username or Phone number
+            </small>
           </div>
           <div class="input-group mb-4">
             <span class="input-group-text" id="basic-addon2"><i class="feather icon-lock"></i></span>

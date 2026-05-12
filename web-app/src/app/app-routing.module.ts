@@ -96,6 +96,13 @@ const routes: Routes = [
         data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
+        path: 'admin_users',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/admin_user_management/admin-user-management-module').then((m) => m.AdminUserManagementModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
         path: 'menu_mgmt',
         canActivateChild: [AuthGuardChild],
         loadChildren: () =>

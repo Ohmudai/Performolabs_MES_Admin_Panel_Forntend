@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { Router, ActivatedRoute } from '@angular/router';
 import { form, Field } from '@angular/forms/signals';
 
-import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule, NgControl } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule, NgControl, AbstractControl, ValidationErrors } from '@angular/forms';
 
 import { SharedModule } from 'src/app/theme/shared/shared.module';
 import { AuthenticationService } from 'src/app/theme/shared/service/authentication.service';
@@ -18,7 +18,7 @@ interface Roles {
 }
 
 interface LoginData {
-  email: string;
+  identifier: string;
   password: string;
 }
 
@@ -67,12 +67,39 @@ export class AuthSigninV2Component implements OnInit {
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
 
     this.loginForm = this.formBuilder.group({
-      email: ['', [Validators.required, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)]],
+      identifier: ['', [Validators.required, this.identifierValidator]],
       password: ['', [Validators.required, Validators.pattern(/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9])(?!.* ).{6,16}$/)]]
     });
   }
 
   public loginForm!: FormGroup;
+
+
+   identifierValidator(control: AbstractControl): ValidationErrors | null {
+    
+    const value = control.value;
+
+    if (!value) return null;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\d{10,12}$/;
+    const usernameRegex = /^[a-zA-Z0-9_.-]{3,30}$/;
+
+    if (emailRegex.test(value)  ) {
+      console.log('Email is valid');
+      return null;
+    }
+    if(phoneRegex.test(value) ){
+      console.log('Phone number is valid');
+      return null;
+    }
+    if(usernameRegex.test(value)){
+      console.log('Username is valid');
+      return null;
+    }
+
+    return { invalidIdentifier: true };
+  }
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
@@ -85,7 +112,7 @@ export class AuthSigninV2Component implements OnInit {
     this.loading = true;
     this.error = '';
 
-    this.authenticationService.login(this.loginForm.value.email, this.loginForm.value.password).subscribe({
+    this.authenticationService.login(this.loginForm.value.identifier, this.loginForm.value.password).subscribe({
       next: () => {
         this.router.navigate([DASHBOARD_PATH]);
       },

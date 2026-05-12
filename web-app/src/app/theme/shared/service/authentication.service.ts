@@ -127,8 +127,8 @@ export class AuthenticationService implements OnDestroy {
     return this.currentUserValue?.user?.name || 'John Doe';
   }
 
-  login(email: string, password: string) {
-    return this.http.post<User>(`${environment.apiUrl}/api/admin/login/`, { email, password }).pipe(
+  login(identifier: string, password: string) {
+    return this.http.post<User>(`${environment.apiUrl}/api/admin/login/`, { identifier, password }).pipe(
       switchMap((data: User) => {
         const userDetails = {
           user: {
