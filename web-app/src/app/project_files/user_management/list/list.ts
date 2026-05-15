@@ -77,15 +77,28 @@ export class List implements OnInit {
     this.router.navigate(['/admin/client_users/edit', user.user_id]);
   }
 
-  updatePaginatedUsers() {
-    const startIndex = this.pageIndex * this.pageSize;
-    const endIndex = startIndex + this.pageSize;
 
-    this.paginatedUsers = this.filteredUsers.slice(startIndex, endIndex);
+ updatePaginatedUsers() {
+  let dataToPaginate = this.filteredUsers;
 
-    this.length = this.filteredUsers.length;
+  // Apply admin filter
+  if (this.isFilterActive) {
+    dataToPaginate = this.filteredUsers.filter(
+      (user) => user.role__name?.toLowerCase() === 'admin'
+    );
   }
 
+  // Set correct paginator length
+  this.length = dataToPaginate.length;
+
+  // Pagination
+  const startIndex = this.pageIndex * this.pageSize;
+  const endIndex = startIndex + this.pageSize;
+
+  this.paginatedUsers = dataToPaginate.slice(startIndex, endIndex);
+
+  this.cd.detectChanges();
+}
   onPageChange(event: PageEvent) {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
@@ -280,15 +293,15 @@ export class List implements OnInit {
     link.download = 'bulkUpload_sample.xlsx';
     link.click();
   }
-  onFilterByAdmin() {
-    this.isFilterActive = !this.isFilterActive;
-    if (this.isFilterActive) {
-      console.log(this.users);
-      this.filteredUsers = this.users.filter((user) => user.role__name?.toLowerCase() === 'admin');
-      this.cd.detectChanges();
-      console.log(this.filteredUsers);
-    } else {
-      this.filteredUsers = this.users;
-    }
+ onFilterByAdmin() {
+  this.isFilterActive = !this.isFilterActive;
+
+  this.pageIndex = 0;
+
+  if (this.paginator) {
+    this.paginator.firstPage();
   }
+
+  this.updatePaginatedUsers();
+}
 }

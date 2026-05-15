@@ -4,16 +4,14 @@ import { Observable, map } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 export interface User {
-  user_id: number;
+  admin_user_id: number;
   username: string;
-  tenant_id: number | null;
   email: string;
   first_name: string;
   last_name: string;
-  phone_number: string;
-  designation: string | null;
+  phone: string;
+  is_active: boolean;
   role_id: number;
-  role__name: string;
 }
 
 interface ApiListResponse {
@@ -55,7 +53,7 @@ export class AdminUserService {
   // Get user by id api
   getUserById(id: any): Observable<User> {
     return this.http
-      .get<ApiSingleResponse>(`${this.baseUrl}/client-user/${id}`, {
+      .get<ApiSingleResponse>(`${this.baseUrl}/user/${id}`, {
         headers: this.getHeaders()
       })
       .pipe(map((res) => res.data));
@@ -68,23 +66,14 @@ export class AdminUserService {
 
   // Update user api
   updateUser(id: any, payload: any): Observable<any> {
-    return this.http.put(`${this.baseUrl}/client-user/${id}/`, payload, { headers: this.getHeaders() });
+    return this.http.put(`${this.baseUrl}/user/${id}/`, payload, { headers: this.getHeaders() });
   }
 
   // Delete user api
-  deleteUser(id: any): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/client-user/${id}/`, { headers: this.getHeaders() });
+  deleteUser(ids: any): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/user/`, { headers: this.getHeaders(), body: { ids } });
   }
 
-  bulkuserDelete(user_ids: any): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/normal-user/bulk-delete/`, { headers: this.getHeaders(), body: { user_ids } });
-}
 
- //bulk upload user api
-  bulkUploadCompanies(file: File): Observable<any> {
-    const formData = new FormData();
-    formData.append('file', file);
 
-    return this.http.post(`${this.baseUrl}/client-user/bulk-upload/`, formData, { headers: this.getHeaders() });
-  }
 }

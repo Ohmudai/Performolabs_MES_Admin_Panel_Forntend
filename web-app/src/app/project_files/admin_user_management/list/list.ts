@@ -1,9 +1,9 @@
 import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
-// import { UserList, User } from 'src/app/theme/shared/service/user-list';
-import { ClientUserService, User } from 'src/app/theme/shared/service/client-user';
-import {AdminUserService} from 'src/app/theme/shared/service/admin-user-services';
+// import { UserList} from 'src/app/theme/shared/service/user-list';
+import { ClientUserService } from 'src/app/theme/shared/service/client-user';
+import { AdminUserService, User } from 'src/app/theme/shared/service/admin-user-services';
 
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -76,17 +76,28 @@ export class List implements OnInit {
     this.router.navigate(['/admin/admin_users/add']);
   }
 
-  editUser(user: User) {
-    this.router.navigate(['/admin/admin_users/edit', user.user_id]);
+  editUser(user: any) {
+    this.router.navigate(['/admin/admin_users/edit', user.admin_user_id]);
   }
 
   updatePaginatedUsers() {
+    let dataToPaginate = this.filteredUsers;
+
+    // Apply admin filter
+    if (this.isFilterActive) {
+      dataToPaginate = this.filteredUsers.filter((user) => user.role_id === 4);
+    }
+
+    // Set correct paginator length
+    this.length = dataToPaginate.length;
+
+    // Pagination
     const startIndex = this.pageIndex * this.pageSize;
     const endIndex = startIndex + this.pageSize;
 
-    this.paginatedUsers = this.filteredUsers.slice(startIndex, endIndex);
+    this.paginatedUsers = dataToPaginate.slice(startIndex, endIndex);
 
-    this.length = this.filteredUsers.length;
+    this.cd.detectChanges();
   }
 
   onPageChange(event: PageEvent) {
@@ -97,9 +108,10 @@ export class List implements OnInit {
   }
 
   deleteUser(user: any) {
-    this.userService.deleteUser(user.user_id).subscribe({
+    const ids = [user.admin_user_id];
+    this.adminUserService.deleteUser(ids).subscribe({
       next: (deletedUser) => {
-        this.userService.getUsers().subscribe({
+        this.adminUserService.getUsers().subscribe({
           next: (data) => {
             console.log('Updated users after deletion:', data);
             this.filteredUsers = data;
@@ -190,57 +202,60 @@ export class List implements OnInit {
       return;
     }
   }
-  submitBulkUpload() {
-    this.isFileSubmitted = true;
+  // submitBulkUpload() {
+  //   this.isFileSubmitted = true;
 
-    if (this.isFileSubmitted && !this.selectedFile) {
-      this.fileError = true;
-      return;
-    }
-    this.userService.bulkUploadCompanies(this.selectedFile!).subscribe({
-      next: (response: any) => {
-        this.userService.getUsers().subscribe({
-          next: (data) => {
-            this.users = data;
-            this.filteredUsers = data;
-            this.selectedUsers = [];
-            this.pageIndex = 0;
-            this.updatePaginatedUsers();
-            this.cd.detectChanges();
-            this.toastr.success(response.message);
-            this.modalService.dismissAll();
-          },
-          error: (err) => {
-            this.modalService.dismissAll();
-            console.error('Error fetching updated users', err);
-            this.toastr.error('Failed to upload user');
-          }
-        });
-      },
-      error: (err) => {
-        this.modalService.dismissAll();
-        this.toastr.error(err.error?.message);
-      }
-    });
-  }
+  //   if (this.isFileSubmitted && !this.selectedFile) {
+  //     this.fileError = true;
+  //     return;
+  //   }
+  //   this.userService.bulkUploadCompanies(this.selectedFile!).subscribe({
+  //     next: (response: any) => {
+  //       this.userService.getUsers().subscribe({
+  //         next: (data) => {
+  //           this.users = data;
+  //           this.filteredUsers = data;
+  //           this.selectedUsers = [];
+  //           this.pageIndex = 0;
+  //           this.updatePaginatedUsers();
+  //           this.cd.detectChanges();
+  //           this.toastr.success(response.message);
+  //           this.modalService.dismissAll();
+  //         },
+  //         error: (err) => {
+  //           this.modalService.dismissAll();
+  //           console.error('Error fetching updated users', err);
+  //           this.toastr.error('Failed to upload user');
+  //         }
+  //       });
+  //     },
+  //     error: (err) => {
+  //       this.modalService.dismissAll();
+  //       this.toastr.error(err.error?.message);
+  //     }
+  //   });
+  // }
   selectUser(user: any, event: any) {
     if (event.target.checked) {
-      this.selectedUsers.push(user.user_id);
+      this.selectedUsers.push(user.admin_user_id);
     } else {
-      this.selectedUsers = this.selectedUsers.filter((u) => u !== user.user_id);
+      this.selectedUsers = this.selectedUsers.filter((u) => u !== user.admin_user_id);
     }
   }
   deleteAllSelectedUser() {
     if (this.selectedUsers.length === 0) {
       this.modalService.dismissAll();
-      const allusers_ids = this.users.map((user) => user.user_id);
-      this.userService.bulkuserDelete(allusers_ids).subscribe({
+      const allusers_ids = this.users.map((user) => user.admin_user_id);
+      console.log('All user ids for deletion:', allusers_ids);
+      this.adminUserService.deleteUser(allusers_ids).subscribe({
         next: (response) => {
-          this.userService.getUsers().subscribe({
+          this.adminUserService.getUsers().subscribe({
             next: (data) => {
               this.users = data;
               this.filteredUsers = data;
               this.selectedUsers = [];
+              this.pageIndex = 0;
+              this.updatePaginatedUsers();
               this.cd.detectChanges();
               this.toastr.success(response.message);
               this.modalService.dismissAll();
@@ -253,13 +268,15 @@ export class List implements OnInit {
         }
       });
     } else {
-      this.userService.bulkuserDelete(this.selectedUsers).subscribe({
+      this.adminUserService.deleteUser(this.selectedUsers).subscribe({
         next: (response) => {
-          this.userService.getUsers().subscribe({
+          this.adminUserService.getUsers().subscribe({
             next: (data) => {
               this.users = data;
               this.filteredUsers = data;
               this.selectedUsers = [];
+              this.pageIndex = 0;
+              this.updatePaginatedUsers();
               this.cd.detectChanges();
               this.toastr.success(response.message);
               this.modalService.dismissAll();
@@ -285,13 +302,13 @@ export class List implements OnInit {
   }
   onFilterByAdmin() {
     this.isFilterActive = !this.isFilterActive;
-    if (this.isFilterActive) {
-      console.log(this.users);
-      this.filteredUsers = this.users.filter((user) => user.role__name?.toLowerCase() === 'admin');
-      this.cd.detectChanges();
-      console.log(this.filteredUsers);
-    } else {
-      this.filteredUsers = this.users;
+
+    this.pageIndex = 0;
+
+    if (this.paginator) {
+      this.paginator.firstPage();
     }
+
+    this.updatePaginatedUsers();
   }
 }

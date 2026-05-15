@@ -185,14 +185,14 @@
             <label>Phone Number</label>
             <input
               type="tel"
-              name="phone_number"
+              name="phone"
               class="form-control"
-              [class.is-invalid]="formSubmitted && formData.phone_number && !validatePhone()"
-              [class.is-valid]="formData.phone_number && validatePhone()"
-              [(ngModel)]="formData.phone_number"
+              [class.is-invalid]="formSubmitted && formData.phone && !validatePhone()"
+              [class.is-valid]="formData.phone && validatePhone()"
+              [(ngModel)]="formData.phone"
               (blur)="validatePhone()"
             />
-            <div class="invalid-feedback" *ngIf="formSubmitted && formData.phone_number && !validatePhone()">
+            <div class="invalid-feedback" *ngIf="formSubmitted && formData.phone && !validatePhone()">
               Please enter a valid phone number (10-12 digits)
             </div>
             <small class="text-muted">10-12 digits only</small>
@@ -202,7 +202,7 @@
               Status
               <span class="text-danger">*</span>
             </label>
-            <select name="status_id" class="form-select" [(ngModel)]="formData.status_id" required>
+            <select name="is_active" class="form-select" [(ngModel)]="formData.is_active" required>
               <option *ngFor="let s of statusList" [value]="s.value">{{ s.name }}</option>
             </select>
           </div>

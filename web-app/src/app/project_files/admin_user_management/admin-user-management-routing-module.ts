@@ -10,6 +10,10 @@ const routes: Routes = [
   {
     path:'add',
     component:Add
+  },
+   {
+    path:'edit/:id',
+    component:Add
   }
 ];
 

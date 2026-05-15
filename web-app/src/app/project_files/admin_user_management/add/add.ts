@@ -30,7 +30,7 @@ export class Add implements OnInit {
     first_name: '',
     last_name: '',
     phone: '',
-    status_id: 1,
+    is_active: 1,
    
   };
 
@@ -81,16 +81,21 @@ export class Add implements OnInit {
  
 
   loadUserData() {
-    this.clientUserService.getUserById(this.userId).subscribe((res: any) => {
+    this.adminUserService.getUserById(this.userId).subscribe((res: any) => {
       const userData = res.data || res;
+      console.log("the user data is ", userData);
       setTimeout(() => {
         this.formData = {
           ...userData,
           password: '',
-          username: userData.username || '',
-          email: userData.email || '',
-          company_id: userData.company_id || null
+          username: userData.username,
+          email: userData.email,
+          first_name: userData.first_name,
+          last_name: userData.last_name ,
+          phone: userData.phone ,
+          is_active:  userData.is_active ? 1 : 0,
         };
+        this.cd.detectChanges();
       
       });
     });
@@ -217,8 +222,7 @@ export class Add implements OnInit {
       first_name: '',
       last_name: '',
       phone: '',
-
-      status_id: 1,
+      is_active: 1,
     };
   }
 
@@ -236,7 +240,7 @@ export class Add implements OnInit {
   }
 
   updateUser(cleanData: any) {
-    this.clientUserService.updateUser(this.userId, cleanData).subscribe({
+    this.adminUserService.updateUser(this.userId, cleanData).subscribe({
       next: () => {
         this.goToList();
         this.toastr.success('User updated successfully');
