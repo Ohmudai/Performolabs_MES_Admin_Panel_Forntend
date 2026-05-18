@@ -4,16 +4,16 @@
       <div class="app-card-header">
         <div class="d-flex align-items-center justify-content-between gap-col-5 w-100">
           <div class="d-flex flex-column flex-md-row align-items-start align-items-md-end gap-3 custom-width">
-           <div class="">
-             <!-- Search -->
-            <div class="flex-grow-1">
-              <label class="form-label fw-medium">Search</label>
-              <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
-            </div>
+            <div class="">
+              <!-- Search -->
+              <div class="flex-grow-1">
+                <label class="form-label fw-medium">Search</label>
+                <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
+              </div>
 
-            <!-- Filter Text -->
-            <div class="filter-text " [class.active-filter-text]="isFilterActive" (click)="onFilterByAdmin()">Filter by Admin</div>
-           </div>
+              <!-- Filter Text -->
+              <div class="filter-text" [class.active-filter-text]="isFilterActive" (click)="onFilterByAdmin()">Filter by Super Admin</div>
+            </div>
             <div class="d-md-none d-flex flex-column flex-md-row justify-content-between w-100 gap-2">
               <!-- <div class="position-relative">
                 <button class="btn btn-primary w-100" (click)="toggleDropdown()">Bulk Action</button>
@@ -23,15 +23,15 @@
                   <li><button class="dropdown-item" (click)="downloadSampleFile()">Download sample Excel file</button></li>
                 </ul>
               </div> -->
-              <button class="btn btn-outline-success" (click)="openBulkUploadModal()">
-              <i class="feather icon-upload me-1"></i>
-              Mass Upload
-            </button>
+              <!-- <button class="btn btn-outline-success" (click)="openBulkUploadModal()">
+                <i class="feather icon-upload me-1"></i>
+                Mass Upload
+              </button> -->
               <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
               <button class="btn btn-danger" (click)="openDeleteAllModal(deleteAllModal)">Delete All</button>
             </div>
           </div>
-          <div class="d-none d-md-flex flex-column flex-md-row justify-content-between  gap-2">
+          <div class="d-none d-md-flex flex-column flex-md-row justify-content-between gap-2">
             <!-- <div class="position-relative">
               <button class="btn btn-primary" (click)="toggleDropdown() ">Bulk Action</button>
 
@@ -40,10 +40,10 @@
                 <li><button class="dropdown-item" (click)="downloadSampleFile()">Download sample Excel file</button></li>
               </ul>
             </div> -->
-            <button class="btn btn-outline-success" (click)="openBulkUploadModal()">
+            <!-- <button class="btn btn-outline-success" (click)="openBulkUploadModal()">
               <i class="feather icon-upload me-1"></i>
               Mass Upload
-            </button>
+            </button> -->
             <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
             <button class="btn btn-danger" (click)="openDeleteAllModal(deleteAllModal)">Delete All</button>
           </div>
@@ -63,26 +63,21 @@
               <th>First Name</th>
               <th>Last Name</th>
               <th>Email</th>
-              <!-- <th>Phone Number</th> -->
-              <th>Company Name</th>
-              <th>Tenant Name</th>
-              <th>Designation</th>
+              <th>Phone Number</th>
               <th>Edit</th>
               <th>Delete</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let user of filteredUsers; let i = index">
+            <tr *ngFor="let user of paginatedUsers; let i = index">
               <td><input type="checkbox" (change)="selectUser(user, $event)" /></td>
-              <td>{{ i + 1 }}</td>
+              <td>{{ (pageIndex * pageSize) + i + 1 }}</td>
               <td>{{ user.username? user.username: 'N/A' }}</td>
               <td>{{ user.first_name? user.first_name: 'N/A' }}</td>
               <td>{{ user.last_name? user.last_name: 'N/A' }}</td>
               <td>{{ user.email? user.email: 'N/A' }}</td>
-              <!-- <td>{{ user.phone_number? user.phone_number: 'N/A' }}</td> -->
-              <td>{{ user.tenant__company__name? user.tenant__company__name: 'N/A' }}</td>
-              <td>{{ user.tenant__name? user.tenant__name: 'N/A' }}</td>
-              <td>{{ user.designation? user.designation: 'N/A' }}</td>
+              <td>{{ user.phone? user.phone: 'N/A' }}</td>
+            
               <td>
                 <button class="btn btn-sm btn-primary" (click)="editUser(user)">Edit</button>
               </td>
@@ -93,6 +88,14 @@
           </tbody>
         </table>
       </div>
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[5, 10, 25, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      ></mat-paginator>
     </app-card>
   </div>
 </div>
