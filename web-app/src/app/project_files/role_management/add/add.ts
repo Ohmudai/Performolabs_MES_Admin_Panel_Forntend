@@ -90,7 +90,7 @@ export class Add implements OnInit {
   }
 
   loadRolesData() {
-    this.tenantService.getTenantById(this.tenantId).subscribe((res: any) => {
+    this.tenantService.getRolesById(this.tenantId).subscribe((res: any) => {
       const tenantData = res.data || res;
       setTimeout(() => {
         this.formData = {
@@ -132,7 +132,7 @@ export class Add implements OnInit {
 
     // Clean up data
     if (cleanData.name) cleanData.name = cleanData.name.trim();
-    if (cleanData.tenant_id) cleanData.tenant_id = cleanData.tenant_id.trim();
+    // if (cleanData.tenant_id) cleanData.tenant_id = cleanData.tenant_id.trim();
     console.log('a', this.formData);
     if (this.isEditMode) {
       this.updateRole(cleanData);
@@ -164,7 +164,7 @@ export class Add implements OnInit {
           } else if (error.error.error.includes('email')) {
             this.toastr.error('Email already exists');
           } else {
-            this.toastr.error('Error creating company. Please try again.');
+            this.toastr.error('Error creating role. Please try again.');
           }
         }
       }
@@ -172,14 +172,14 @@ export class Add implements OnInit {
   }
 
   updateRole(cleanData: any) {
-    this.tenantService.updateTenant(this.tenantId, cleanData).subscribe({
+    this.tenantService.updateRole(this.tenantId, cleanData).subscribe({
       next: () => {
         this.goToList();
-        this.toastr.success('Tenant updated successfully');
+        this.toastr.success('Role updated successfully');
       },
       error: (error) => {
-        console.error('Error updating tenant:', error);
-        this.toastr.error('Error updating tenant. Please try again.');
+        console.error('Error updating role:', error);
+        this.toastr.error('Error updating role. Please try again.');
       }
     });
   }

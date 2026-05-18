@@ -16,6 +16,22 @@ export interface Role {
   permissions: Persmission;
 
 }
+export interface Company {
+  id: number;
+  name: string;
+  company_type: string;
+  address: string;
+  email: string;
+  website: string;
+  registration_number: string;
+  code: string;
+  phone: string;
+  tax_id: string;
+  tenant_id: number;
+  created_at: string;
+  updated_at: string | null;
+  deleted_at: string | null;
+}
 
 interface ApiListResponse {
   status: string;
@@ -52,6 +68,15 @@ export class RoleService {
       })
       .pipe(map((res) => res.data));
   }
+  // create role api
+  createRoles(payload: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/roles/`, payload, { headers: this.getHeaders() });
+  }
+
+  // Delete role api
+  deleteRole(id: any): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/roles/${id}/`, { headers: this.getHeaders() });
+  }
 
   // Get company by id api
   getCompanyById(id: any): Observable<Role> {
@@ -62,20 +87,12 @@ export class RoleService {
       .pipe(map((res) => res.data));
   }
 
-  // Add company api
-  createRoles(payload: any): Observable<any> {
-    return this.http.post(`${this.baseUrl}/roles/`, payload, { headers: this.getHeaders() });
-  }
-
   // Update company api
   updateCompany(id: any, payload: any): Observable<any> {
     return this.http.put(`${this.baseUrl}/companies/${id}/`, payload, { headers: this.getHeaders() });
   }
 
-  // Delete company api
-  deleteRole(id: any): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/roles/${id}/`, { headers: this.getHeaders() });
-  }
+  
 
  
 }

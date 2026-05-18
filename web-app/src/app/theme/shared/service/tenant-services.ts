@@ -64,6 +64,7 @@ export class TenantService {
       })
       .pipe(map((res) => res.data));
   }
+ 
 
   // Add tenant api
   createTenant(payload: any): Observable<any> {
@@ -79,6 +80,17 @@ export class TenantService {
   deleteTenant(id: any): Observable<any> {
     return this.http.delete(`${this.baseUrl}/tenants/${id}/`, { headers: this.getHeaders() });
   }
-
+   // Get role by id api
+  getRolesById(id: any): Observable<Company> {
+    return this.http
+      .get<ApiSingleResponse>(`${this.baseUrl}/roles/${id}`, {
+        headers: this.getHeaders()
+      })
+      .pipe(map((res) => res.data));
+  }
+  // Update role api
+  updateRole(id: any, payload: any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/roles/${id}/`, payload, { headers: this.getHeaders() });
+  }
  
 }
