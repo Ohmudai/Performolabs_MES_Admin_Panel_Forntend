@@ -94,6 +94,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('./project_files/department_management/department-management-module').then((m) => m.DepartmentManagementModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
+      }, 
+      {
+        path: 'terms-and-conditions',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/terms_and_conditions_management/terms-and-conditions-management-module').then((m) => m.TermsAndConditionsManagementModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
         path: 'admin_users',
