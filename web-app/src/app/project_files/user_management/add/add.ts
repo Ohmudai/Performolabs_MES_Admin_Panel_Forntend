@@ -135,7 +135,7 @@ export class Add implements OnInit {
       const seen = new Map();
 
       this.roleList = res
-        .filter((role: any) => role.tenant_id === Number(tenantId))
+        .filter((role: any) => role.company_id === Number(tenantId))
         .filter((role: any) => {
           if (!seen.has(role.name)) {
             console.log('Adding role to list:', role.name);

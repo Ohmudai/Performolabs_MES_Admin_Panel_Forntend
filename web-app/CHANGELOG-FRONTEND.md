@@ -319,3 +319,36 @@ All Docker deployments to development environment.
 - **Commit**: 1be24b6f8f4763e05a3a5c327f2f3ffbe9cef5a0
 
 ---
+
+## frontend-dev-2026.05.12.0630 - 2026-05-12 06:32
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #15
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.05.12.0630
+- **Deployed by**: Performolabs
+- **Commit**: 3f20c2e38880b88ead1dc8c0875a9c22f16455c2
+
+---
+
+## frontend-dev-2026.05.18.0530 - 2026-05-18 05:31
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #16
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.05.18.0530
+- **Deployed by**: Performolabs
+- **Commit**: 3f20c2e38880b88ead1dc8c0875a9c22f16455c2
+
+---
+
+## frontend-dev-2026.05.18.0559 - 2026-05-18 06:01
+- **Branch**: feature/feature_name
+- **Environment**: Development
+- **Type**: Reroll
+- **Workflow**: #17
+- **Docker Image**: performolabssolutions/admin-dev-mes-frontend:frontend-dev-2026.05.18.0559
+- **Deployed by**: Performolabs
+- **Commit**: 3f20c2e38880b88ead1dc8c0875a9c22f16455c2
+
+---
