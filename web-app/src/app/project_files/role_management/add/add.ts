@@ -28,8 +28,7 @@ export class Add implements OnInit {
 
   tenantList: any[] = [];
   companyList: any[] = [];
-  departmentList: any[] = [];
-  roleList: any[] = [];
+
   statusList = [
     { name: 'Active', value: 1 },
     { name: 'Inactive', value: 0 }
@@ -75,12 +74,6 @@ export class Add implements OnInit {
     if (!this.formData.tenant_id) {
       this.companyList = [];
     }
-    if (!this.formData.tenant_id) {
-      this.departmentList = [];
-    }
-    if (!this.formData.tenant_id) {
-      this.roleList = [];
-    }
   }
   loadCompaniesById(companyId: any) {
     this.commonService.getCompaniesById(companyId).subscribe((res) => {
@@ -95,8 +88,7 @@ export class Add implements OnInit {
       setTimeout(() => {
         this.formData = {
           ...tenantData,
-          name: tenantData.name || '',
-          tenant_id: tenantData.id || ''
+          name: tenantData.name || ''
         };
         this.cd.detectChanges();
       });
@@ -115,7 +107,7 @@ export class Add implements OnInit {
     return true;
   }
 
-  saveTenant() {
+  saveRoles() {
     this.formSubmitted = true;
 
     if (!this.isFormValid()) {
@@ -133,7 +125,7 @@ export class Add implements OnInit {
     // Clean up data
     if (cleanData.name) cleanData.name = cleanData.name.trim();
     // if (cleanData.tenant_id) cleanData.tenant_id = cleanData.tenant_id.trim();
-    console.log('a', this.formData);
+    console.log('the form data is ', this.formData);
     if (this.isEditMode) {
       this.updateRole(cleanData);
     } else {
@@ -145,7 +137,7 @@ export class Add implements OnInit {
     this.formSubmitted = false;
     this.formData = {
       name: '',
-      tenant_id: '',
+
       company_id: ''
     };
   }
@@ -183,31 +175,31 @@ export class Add implements OnInit {
       }
     });
   }
-  ontenantChange(tenantId: number) {
-    console.log('Selected tenant ID:', tenantId);
-    const companyId = this.tenantList.find((tenant) => tenant.id === Number(tenantId))?.company_id;
+  // ontenantChange(tenantId: number) {
+  //   console.log('Selected tenant ID:', tenantId);
+  //   const companyId = this.tenantList.find((tenant) => tenant.id === Number(tenantId))?.company_id;
 
-    this.commonService.getRoles().subscribe((res) => {
-      const seen = new Map();
+  //   this.commonService.getRoles().subscribe((res) => {
+  //     const seen = new Map();
 
-      this.roleList = res
-        .filter((role: any) => role.tenant_id === Number(tenantId))
-        .filter((role: any) => {
-          if (!seen.has(role.name)) {
-            console.log('Adding role to list:', role.name);
-            seen.set(role.name, true);
-            return true;
-          }
-          return false;
-        });
-      this.cd.detectChanges();
-    });
+  //     this.roleList = res
+  //       .filter((role: any) => role.tenant_id === Number(tenantId))
+  //       .filter((role: any) => {
+  //         if (!seen.has(role.name)) {
+  //           console.log('Adding role to list:', role.name);
+  //           seen.set(role.name, true);
+  //           return true;
+  //         }
+  //         return false;
+  //       });
+  //     this.cd.detectChanges();
+  //   });
 
-    this.commonService.getDepartments().subscribe((res) => {
-      this.departmentList = res.filter((dept: any) => dept.tenant === Number(tenantId));
-      this.cd.detectChanges();
-    });
-  }
+  //   this.commonService.getDepartments().subscribe((res) => {
+  //     this.departmentList = res.filter((dept: any) => dept.tenant === Number(tenantId));
+  //     this.cd.detectChanges();
+  //   });
+  // }
 
   onCompanyChange() {}
   goToList() {

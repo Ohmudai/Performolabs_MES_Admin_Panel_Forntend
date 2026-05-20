@@ -69,7 +69,9 @@ export class List implements OnInit {
   }
 
   deleteTenant(role: any) {
-    this.roleService.deleteRole(role.id).subscribe({
+    const role_ids = []
+    role_ids.push(role.id)
+    this.roleService.deleteRole(role_ids).subscribe({
       next: (deletedRole) => {
         this.roleService.getRoles().subscribe({
           next: (data) => {

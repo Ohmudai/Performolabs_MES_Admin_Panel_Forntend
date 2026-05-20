@@ -1,0 +1,9 @@
+::ng-deep .ql-container {
+  height: 800px;        /* fixed editor box height */
+  overflow: hidden;     /* prevents content spilling out */
+}
+
+::ng-deep .ql-editor {
+  height: 100%;
+  overflow-y: auto;     /* enables internal scrolling */
+}

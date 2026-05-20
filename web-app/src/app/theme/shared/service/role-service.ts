@@ -74,8 +74,8 @@ export class RoleService {
   }
 
   // Delete role api
-  deleteRole(id: any): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/roles/${id}/`, { headers: this.getHeaders() });
+  deleteRole(ids: any): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/roles/`, { headers: this.getHeaders(), body: { role_ids: ids } });
   }
 
   // Get company by id api

@@ -74,8 +74,8 @@ export class DepartmentService {
   }
 
   // Delete department api
-  deleteDepartment(id: any): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/departments/${id}/`, { headers: this.getHeaders() });
+  deleteDepartment(ids: any): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/departments/`, { headers: this.getHeaders(), body: { department_ids: ids } });
   }
 
  
