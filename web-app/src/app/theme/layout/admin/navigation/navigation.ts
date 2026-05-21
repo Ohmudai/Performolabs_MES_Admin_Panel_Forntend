@@ -179,37 +179,37 @@ export const NavigationItems: NavigationItem[] = [
       }
     ]
   },
-  //  {
-  //   id: 'terms_and_conditions_management_group',
-  //   title: 'Terms and Conditions',
-  //   type: 'group',
-  //   icon: 'feather icon-settings',
-  //   role: [Role.Admin, Role.SuperAdmin],
-  //   isMainParent: true,
-  //   children: [
-  //     {
-  //       id: 'terms_and_conditions_management',
-  //       title: 'Terms and Conditions Management',
-  //       type: 'collapse',
-  //       icon: 'feather icon-briefcase',
-  //       role: [Role.Admin, Role.SuperAdmin],
-  //       children: [
-  //         {
-  //           id: 'terms_and_conditions_view',
-  //           title: 'View',
-  //           type: 'item',
-  //           url: '/admin/terms-and-conditions/list'
-  //         },
-  //         {
-  //           id: 'terms_and_conditions_add',
-  //           title: 'Add',
-  //           type: 'item',
-  //           url: '/admin/terms-and-conditions/add'
-  //         }
-  //       ]
-  //     }
-  //   ]
-  // },
+  {
+    id: 'terms_and_conditions_management_group',
+    title: 'Terms and Conditions',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.SuperAdmin],
+    isMainParent: true,
+    children: [
+      {
+        id: 'terms_and_conditions_management',
+        title: 'T&C Management',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.SuperAdmin],
+        children: [
+          {
+            id: 'terms_and_conditions_view',
+            title: 'View',
+            type: 'item',
+            url: '/admin/terms-and-conditions/list'
+          },
+          {
+            id: 'terms_and_conditions_add',
+            title: 'Add',
+            type: 'item',
+            url: '/admin/terms-and-conditions/add'
+          }
+        ]
+      }
+    ]
+  },
   {
     id: 'tenant_management_group',
     title: 'Department Management',
