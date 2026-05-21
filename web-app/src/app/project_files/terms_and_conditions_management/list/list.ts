@@ -22,6 +22,8 @@ export class List implements OnInit {
   managerList: any[] = [];
   allowedFileTypes = ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'];
   selectedUsers: any[] = [];
+  isFilterActive: boolean = false;
+
 
   constructor(
     private router: Router,
@@ -43,7 +45,7 @@ export class List implements OnInit {
         this.termsAndConditions = data;
         this.filteredTermsAndConditions = data;
         this.isLoading = false;
-         console.log(this.filteredTermsAndConditions);
+        console.log(this.filteredTermsAndConditions);
         this.cd.detectChanges();
       },
       error: (err) => {
@@ -52,7 +54,6 @@ export class List implements OnInit {
       }
     });
   }
- 
 
   goToAdd() {
     this.router.navigate(['/admin/terms-and-conditions/add']);
@@ -66,8 +67,8 @@ export class List implements OnInit {
     return manager ? manager.username : 'N/A';
   }
   deleteTermsAndConditions(termsAndConditions: any) {
-    const ids =[]
-      ids.push(termsAndConditions.id)
+    const ids = [];
+    ids.push(termsAndConditions.id);
     this.termsAndConditionsService.deleteTermsAndConditions(ids).subscribe({
       next: (deletedTermsAndConditions) => {
         this.termsAndConditionsService.getTermsAndConditions().subscribe({
@@ -102,6 +103,8 @@ export class List implements OnInit {
       this.filteredTermsAndConditions = this.termsAndConditions;
       return;
     }
+    this.isFilterActive=false
+    this.cd.detectChanges();
 
     this.filteredTermsAndConditions = this.termsAndConditions.filter((termsAndConditions) =>
       Object.keys(termsAndConditions).some((key) =>
@@ -111,4 +114,26 @@ export class List implements OnInit {
       )
     );
   }
+
+
+onFilterByStatus() {
+  this.isFilterActive = !this.isFilterActive;
+
+  if (!this.termsAndConditions) {
+    this.filteredTermsAndConditions = this.termsAndConditions;
+    this.cd.detectChanges();
+    return;
+  }
+
+  if (this.isFilterActive) {
+    this.filteredTermsAndConditions = this.termsAndConditions.filter(
+      item => item.is_active == true
+    );
+    this.cd.detectChanges();
+  } else {
+    this.filteredTermsAndConditions = [...this.termsAndConditions];
+  }
+
+  
+}
 }

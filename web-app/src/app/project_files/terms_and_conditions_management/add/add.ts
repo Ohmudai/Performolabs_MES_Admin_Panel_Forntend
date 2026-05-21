@@ -23,7 +23,7 @@ export class Add implements OnInit {
 
   formData: any = {
     title: '',
-    version: '',
+
     content: '',
     is_active: 1,
     company: null,
@@ -73,11 +73,11 @@ export class Add implements OnInit {
   loadUserData() {
     this.termsAndConditionsService.getTermsAndConditionsById(this.termsAndConditionsId).subscribe((res: any) => {
       const termsAndConditionsData = Array.isArray(res.data) ? res.data[0] : res.data || res;
-     
+
       setTimeout(() => {
         this.formData = {
           title: termsAndConditionsData[0].title,
-          version: termsAndConditionsData[0].version,
+
           content: termsAndConditionsData[0].content,
           company: termsAndConditionsData[0].company,
           terms_type: termsAndConditionsData[0].terms_type,
@@ -96,20 +96,17 @@ export class Add implements OnInit {
   isFormValid(): boolean {
     // Check required fields
     if (!this.formData.title) return false;
-    if (!this.formData.version) return false;
 
     if (!this.formData.content) return false;
     if (!this.formData.terms_type) return false;
-    if(this.formData.terms_type ==="GLOBAL"){
+    if (this.formData.terms_type === 'GLOBAL') {
       if (!this.formData.company) return true;
-    }
-    else{
-       if(this.formData.terms_type ==="COMPANY"){
+    } else {
+      if (this.formData.terms_type === 'COMPANY') {
         if (!this.formData.company) return false;
-       }
-       else{
+      } else {
         return true;
-       }
+      }
     }
 
     return true;
@@ -132,10 +129,10 @@ export class Add implements OnInit {
 
     // Clean up data
     if (cleanData.title) cleanData.title = cleanData.title.trim();
-    if (cleanData.version) cleanData.version = cleanData.version.trim();
+
     if (cleanData.content) cleanData.content = cleanData.content.trim();
     if (cleanData.terms_type) cleanData.terms_type = cleanData.terms_type.trim();
-    if(this.formData.terms_type ==="GLOBAL"){
+    if (this.formData.terms_type === 'GLOBAL') {
       cleanData.company = null;
     }
     if (this.isEditMode) {
@@ -149,7 +146,7 @@ export class Add implements OnInit {
     this.formSubmitted = false;
     this.formData = {
       title: '',
-      version: '',
+
       content: '',
       is_active: 1,
       company: null,
