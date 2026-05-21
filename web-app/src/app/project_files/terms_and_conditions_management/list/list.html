@@ -22,8 +22,7 @@
               </th>
               <th>Terms and Conditions Title</th>
               <th>Version</th>
-              <th>Content</th>
-
+              <!-- <th>Content</th> -->
 
               <th>Edit</th>
               <th>Delete</th>
@@ -34,7 +33,12 @@
               <td>{{ i + 1 }}</td>
               <td>{{ termsAndConditions.title? termsAndConditions.title: 'N/A' }}</td>
               <td>{{ termsAndConditions.version? termsAndConditions.version: 'N/A' }}</td>
-              <td>{{ termsAndConditions.content? termsAndConditions.content: 'N/A' }}</td>
+              <!-- <td>{{ termsAndConditions.content? termsAndConditions.content: 'N/A' }}</td> -->
+              <!-- <td>
+                <div *ngIf="termsAndConditions.content; else noContent" [innerHTML]="termsAndConditions.content"></div>
+
+                <ng-template #noContent>N/A</ng-template>
+              </td> -->
 
               <td>
                 <button class="btn btn-sm btn-primary" (click)="editTermsAndConditions(termsAndConditions)">Edit</button>

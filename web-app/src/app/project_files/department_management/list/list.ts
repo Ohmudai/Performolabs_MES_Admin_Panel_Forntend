@@ -63,7 +63,9 @@ export class List implements OnInit {
     return manager ? manager.username : 'N/A';
   }
   deleteDepartment(department: any) {
-    this.departmentService.deleteDepartment(department.id).subscribe({
+    const department_ids =[]
+    department_ids.push(department.id)
+    this.departmentService.deleteDepartment(department_ids).subscribe({
       next: (deletedDepartment) => {
         this.departmentService.getDepartments().subscribe({
           next: (data) => {

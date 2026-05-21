@@ -46,26 +46,9 @@
             />
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.version">Version is required</div>
           </div>
-          <div class="col-md-4">
-            <label>Content</label>
-            <span class="text-danger">*</span>
-            <input
-              type="text"
-              name="content"
-              class="form-control"
-              [class.is-invalid]="formSubmitted && !formData.content"
-              [class.is-valid]="formData.content"
-              [(ngModel)]="formData.content"
-            />
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.content ">
-              Description must be 2-50 characters and contain only letters and spaces
-            </div>
-          </div>
         </div>
 
         <div class="row mt-2">
-
-
           <div class="col-md-4">
             <label>
               Status
@@ -75,21 +58,64 @@
               <option *ngFor="let s of statusList" [value]="s.value">{{ s.name }}</option>
             </select>
           </div>
-            <div class="col-md-3">
+          <div class="col-md-3">
+            <label>
+              Terms Type
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              name="terms_type"
+              class="form-select"
+              [class.is-invalid]="formSubmitted && !formData.terms_type"
+              [(ngModel)]="formData.terms_type"
+            >
+              <option [ngValue]="null" disabled hidden>Select Terms Type</option>
+              <option [ngValue]="'GLOBAL'">GLOBAL</option>
+              <option [ngValue]="'COMPANY'">COMPANY</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.terms_type">Terms Type is required</div>
+          </div>
+          <div class="col-md-3">
             <label>
               Company
-              <span class="text-danger">*</span>
+              <span *ngIf="formData.terms_type !== 'GLOBAL'"  class="text-danger">*</span>
             </label>
             <select
               name="company_id"
               class="form-select"
               [class.is-invalid]="formSubmitted && !formData.company"
               [(ngModel)]="formData.company"
+              [disabled]="formData.terms_type !== 'COMPANY'"
             >
-              <option [ngValue]="null">Select Company</option>
+              <option [ngValue]="null" disabled hidden>Select Company</option>
               <option *ngFor="let c of companyList" [value]="c.id">{{ c.name }}</option>
             </select>
+            <div *ngIf="formData.terms_type && formData.terms_type !== 'COMPANY'">
+              <small class="text-muted">No Company Selection required for terms type Global</small>
+            </div>
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company">Company is required</div>
+          </div>
+        </div>
+        <div class="">
+          <label>Content</label>
+          <span class="text-danger">*</span>
+          <!-- <input
+              type="text"
+              name="content"
+              class="form-control"
+              [class.is-invalid]="formSubmitted && !formData.content"
+              [class.is-valid]="formData.content"
+              [(ngModel)]="formData.content"
+            /> -->
+          <div
+            class="form-control editor-wrapper"
+            [class.is-invalid]="formSubmitted && !formData.content"
+            [class.is-valid]="formData.content"
+          >
+            <quill-editor name="content" [(ngModel)]="formData.content"></quill-editor>
+          </div>
+          <div class="invalid-feedback" *ngIf="formSubmitted && !formData.content ">
+            Description must be 2-50 characters and contain only letters and spaces
           </div>
         </div>
       </form>

@@ -270,6 +270,8 @@ export class Add implements OnInit {
       const firstError = document.querySelector('.is-invalid');
       if (firstError) {
         firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        console.log('Form is invalid');
       }
       return;
     }

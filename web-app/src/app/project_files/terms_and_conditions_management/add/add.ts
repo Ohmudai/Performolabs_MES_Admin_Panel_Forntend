@@ -9,9 +9,10 @@ import { CommonService } from 'src/app/theme/shared/service/common-service';
 import { ToastrService } from 'ngx-toastr';
 import { ClientUserService } from 'src/app/theme/shared/service/client-user';
 import { TermsAndConditionsService } from 'src/app/theme/shared/service/terms-and-conditions-services';
+import { QuillModule } from 'ngx-quill';
 @Component({
   selector: 'app-add',
-  imports: [SharedModule, FormsModule],
+  imports: [SharedModule, FormsModule, QuillModule],
   templateUrl: './add.html',
   styleUrls: ['./add.scss']
 })
@@ -25,7 +26,8 @@ export class Add implements OnInit {
     version: '',
     content: '',
     is_active: 1,
-    company: null
+    company: null,
+    terms_type: null
   };
 
   companyList: any[] = [];
@@ -78,6 +80,7 @@ export class Add implements OnInit {
           version: termsAndConditionsData[0].version,
           content: termsAndConditionsData[0].content,
           company: termsAndConditionsData[0].company,
+          terms_type: termsAndConditionsData[0].terms_type,
           is_active: termsAndConditionsData[0].is_active ? 1 : 0
         };
         this.cd.detectChanges();
@@ -96,7 +99,18 @@ export class Add implements OnInit {
     if (!this.formData.version) return false;
 
     if (!this.formData.content) return false;
-    if (!this.formData.company) return false;
+    if (!this.formData.terms_type) return false;
+    if(this.formData.terms_type ==="GLOBAL"){
+      if (!this.formData.company) return true;
+    }
+    else{
+       if(this.formData.terms_type ==="COMPANY"){
+        if (!this.formData.company) return false;
+       }
+       else{
+        return true;
+       }
+    }
 
     return true;
   }
@@ -120,7 +134,10 @@ export class Add implements OnInit {
     if (cleanData.title) cleanData.title = cleanData.title.trim();
     if (cleanData.version) cleanData.version = cleanData.version.trim();
     if (cleanData.content) cleanData.content = cleanData.content.trim();
-
+    if (cleanData.terms_type) cleanData.terms_type = cleanData.terms_type.trim();
+    if(this.formData.terms_type ==="GLOBAL"){
+      cleanData.company = null;
+    }
     if (this.isEditMode) {
       this.updateTermsAndConditions(cleanData);
     } else {
@@ -135,7 +152,8 @@ export class Add implements OnInit {
       version: '',
       content: '',
       is_active: 1,
-      company: null
+      company: null,
+      terms_type: null
     };
   }
 
@@ -143,7 +161,7 @@ export class Add implements OnInit {
     this.termsAndConditionsService.createTermsAndConditions(cleanData).subscribe({
       next: () => {
         this.goToList();
-        this.toastr.success('Department created successfully');
+        this.toastr.success('Terms and Conditions created successfully');
       },
       error: (error) => {
         if (error) {
