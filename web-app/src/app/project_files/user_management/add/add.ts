@@ -97,6 +97,19 @@ export class Add implements OnInit {
     this.commonService.getDepartments(this.formData.company_id).subscribe((res) => {
       this.departmentList = res;
     });
+    this.commonService.getRoles().subscribe((res) => {
+      const seen = new Map();
+      this.roleList = res
+        .filter((role: any) => role.company_id === Number(this.formData.company_id))
+        .filter((role: any) => {
+          if (!seen.has(role.name)) {
+            seen.set(role.name, true);
+            return true;
+          }
+          return false;
+        });
+      this.cd.detectChanges();
+    });
   }
   loadDropdowns() {
     this.commonService.getTenants().subscribe((res) => {
@@ -131,21 +144,21 @@ export class Add implements OnInit {
       this.cd.detectChanges();
     });
 
-    this.commonService.getRoles().subscribe((res) => {
-      const seen = new Map();
+    // this.commonService.getRoles().subscribe((res) => {
+    //   const seen = new Map();
 
-      this.roleList = res
-        .filter((role: any) => role.tenant_id === Number(tenantId))
-        .filter((role: any) => {
-          if (!seen.has(role.name)) {
-            // console.log('Adding role to list:', role.name);
-            seen.set(role.name, true);
-            return true;
-          }
-          return false;
-        });
-      this.cd.detectChanges();
-    });
+    //   this.roleList = res
+    //     .filter((role: any) => role.tenant_id === Number(tenantId))
+    //     .filter((role: any) => {
+    //       if (!seen.has(role.name)) {
+    //         // console.log('Adding role to list:', role.name);
+    //         seen.set(role.name, true);
+    //         return true;
+    //       }
+    //       return false;
+    //     });
+    //   this.cd.detectChanges();
+    // });
 
     this.commonService.getDepartments().subscribe((res) => {
       this.departmentList = res.filter((dept: any) => dept.tenant === Number(tenantId));
