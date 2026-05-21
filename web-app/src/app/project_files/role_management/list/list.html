@@ -5,8 +5,7 @@
         <div class="d-flex align-items-center justify-content-between w-100">
           <div class="w-50">
             <label class="form-label" style="font-weight: 500">Search</label>
-            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText"
-              (input)="filterData()" />
+            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
           </div>
 
           <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
@@ -22,7 +21,7 @@
                 <i class="feather icon-arrow-up ms-1 text-muted"></i>
               </th>
               <th>Roles</th>
-              <th>Tenant Name</th>
+              <th>Company Name</th>
               <th>Edit</th>
               <th>Menu Config</th>
               <th>Delete</th>
@@ -32,7 +31,8 @@
             <tr *ngFor="let role of filteredRoles; let i = index">
               <td>{{ i + 1 }}</td>
               <td>{{ role.name? role.name: 'N/A' }}</td>
-              <td>{{ role.tenant__name? role.tenant__name: 'N/A' }}</td>
+              <td>{{ role.company__name? role.company__name: 'N/A' }}</td>
+              <!-- <td>{{ role.tenant__name? role.tenant__name: 'N/A' }}</td> -->
               <td>
                 <button class="btn btn-sm btn-primary" (click)="editTenant(role)">Edit</button>
               </td>

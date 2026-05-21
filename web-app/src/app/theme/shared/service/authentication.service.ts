@@ -123,10 +123,9 @@ export class AuthenticationService implements OnDestroy {
     return this.currentUserSignal();
   }
 
-  public get currentUserName(): string | null {
-    return this.currentUserValue?.user?.name || 'John Doe';
+  get currentUserName(): string | null {
+    return this.currentUserSignal()?.user?.username || null;
   }
-
   login(identifier: string, password: string) {
     return this.http.post<User>(`${environment.apiUrl}/api/admin/login/`, { identifier, password }).pipe(
       switchMap((data: User) => {

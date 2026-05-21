@@ -2,13 +2,45 @@
   <div class="col-sm-12">
     <app-card cardTitle="Department List" [customHeader]="true">
       <div class="app-card-header">
-        <div class="d-flex align-items-center justify-content-between w-100">
-          <div class="w-50">
-            <label class="form-label" style="font-weight: 500">Search</label>
-            <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
-          </div>
+        <div class="d-flex align-items-center justify-content-between gap-col-5 w-100">
+          <div class="d-flex flex-column flex-md-row align-items-start align-items-md-end gap-3 custom-width">
+            <div class="">
+              <!-- Search -->
+              <div class="flex-grow-1">
+                <label class="form-label fw-medium">Search</label>
+                <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="filterData()" />
+              </div>
 
-          <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
+              <!-- Filter Text -->
+              <div class="filter-text" [class.active-filter-text]="isFilterActive" (click)="onFilterByStatus()">Filter by Active Status</div>
+            </div>
+            <div class="d-md-none d-flex flex-column flex-md-row justify-content-between w-100 gap-2">
+              <!-- <div class="position-relative">
+                <button class="btn btn-primary w-100" (click)="toggleDropdown()">Bulk Action</button>
+
+                <ul class="dropdown-menu show" *ngIf="isDropdownOpen" style="position: absolute">
+                  <li><button class="dropdown-item" (click)="openBulkUploadModal(bulkUploadModal)">Bulk upload</button></li>
+                  <li><button class="dropdown-item" (click)="downloadSampleFile()">Download sample Excel file</button></li>
+                </ul>
+              </div> -->
+             
+               
+              <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
+             
+            </div>
+          </div>
+          <div class="d-none d-md-flex flex-column flex-md-row justify-content-between gap-2">
+            <!-- <div class="position-relative">
+              <button class="btn btn-primary" (click)="toggleDropdown() ">Bulk Action</button>
+
+              <ul class="dropdown-menu show" *ngIf="isDropdownOpen" style="position: absolute">
+                <li><button class="dropdown-item" (click)="openBulkUploadModal(bulkUploadModal)">Bulk upload</button></li>
+                <li><button class="dropdown-item" (click)="downloadSampleFile()">Download sample Excel file</button></li>
+              </ul>
+            </div> -->
+        
+            <button class="btn btn-primary" (click)="goToAdd()">+ Add</button>
+          </div>
         </div>
       </div>
 
@@ -22,8 +54,8 @@
               </th>
               <th>Terms and Conditions Title</th>
               <th>Version</th>
-              <th>Content</th>
-
+              <!-- <th>Content</th> -->
+               <th>Status</th>
 
               <th>Edit</th>
               <th>Delete</th>
@@ -34,7 +66,13 @@
               <td>{{ i + 1 }}</td>
               <td>{{ termsAndConditions.title? termsAndConditions.title: 'N/A' }}</td>
               <td>{{ termsAndConditions.version? termsAndConditions.version: 'N/A' }}</td>
-              <td>{{ termsAndConditions.content? termsAndConditions.content: 'N/A' }}</td>
+              <!-- <td>{{ termsAndConditions.content? termsAndConditions.content: 'N/A' }}</td> -->
+              <!-- <td>
+                <div *ngIf="termsAndConditions.content; else noContent" [innerHTML]="termsAndConditions.content"></div>
+
+                <ng-template #noContent>N/A</ng-template>
+              </td> -->
+              <td><pl-text [ngClass]="termsAndConditions.is_active ? 'bg-green' : 'bg-red'" >{{ termsAndConditions.is_active ? 'Active' : 'Inactive' }}</pl-text></td>
 
               <td>
                 <button class="btn btn-sm btn-primary" (click)="editTermsAndConditions(termsAndConditions)">Edit</button>
