@@ -5,6 +5,7 @@ export class User {
   token!: string;
   session_message?: string;
   user!: {
+    username: string;
     firstName?: string;
     lastName?: string;
     id: string;
