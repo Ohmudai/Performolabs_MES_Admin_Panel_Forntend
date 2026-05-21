@@ -51,7 +51,7 @@ export class Add implements OnInit {
   validationPatterns = {
     // username: /^[a-zA-Z0-9_]{3,50}$/,
     email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-    password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+    password: /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9])(?!.* ).{6,32}$/,
     phone: /^[0-9]{10,12}$/,
     name: /^[a-zA-Z\s]{2,50}$/
   };
