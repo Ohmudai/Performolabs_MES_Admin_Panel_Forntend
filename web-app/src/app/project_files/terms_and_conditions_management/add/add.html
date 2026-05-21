@@ -29,7 +29,7 @@
             <small class="text-muted">3-50 characters, letters, numbers, and underscores only</small>
           </div>
 
-          <div class="col-md-4">
+          <!-- <div class="col-md-4">
             <label>
               Version
               <span class="text-danger">*</span>
@@ -45,7 +45,7 @@
               autocomplete="off"
             />
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.version">Version is required</div>
-          </div>
+          </div> -->
         </div>
 
         <div class="row mt-2">
@@ -112,7 +112,7 @@
             [class.is-invalid]="formSubmitted && !formData.content"
             [class.is-valid]="formData.content"
           >
-            <quill-editor name="content" [(ngModel)]="formData.content"></quill-editor>
+            <quill-editor name="content" [(ngModel)]="formData.content" ></quill-editor>
           </div>
           <div class="invalid-feedback" *ngIf="formSubmitted && !formData.content ">
             Description must be 2-50 characters and contain only letters and spaces
