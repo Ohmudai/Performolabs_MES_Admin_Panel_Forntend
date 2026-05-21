@@ -98,7 +98,7 @@ export const NavigationItems: NavigationItem[] = [
     children: [
       {
         id: 'admin_user_management',
-        title: 'Admin User Management',
+        title: 'User Management',
         type: 'collapse',
         icon: 'feather icon-briefcase',
         role: [Role.Admin, Role.SuperAdmin],
