@@ -151,8 +151,9 @@ export class Add implements OnInit {
       error: (error) => {
         // Handle duplicate username/email errors here
         if (error) {
-          if (error.error.error.includes('username')) {
-            this.toastr.error('Username already exists');
+          if (error.error) {
+            console.log('error', error);
+            this.toastr.error(error.error.error);
           } else if (error.error.error.includes('email')) {
             this.toastr.error('Email already exists');
           } else {
