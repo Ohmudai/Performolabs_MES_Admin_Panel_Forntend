@@ -1,0 +1,16 @@
+<div class="card p-3">
+  <div class="row">
+    <div class="col-md-4">
+      <label class="form-label">Tenant Name</label>
+
+      <select class="form-control" [(ngModel)]="selectedTenant">
+        <option [value]="null" disabled>Select Tenant</option>
+
+        <option *ngFor="let tenant of tenants" [value]="tenant.id">{{ tenant.name }}</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn btn-primary mt-3 w-20" (click)="exportData()" [disabled]="loading || !selectedTenant">
+    {{ loading ? 'Exporting...' : 'Export Backup' }}
+  </button>
+</div>

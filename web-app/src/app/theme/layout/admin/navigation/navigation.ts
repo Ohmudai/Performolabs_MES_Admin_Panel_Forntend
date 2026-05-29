@@ -263,5 +263,20 @@ export const NavigationItems: NavigationItem[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'export_management_group',
+    title: 'Export',
+    type: 'group',
+    icon: 'feather icon-download',
+    role: [Role.Admin, Role.SuperAdmin],
+    children: [
+      {
+        id: 'export_company',
+        title: 'Company Export',
+        type: 'item',
+        url: '/admin/export/company-export'
+      }
+    ]
   }
 ];
