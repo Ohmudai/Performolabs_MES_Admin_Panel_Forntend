@@ -134,7 +134,6 @@ export class Add implements OnInit {
   }
 
   ontenantChange(tenantId: number) {
-    console.log('Selected tenant ID:', tenantId);
     const companyId = this.tenantList.find((tenant) => tenant.id === Number(tenantId))?.company_id;
 
     this.commonService.getCompaniesById(companyId).subscribe((res) => {
@@ -144,24 +143,21 @@ export class Add implements OnInit {
       this.cd.detectChanges();
     });
 
-    // this.commonService.getRoles().subscribe((res) => {
-    //   const seen = new Map();
-
-    //   this.roleList = res
-    //     .filter((role: any) => role.tenant_id === Number(tenantId))
-    //     .filter((role: any) => {
-    //       if (!seen.has(role.name)) {
-    //         // console.log('Adding role to list:', role.name);
-    //         seen.set(role.name, true);
-    //         return true;
-    //       }
-    //       return false;
-    //     });
-    //   this.cd.detectChanges();
-    // });
-
     this.commonService.getDepartments().subscribe((res) => {
       this.departmentList = res.filter((dept: any) => dept.tenant === Number(tenantId));
+      this.cd.detectChanges();
+    });
+    this.commonService.getRoles().subscribe((res) => {
+      const seen = new Map();
+      this.roleList = res
+        .filter((role: any) => role.company_id === Number(this.formData.company_id))
+        .filter((role: any) => {
+          if (!seen.has(role.name)) {
+            seen.set(role.name, true);
+            return true;
+          }
+          return false;
+        });
       this.cd.detectChanges();
     });
   }
@@ -183,7 +179,6 @@ export class Add implements OnInit {
     });
   }
 
-  // Validation methods
   isFieldInvalid(fieldName: string): boolean {
     return this.formSubmitted && !this.formData[fieldName];
   }
@@ -273,10 +268,8 @@ export class Add implements OnInit {
 
   saveUser() {
     this.formSubmitted = true;
-    console.log('the form data is ', this.formData);
 
     if (!this.isFormValid()) {
-      // Scroll to first error
       const firstError = document.querySelector('.is-invalid');
       if (firstError) {
         firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -288,7 +281,6 @@ export class Add implements OnInit {
 
     const cleanData = { ...this.formData };
 
-    // Clean up data
     if (cleanData.username) cleanData.username = cleanData.username.trim();
     if (cleanData.email) cleanData.email = cleanData.email.trim();
     if (cleanData.first_name) cleanData.first_name = cleanData.first_name.trim();
@@ -297,7 +289,6 @@ export class Add implements OnInit {
     if (cleanData.designation) cleanData.designation = cleanData.designation.trim();
     if (cleanData.employee_id) cleanData.employee_id = cleanData.employee_id.trim();
 
-    // Remove password if empty in edit mode
     if (this.isEditMode && !cleanData.password) {
       delete cleanData.password;
     }
@@ -335,7 +326,6 @@ export class Add implements OnInit {
         this.toastr.success('User created successfully');
       },
       error: (error) => {
-        // Handle duplicate email errors here
         this.toastr.error(error.error.error);
       }
     });
@@ -417,7 +407,6 @@ export class Add implements OnInit {
       this.formData.confirm_password = this.formData.password;
       if (this.formData.password === this.formData.confirm_password) {
         console.log('password matched');
-        // }
       } else {
         this.formData.password = '';
         this.formData.confirm_password = '';
