@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
-
+import { CardComponent } from 'src/app/theme/shared/components/card/card.component';
 import { ExportService } from '../../../theme/shared/service/export';
 import { CommonService } from '../../../theme/shared/service/common-service';
 
@@ -15,7 +15,7 @@ interface Tenant {
 @Component({
   selector: 'app-company-export',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, CardComponent,FormsModule],
   templateUrl: './company-export.html',
   styleUrl: './company-export.scss'
 })
