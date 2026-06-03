@@ -19,4 +19,7 @@ export class ExportService {
       }
     );
   }
+  getJobStatus(jobId: number) {
+    return this.http.get(`${this.baseUrl}/export/status/${jobId}`);
+  }
 }

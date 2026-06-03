@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
+
 import { CardComponent } from 'src/app/theme/shared/components/card/card.component';
 import { ExportService } from '../../../theme/shared/service/export';
 import { CommonService } from '../../../theme/shared/service/common-service';
@@ -15,14 +16,17 @@ interface Tenant {
 @Component({
   selector: 'app-company-export',
   standalone: true,
-  imports: [CommonModule, CardComponent,FormsModule],
+  imports: [CommonModule, CardComponent, FormsModule],
   templateUrl: './company-export.html',
   styleUrl: './company-export.scss'
 })
 export class CompanyExportComponent implements OnInit {
+
   selectedTenant: number | null = null;
   tenants: Tenant[] = [];
   loading = false;
+
+  private jobInterval: any = null;
 
   constructor(
     private exportService: ExportService,
@@ -44,8 +48,8 @@ export class CompanyExportComponent implements OnInit {
       }
     });
   }
-
   exportData(): void {
+
     if (!this.selectedTenant) {
       this.toastr.warning('Please select a tenant', 'Warning');
       return;
@@ -57,20 +61,66 @@ export class CompanyExportComponent implements OnInit {
       .exportCompanyData(this.selectedTenant)
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
-        next: (blob: Blob) => {
-          const url = window.URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-          a.download = `tenant_${this.selectedTenant}_backup_${timestamp}.sql`;
-          a.click();
-          window.URL.revokeObjectURL(url);
-          this.toastr.success('Backup downloaded successfully', 'Success');
+        next: (res: any) => {
+
+          this.toastr.success('Export started', 'Success');
+
+          const jobId = res.job_id;
+
+          this.checkJobStatus(jobId);
         },
         error: (error) => {
           console.error(error);
           this.toastr.error('Export failed. Try again', 'Error');
         }
       });
+  }
+  checkJobStatus(jobId: number) {
+
+    if (this.jobInterval) {
+      clearInterval(this.jobInterval);
+    }
+
+    this.jobInterval = setInterval(() => {
+
+      this.exportService.getJobStatus(jobId).subscribe({
+        next: (res: any) => {
+
+          if (res.status === 'DONE' && res.file_url) {
+
+            clearInterval(this.jobInterval);
+            this.jobInterval = null;
+
+            this.downloadFile(res.file_url);
+
+            this.toastr.success('Backup ready for download', 'Success');
+          }
+
+          if (res.status === 'FAILED') {
+
+            clearInterval(this.jobInterval);
+            this.jobInterval = null;
+
+            this.toastr.error('Export failed', 'Error');
+          }
+        },
+        error: (err) => {
+          console.error('Status check failed', err);
+        }
+      });
+
+    }, 3000);
+  }
+
+  downloadFile(fileUrl: string) {
+
+    const a = document.createElement('a');
+    a.href = fileUrl;
+    a.target = '_self';
+    a.rel = 'noopener';
+
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 }
