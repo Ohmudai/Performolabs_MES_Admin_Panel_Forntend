@@ -1,20 +1,16 @@
 <div class="row">
   <div class="col-sm-12">
-    <app-card cardTitle="Company" [customHeader]="true">
-      <div class="app-card-header">
-        <div class="d-flex align-items-center justify-content-between w-100">
-          <h5 class="mb-0">Export Company Data</h5>
-        </div>
-      </div>
+    <app-card cardTitle="Export Company Data">
       <div class="app-card-body">
         <div class="row">
           <div class="col-md-4">
-            <label class="form-label">Tenant Name</label>
+            <label class="form-label">Company Name</label>
             <select
               class="form-control"
               name="tenant"
-              [(ngModel)]="selectedTenant">
-              <option [ngValue]="null">Select Tenant</option>
+              [(ngModel)]="selectedTenant"
+              [disabled]="loading">
+              <option [ngValue]="null">Select Company</option>
               <option
                 *ngFor="let tenant of tenants"
                 [ngValue]="tenant.id">
@@ -22,15 +18,24 @@
               </option>
             </select>
           </div>
-
         </div>
+
         <div class="row mt-3">
-              <div class="col-md-12">
-                <button class="btn btn-primary" (click)="exportData()" [disabled]="loading || selectedTenant == null">
-                  {{ loading ? 'Exporting...' : 'Export Backup' }}
-                </button>
-            </div>
+          <div class="col-md-12">
+            <button 
+              class="btn btn-primary d-inline-flex align-items-center" 
+              (click)="exportData()" 
+              [disabled]="loading || selectedTenant === null">
+              <span 
+                *ngIf="loading" 
+                class="spinner-border spinner-border-sm me-2" 
+                role="status" 
+                aria-hidden="true">
+              </span>
+              {{ loading ? 'Exporting...' : 'Export Backup' }}
+            </button>
           </div>
+        </div>
       </div>
     </app-card>
   </div>
