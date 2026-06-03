@@ -114,18 +114,10 @@ export class Add implements OnInit {
   }
 
   isFormValid(): boolean {
-    // Check required fields
     if (!this.formData.name) return false;
     if (!this.formData.code) return false;
-
     if (!this.formData.tenant) return false;
     if (!this.formData.company) return false;
-
-    // Check optional fields if they have values
-    if (!this.formData.description) return false;
-    if (!this.formData.cost_center_code) return false;
-    if (!this.formData.manager) return false;
-
     return true;
   }
 
@@ -217,11 +209,8 @@ export class Add implements OnInit {
   }
   ontenantChange(tenantId: number) {
     const selectedTenant = this.tenantList.find((tenant) => tenant.id == tenantId);
-    console.log('Selected Tenant:', selectedTenant);
     const companyId = selectedTenant?.company_id;
-    console.log('Company ID:', companyId);
     if (!companyId) {
-      console.error('Company ID missing');
       return;
     }
     this.formData.company = companyId;
