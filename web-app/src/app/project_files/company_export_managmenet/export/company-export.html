@@ -26,7 +26,7 @@
         </div>
         <div class="row mt-3">
               <div class="col-md-12">
-                <button class="btn btn-primary" (click)="exportData()" [disabled]="loading || !selectedTenant">
+                <button class="btn btn-primary" (click)="exportData()" [disabled]="loading || selectedTenant == null">
                   {{ loading ? 'Exporting...' : 'Export Backup' }}
                 </button>
             </div>

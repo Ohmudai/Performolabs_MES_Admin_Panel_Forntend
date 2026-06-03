@@ -11,12 +11,9 @@ export class ExportService {
   constructor(private http: HttpClient) {}
 
   exportCompanyData(tenantId: number) {
-    return this.http.post(
+    return this.http.post<any>(
       `${this.baseUrl}/export/${tenantId}/`,
-      {},
-      {
-        responseType: 'blob'
-      }
+      {}
     );
   }
   getJobStatus(jobId: number) {
