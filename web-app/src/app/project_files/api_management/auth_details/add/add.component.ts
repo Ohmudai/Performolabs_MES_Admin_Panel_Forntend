@@ -15,7 +15,7 @@ import { icon_list } from './../../../../theme/layout/admin/navigation/icon';
 @Component({
     selector: 'app-auth_details',
     standalone: true,
-    imports: [SharedModule, TextboxComponent, SelectBoxComponent, NumberboxComponent,TextareaComponent,CheckboxComponent],
+    imports: [SharedModule, TextboxComponent, SelectBoxComponent, TextareaComponent,CheckboxComponent],
     templateUrl: './add.component.html',
     styleUrls: ['./add.component.scss']
 })
