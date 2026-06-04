@@ -1,0 +1,9 @@
+<div class="form-group">
+    <label *ngIf="show_title" class="form-control-label">
+        {{ title }}
+    </label>
+
+    <textarea class="form-control" [id]="id" [name]="name" [placeholder]="title" [disabled]="isReadonly"
+        [required]="required" [rows]="rows" [ngModel]="value" (ngModelChange)="onInputChange($event)">
+  </textarea>
+</div>

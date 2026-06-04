@@ -1,0 +1,19 @@
+<div class="row">
+
+    <div class="d-flex gap-4">
+        <div class=" justify-content-end">
+            <pl-text name="search" id="search" title="Search" (keyup)="getFilter()" [show_title]="false"
+                [(ngModel)]="searchText"></pl-text>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <ag-grid-angular style="width: 100%; height: calc(105vh - 180px)" [theme]="theme" [columnDefs]="columnDefs"
+            [defaultColDef]="defaultColDef" (gridReady)="onGridReady($event)" [enableRtl]="direction"
+            [pagination]="true" [gridOptions]="gridOptions" (paginationChanged)="onPaginationChanged($event)"
+            [paginationPageSize]="paginationPageSize" [paginationNumberFormatter]="paginationNumberFormatter" />
+
+    </div>
+
+</div>

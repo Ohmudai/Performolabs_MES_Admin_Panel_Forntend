@@ -94,7 +94,7 @@ const routes: Routes = [
         loadChildren: () =>
           import('./project_files/department_management/department-management-module').then((m) => m.DepartmentManagementModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
-      }, 
+      },
       {
         path: 'terms-and-conditions',
         canActivateChild: [AuthGuardChild],
@@ -114,6 +114,13 @@ const routes: Routes = [
         canActivateChild: [AuthGuardChild],
         loadChildren: () =>
           import('./project_files/menu_access_mgmt/menu_access_mgmt-module').then((m) => m.MenuAccessMgmtModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'api_mgmt',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/api_management/api_management-module').then((m) => m.ApiMgmtModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]

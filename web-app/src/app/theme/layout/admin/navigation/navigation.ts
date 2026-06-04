@@ -263,5 +263,29 @@ export const NavigationItems: NavigationItem[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'api_mgmt',
+    title: 'Api Management',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.SuperAdmin],
+    children: [
+      {
+        id: 'company_auth',
+        title: 'Api',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.SuperAdmin],
+        children: [
+          {
+            id: 'menu',
+            title: 'Api',
+            type: 'item',
+            url: '/admin/api_mgmt/company_auth/list'
+          }
+        ]
+      }
+    ]
   }
 ];
