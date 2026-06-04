@@ -1,0 +1,79 @@
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="company-header">
+            <h3 style="color: rgb(253, 253, 253);">{{ ConnectionAuthFormData.cmpname }}</h3>
+        </div>
+
+        <app-card hidHeader="false">
+
+            <form class="space-y-4" name="MenuGroupForm" id="MenuGroupForm" #MenuGroupForm="ngForm" autocomplete="off">
+
+                <div class="d-flex justify-content-end align-items-center">
+
+                    <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
+
+
+
+                </div>
+                <div *ngFor="let ad of ConnectionAuthFormData.authdetails; let i = index" class="row gx-2">
+
+                    <div class="col-md-1">
+
+                        <pl-number [name]="'s_no' + i" [id]="'s_no' + i" title="S No" [readonly]="true"
+                            [(ngModel)]="ad.s_no">
+                        </pl-number>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-text [name]="'name' + i" [id]="'name' + i" title="Connection Name" [(ngModel)]="ad.name"
+                            required="true" (change)="checkDuplicateConnectionName()" [form]="MenuGroupForm">
+                        </pl-text>
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-select id="auth_type{{i}}" name="auth_type{{i}}" title="Authentication Type" required="true"
+                            [form]="MenuGroupForm" bindValue="value" bindLabel="name" [options]="statusOptions"
+                            [(ngModel)]="ad.auth_type">
+                        </pl-select>
+
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="d-flex gap-2 mt-4">
+
+                            <!-- Add -->
+                            <mat-icon color="primary" class="action-icon" (click)="addRow()"
+                                *ngIf="i === ConnectionAuthFormData.authdetails.length - 1 && canAddRow()">
+                                add_circle
+                            </mat-icon>
+
+                            <!-- Remove -->
+                            <mat-icon color="warn" class="action-icon" (click)="removeRow(i)"
+                                *ngIf="ConnectionAuthFormData.authdetails.length > 1 && i === ConnectionAuthFormData.authdetails.length - 1">
+                                remove_circle
+                            </mat-icon>
+
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </form>
+
+            <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
+
+                <button class="btn btn-primary mb-2" (click)="save();SaveCliked=false"
+                    [disabled]="MenuGroupForm.invalid || SaveCliked">
+                    Save
+                </button>
+            </div>
+
+        </app-card>
+
+    </div>
+</div>

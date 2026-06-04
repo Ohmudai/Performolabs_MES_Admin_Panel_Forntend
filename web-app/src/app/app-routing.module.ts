@@ -122,6 +122,13 @@ const routes: Routes = [
         canActivateChild: [AuthGuardChild],
         loadChildren: () => import('./project_files/company_export_managmenet/export-managment-module').then((m) => m.ExportModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'api_mgmt',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/api_management/api_management-module').then((m) => m.ApiMgmtModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },
