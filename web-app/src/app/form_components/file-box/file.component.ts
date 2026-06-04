@@ -5,7 +5,7 @@ import { NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 @Component({
   selector: 'pl-file',
   templateUrl: './file.component.html',
-  styleUrls: ['./file.component.css'],
+  styleUrls: ['./file.component.scss'],
   standalone: true,
   imports: [FormsModule, NgIf],
   providers: [

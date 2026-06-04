@@ -1,24 +1,21 @@
-import { NgIf } from '@angular/common';
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, forwardRef, ChangeDetectorRef } from '@angular/core';
 import {
   NG_VALUE_ACCESSOR,
   NG_VALIDATORS,
-  FormsModule,
   ControlValueAccessor,
   Validator,
   AbstractControl,
-  ValidationErrors
+  ValidationErrors,
+  FormsModule
 } from '@angular/forms';
-
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, NgZone, AfterViewInit } from '@angular/core';
 
 @Component({
   selector: 'pl-number',
   templateUrl: './number.component.html',
   styleUrls: ['./number.component.scss'],
   standalone: true,
-  imports: [FormsModule, NgIf, CommonModule],
+  imports: [FormsModule, CommonModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -33,78 +30,81 @@ import { ChangeDetectorRef, NgZone, AfterViewInit } from '@angular/core';
   ]
 })
 export class NumberboxComponent implements ControlValueAccessor, Validator {
+
+  constructor(private cd : ChangeDetectorRef)
+  {
+
+  }
+
   @Input() title = '';
   @Input() placeholder = '';
   @Input() name = '';
-  @Input() id: string = '';
-  @Input() min: number | string = 0;
-  @Input() max: number = 99999999999999999;
+  @Input() id = '';
+  @Input() min: number = 0;
+  @Input() max: number = Number.MAX_SAFE_INTEGER;
   @Input() decimal: number = 0;
-  @Input() required: any = false;
-  @Input() readonly: any = false;
+  @Input() required = false;
+  @Input() readonly: boolean | string = false;
   @Input() show_title: boolean | string = true;
 
-  @Output() valueChanged = new EventEmitter<number>();
+  @Output() valueChanged = new EventEmitter<number | null>();
   @Output() blur = new EventEmitter<void>();
 
-  value: any = null;
+  value: number | null = null;
 
-  onChange = (_: any) => {};
-  onTouched = () => {};
+  // ControlValueAccessor handlers
+  private onChange: (value: number | null) => void = () => {};
+  private onTouched: () => void = () => {};
 
-  constructor(
-    private cd: ChangeDetectorRef,
-    private zone: NgZone
-  ) {}
-  // writeValue(value: any): void {
-  //   this.zone.run(() => {
-  //     if (value === null || value === undefined || value === '') {
-  //       this.value = 0;
-  //       this.onChange(0);
-  //     } else {
-  //       this.value = Number(value).toFixed(this.decimal);
-  //     }
-
-  //     // Mark for check safely
-  //     this.cd.markForCheck();
-  //   });
-  // }
+  // -----------------------------
+  // WRITE VALUE (from form)
+  // -----------------------------
   writeValue(value: any): void {
     if (value === null || value === undefined || value === '') {
-      this.value = 0; // No detectChanges here
-      this.onChange(0);
+      this.value = null;
     } else {
-      this.value = Number(value).toFixed(this.decimal);
+      this.value = Number(value);
     }
+    this.cd.detectChanges();
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: number | null) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  onInputChange(event: any) {
-    const val = event;
-
+  // -----------------------------
+  // INPUT CHANGE (typing)
+  // -----------------------------
+  onInputChange(val: string): void {
     if (val === '') {
       this.value = null;
       this.onChange(null);
-    } else {
-      this.value = Number(parseFloat(val).toFixed(this.decimal));
-      this.onChange(this.value);
+      this.valueChanged.emit(null);
+      return;
     }
 
-    this.valueChanged.emit(Number(this.value));
+    const num = Number(val);
+
+    if (!isNaN(num)) {
+      this.value = num;
+      this.onChange(num);
+      this.valueChanged.emit(num);
+    }
   }
 
-  OnBlur(e: any) {
-    if (this.value === null || this.value === undefined || this.value === '' || Number.isNaN(this.value)) {
-      this.value = Number((0).toFixed(this.decimal));
+  // -----------------------------
+  // BLUR (format display)
+  // -----------------------------
+  onBlur(): void {
+    if (this.value === null || isNaN(this.value)) {
+      this.value = this.required ? 0 : null;
     } else {
-      this.value = Number(this.value).toFixed(this.decimal);
+      // format ONLY for display
+      this.value = +this.value.toFixed(this.decimal);
     }
 
     this.onChange(this.value);
@@ -112,43 +112,36 @@ export class NumberboxComponent implements ControlValueAccessor, Validator {
     this.blur.emit();
   }
 
+  // -----------------------------
+  // VALIDATION
+  // -----------------------------
   validate(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
 
-    if (this.readonly !== true && this.readonly !== 'true' && this.required && (value === null || value === undefined || value === '')) {
+    if (this.isReadonly) return null;
+
+    if (this.required && (value === null || value === undefined || value === '')) {
       return { required: true };
     }
 
-    if (this.readonly !== true && this.readonly !== 'true' && this.min !== undefined && value !== null && value < this.min) {
+    if (value !== null && value < this.min) {
       return {
-        min: {
-          min: this.min,
-          actual: value
-        }
+        min: { min: this.min, actual: value }
       };
     }
 
-    if (
-      this.readonly !== true &&
-      this.readonly !== 'true' &&
-      this.max !== undefined &&
-      value !== null &&
-      this.max != 0 &&
-      value > this.max
-    ) {
+    if (value !== null && this.max !== 0 && value > this.max) {
       return {
-        max: {
-          max: this.max,
-          actual: value
-        }
+        max: { max: this.max, actual: value }
       };
     }
 
     return null;
   }
 
-  ngOnInit() {}
-
+  // -----------------------------
+  // HELPERS
+  // -----------------------------
   get isReadonly(): boolean {
     return this.readonly === true || this.readonly === 'true';
   }

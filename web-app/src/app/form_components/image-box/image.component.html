@@ -1,29 +1,126 @@
 <div>
-  <label *ngIf="show_title===true" for="hs-validation-name-error" class="ti-form-label">{{ title }} <span
-      *ngIf="required === 'true'" class="text-red-500"> * </span> </label>
-  <div class="relative">
 
-    <input #fileInput type="file" [name]="name" [id]="id" (change)="onFileChange($event)"
-      [class]="input.invalid ? error_class : success_class" [ngModel]="croppedImage" #input="ngModel"
+  <div class="form-group mb-3">
+
+    <label *ngIf="show_title === true" class="form-label fw-bold">{{ title }}<span *ngIf="required === 'true'"
+        class="text-red-500"> * </span></label>
+
+    <input #fileInput type="file" class="form-control" [name]="name" [id]="id" (change)="onFileChange($event)"
       accept="image/*" />
+  </div>
 
-    <div class="p-4">
+  <!-- canvas + toolbar side by side -->
+  <div *ngIf="srcImage">
 
-      <image-cropper *ngIf="imageChangedEvent" [imageChangedEvent]="imageChangedEvent" [aspectRatio]="aspectRatio"
-        [transform]="transform" [resizeToWidth]="resizeToWidth" [maintainAspectRatio]="maintainAspectRatio" format="png"
-        (roundCropper)="roundCropper" [cropperMinHeight]="cropperMinHeight" [resizeToHeight]="resizeToHeight"
-        [cropperMinWidth]="cropperMinWidth" (imageCropped)="onImageCropped($event)"
-        (imageLoaded)="onImageLoaded()"></image-cropper>
+    <div class="row gx-2">
 
-      <button (click)="zoomIn()"><mat-icon>zoom_in</mat-icon></button>
-      <button (click)="zoomOut()"><mat-icon>zoom_out</mat-icon></button>
+      <div class="col-md-6">
 
-      <img *ngIf="!imageChangedEvent" [src]="croppedImage" alt="">
+        <canvas #canvas width="800" height="400" (mousedown)="onMouseDown($event)" (mousemove)="onMouseMove($event)"
+          (mouseup)="onMouseUp()" (mouseleave)="onMouseUp()" (touchstart)="onTouchStart($event)"
+          (touchmove)="onTouchMove($event)" (touchend)="onTouchEnd()">
+        </canvas>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <small style="color:#888; font-size:10px; text-transform:uppercase; letter-spacing:.5px;">Shape</small>
+
+        <div class="row">
+
+          <div class="col-md-4">
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" [class.active]="cropShape==='rect'"
+              (click)="setCropShape('rect')">
+              ⬜ Rectangle
+            </button>
+          </div>
+          <div class="col-md-4">
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" [class.active]="cropShape==='circle'"
+              (click)="setCropShape('circle')">
+              ⭕ Circle
+            </button>
+
+          </div>
+          <div class="col-md-4">
+
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" [class.active]="cropShape==='free'"
+              (click)="setCropShape('free')">
+              ✏️ Free
+            </button>
+          </div>
+
+        </div>
+
+        <hr style="margin:4px 0;" />
+
+        <small style="color:#888; font-size:10px; text-transform:uppercase; letter-spacing:.5px;">Zoom</small>
+
+        <div class="row">
+
+          <div class="col-md-4">
+
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" (click)="zoomIn()">
+              🔍 Zoom In
+            </button>
+          </div>
+
+          <div class="col-md-4">
+
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" (click)="zoomOut()">
+              🔍 Zoom Out
+            </button>
+          </div>
+
+          <div class="col-md-4">
+
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" (click)="resetZoom()">
+              ↺ Reset
+            </button>
+
+
+          </div>
+
+        </div>
+
+        <hr style="margin:4px 0;" />
+
+
+        <small style="color:#888; font-size:10px; text-transform:uppercase; letter-spacing:.5px;">OPTIONS</small>
+
+        <div class="row">
+
+
+          <div class="col-md-4">
+
+            <button type="button" class="btn btn-sm btn-success w-100" (click)="cropAndEmit()">
+              ✔ Crop
+            </button>
+
+          </div>
+
+          <div class="col-md-4">
+
+            <button type="button" class="btn btn-sm btn-outline-danger w-100" (click)="resetCrop()">
+              ✖ Cancel
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
+
+
+
   </div>
 
-  <div *ngIf="input.touched && input.invalid" class="error-messages">
-    <small *ngIf="input.errors?.['required']">{{ title }} is required.</small>
+  <!-- preview -->
+  <div *ngIf="croppedImage && !srcImage" style="margin-top:10px;">
+    <img [src]="croppedImage" [style.border-radius]="cropShape === 'circle' ? '50%' : '6px'"
+      style="max-width:120px; max-height:120px; object-fit:cover; border:2px solid #ddd;" />
   </div>
+
 </div>

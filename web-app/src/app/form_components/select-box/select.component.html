@@ -1,45 +1,15 @@
-<!-- <div class="relative">
-  <label *ngIf="show_title===true" for="hs-validation-name-error" class="ti-form-label">{{ title }} <span
-      *ngIf="required === 'true'" class="text-red-500"> * </span> </label>
+<div class="t_div">
+  <h6 class="sub-title" *ngIf="show_title === true">
+    {{ title }}
+    <span *ngIf="required === 'true' || required === true" class="text-danger">*</span>
+  </h6>
 
-  <div class="relative">
-
-    <ng-select [items]="options" [(ngModel)]="selectedValue" [placeholder]="title" #input="ngModel"
-      [disabled]="readonly" [required]="required" [multiple]="multiple"
-      [class]="input.invalid ? error_class : success_class" [bindLabel]="bindLabel" [bindValue]="bindValue"
-      [name]="name" [id]="name" (change)="onSelectionChange($event)" (clear)="onClear()">
-    </ng-select>
-
-  </div>
+  <ng-select [items]="options" [closeOnSelect]="true" [searchable]="searchable" [bindLabel]="bindLabel"
+    [bindValue]="bindValue" [name]="name" [id]="id" [required]="required" [ngClass]="{ 'is-invalid': input.invalid }"
+    [disabled]="readonly" #input="ngModel" [placeholder]="title" [ngModel]="selectedValue"
+    (change)="onSelectionChange($event)" (ngModelChange)="onModelChange($event)"></ng-select>
 
   <div *ngIf="input.touched && input.invalid" class="error-messages">
     <small *ngIf="input.errors?.['required']">This field is required.</small>
   </div>
-</div> -->
-
-<div>
-
-  <!-- <label *ngIf="show_title===true">
-
-    <h6 class="sub-title">{{ title }} <span *ngIf="required === 'true'" class="text-red-500"> * </span></h6>
-
-  </label>
-
-  <ng-select [items]="options" [(ngModel)]="selectedValue" [placeholder]="title" #input="ngModel" [disabled]="readonly"
-    [required]="required" [multiple]="multiple" [class]="input.invalid ? error_class : success_class"
-    [bindLabel]="bindLabel" [bindValue]="bindValue" [name]="name" [id]="name" (change)="onSelectionChange($event)"
-    (clear)="onClear()"></ng-select> -->
-
-  <h6 class="sub-title">{{ title }}</h6>
-
-  <ng-select [items]="options" [multiple]="true" [closeOnSelect]="true" [searchable]="false" [bindLabel]="bindLabel"
-    (clear)="onClear()" [name]="name" [id]="name" [bindValue]="bindValue" [required]="required" [multiple]="multiple"
-    [ngClass]="{'is-invalid': !input.valid }" [disabled]="readonly" (change)="onSelectionChange($event)"
-    #input="ngModel" [placeholder]="title" [ngModel]="selectedValue" (ngModelChange)="onModelChange($event)"></ng-select>
-
 </div>
-
-
-<!-- [items]="people$ | async" [multiple]="true" [closeOnSelect]="false" [searchable]="false" bindLabel="name"
-    placeholder="Select people" [(ngModel)]="selectedPeople" -->
-

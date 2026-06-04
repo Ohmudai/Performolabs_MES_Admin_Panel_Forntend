@@ -1,87 +1,100 @@
 import { NgIf } from '@angular/common';
-import { Component, Input, Output, EventEmitter, forwardRef, output, ChangeDetectorRef } from '@angular/core';
-import { FormsModule, NgModel } from '@angular/forms';
+import { Component, Input, Output, EventEmitter, forwardRef, OnChanges, SimpleChanges, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { HttpService } from '../../project_services/http.service';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
-
-import * as _ from 'lodash';
+import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
+import { HttpService } from '../../theme/shared/service/http.service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'pl-multi-select',
   templateUrl: './multi-select.component.html',
-  styleUrls: ['./multi-select.component.css'],
+  styleUrls: ['./multi-select.component.scss'],
   standalone: true,
   imports: [NgSelectModule, FormsModule, NgIf],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => MultiSelectBoxComponent),
-      multi: true,
-    },
-  ],
+      multi: true
+    }
+  ]
 })
-export class MultiSelectBoxComponent {
-
-  error_class: string = "py-2 px-3 min-h-[36px] ti-form-input border-red-500 focus:border-red-500 focus:ring-red-500";
-  success_class: string = "py-2 px-3 min-h-[36px] ti-form-input border-green-500 focus:border-green-500 focus:ring-green-500";
-
-
-  selectedChoices: any = [];
-
-  @Input() options: any = [];
+export class MultiSelectBoxComponent implements ControlValueAccessor, OnChanges, OnDestroy {
+  // ================== Inputs ==================
+  @Input() options: any[] = [];
   @Input() optionsUrl: string = '';
   @Input() bindLabel: string = 'label';
   @Input() bindValue: string = 'value';
-  @Input() name: string = 'value';
+  @Input() name: string = '';
+  @Input() id: string = '';
   @Input() title: string = '';
-  @Input() required: string = 'false';
-  @Input() show_title: any = true;
-  @Input() readonly: any = false;
-  @Input() multiple: any = false;
-  @Output() change: EventEmitter<any> = new EventEmitter<any>();  // Emit change event to parent
-  @Output() RowChange: EventEmitter<any> = new EventEmitter<any>();  // Emit change event to parent
+  @Input() required: boolean = false;
+  @Input() show_title: boolean = true;
+  @Input() readonly: boolean = false;
+  @Input() multiple: boolean = true;
+  @Input() returnObject: boolean = false; // 🔥 optional feature
 
+  private optionsLoaded = false;
 
+  // ================== Outputs ==================
+  @Output() change = new EventEmitter<any>();
 
+  // ================== Variables ==================
+  selectedChoices: any[] = [];
   loading: boolean = false;
+  private PreselectedChoices: any[] = [];
 
+  private destroy$ = new Subject<void>();
 
-  @Output() valueChange: EventEmitter<any> = new EventEmitter<any>();
+  constructor(
+    private httpService: HttpService,
+    private cdRef: ChangeDetectorRef
+  ) {}
 
-  selectedValue: any;
-  PreselectedChoices: any;
-
-
-  onChange = (value: any) => {
-
-  };
-  onTouched = () => { };
+  // ================== ControlValueAccessor ==================
+  onChange = (value: any) => {};
+  onTouched = () => {};
 
   writeValue(value: any): void {
     if (value) {
       if (this.optionsUrl !== '' && value) {
         this.loadOptions(value);
-      }
-      else {
+        this.cdRef.detectChanges();
+      } else {
         this.selectedChoices = value;
+        this.cdRef.detectChanges();
       }
     }
-
   }
 
-  // Register the onChange function
   registerOnChange(fn: any): void {
     this.onChange = fn;
   }
 
-  // Register the onTouched function
   registerOnTouched(fn: any): void {
     this.onTouched = fn;
   }
 
-  // Handle selection change
-  onSelectionChange(event: any): void {
+  // ================== Lifecycle ==================
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['optionsUrl'] && this.optionsUrl && !this.optionsLoaded) {
+      this.loadOptions();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  ngAfterViewInit() {
+    this.cdRef.detectChanges();
+  }
+
+  // ================== Core Logic ==================
+  onSelectionChange(event: any[]): void {
     let EmitData: any = [];
 
     event.forEach((e: any) => {
@@ -93,37 +106,41 @@ export class MultiSelectBoxComponent {
     this.onTouched();
   }
 
-  constructor(private HttpService: HttpService, private cdRef: ChangeDetectorRef) {
+  onClear(): void {
+    this.selectedChoices = [];
+    this.onChange([]);
+    this.change.emit([]);
   }
 
+  loadOptions(value: any[] = []): void {
+    if (this.optionsLoaded) return;
 
-  ngOnChanges() {
-    if (this.optionsUrl !== '') {
-      this.loadOptions();
-    }
-  }
-
-  loadOptions(value: any = []) {
-
-    this.PreselectedChoices = value;
-
+    this.PreselectedChoices = value || [];
     this.loading = true;
 
-    this.HttpService.postData(this.optionsUrl, {}).subscribe((response: any) => {
-      this.options = response.result;
+    this.httpService.postData(this.optionsUrl, {}).subscribe((response: any) => {
+      this.options = response.data || response.result || [];
       this.loading = false;
+      this.cdRef.detectChanges()
 
       if (this.PreselectedChoices != undefined && this.PreselectedChoices != null && this.PreselectedChoices) {
         this.selectedChoices = [];
         let dt: any = [];
         this.PreselectedChoices.forEach((v: any) => {
-          let ind = _.findIndex(this.options, function (o: any) { return o.value == v; });
+          let ind = this.options.findIndex((o: any) => o.value == v);
           if (ind >= 0) {
-            dt.push(this.options[ind])
+            dt.push(this.options[ind]);
           }
         });
         this.selectedChoices = dt;
       }
     });
+  }
+
+  // ================== Helper ==================
+  private setSelectedFromValue(values: any[]): void {
+    if (!Array.isArray(values)) return;
+
+    this.selectedChoices = this.options.filter((opt) => values.includes(opt[this.bindValue]));
   }
 }

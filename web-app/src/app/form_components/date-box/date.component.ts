@@ -43,8 +43,8 @@ export class DateboxComponent implements ControlValueAccessor {
 
   value: any = '';
 
-  onChange = (_: any) => {};
-  onTouched = () => {};
+  onChange = (_: any) => { };
+  onTouched = () => { };
 
   writeValue(value: any): void {
     this.value = value;
@@ -58,9 +58,6 @@ export class DateboxComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState(isDisabled: boolean): void {
-    this.readonly = isDisabled;
-  }
 
   validate(control: AbstractControl): ValidationErrors | null {
     if (this.required && !this.value) {
@@ -80,4 +77,6 @@ export class DateboxComponent implements ControlValueAccessor {
   get isReadonly(): boolean {
     return this.readonly === true || this.readonly === 'true';
   }
+
+
 }

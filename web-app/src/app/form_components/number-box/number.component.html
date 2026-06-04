@@ -23,7 +23,7 @@
   <input class="form-control input-md" [name]="name" type="number" [placeholder]="title"
     [disabled]="readonly === true || readonly === 'true'" [ngClass]="{ 'is-invalid': input.invalid && input.touched }"
     #input="ngModel" [min]="!isReadonly ? min  : null" [max]="!isReadonly ? max  : null"
-    [required]="required && !isReadonly" (blur)="OnBlur($event)" [(ngModel)]="value" />
+    [required]="required && !isReadonly" (blur)="onBlur()" [ngModel]="value" (ngModelChange)="onInputChange($event)" />
 
 
   @if (!input.valid && (input.touched ))

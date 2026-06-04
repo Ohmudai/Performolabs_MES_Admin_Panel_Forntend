@@ -1,14 +1,15 @@
-::ng-deep{
-    .dark{
-      .list-area {
-              background-color: rgb(var(--dark-bg)) !important;
-          }
-      
-          .ng-dropdown-panel {
-              border-color: (var(--tw-border-opacity));
-          }
-    }
-    .pilled-selcect{
-      border-radius: 50px !important;
-    }
-  }
+.ng-select.ng-invalid.ng-touched .ng-select-container {
+  border: 1px solid #dc3545 !important;
+  border-radius: 0.375rem;
+}
+
+
+.sub-title {
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.t_div {
+  margin-top: 0.3em;
+
+}

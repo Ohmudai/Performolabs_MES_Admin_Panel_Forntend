@@ -1,4 +1,4 @@
-<div>
+<!-- <div>
   <label *ngIf="show_title===true" for="hs-validation-name-error" class="ti-form-label">{{ title }} <span
       *ngIf="required === 'true'" class="text-red-500"> * </span> </label>
 
@@ -15,4 +15,32 @@
   <div *ngIf="input.touched && required === 'true' && selectedChoices.length == 0" class="error-messages">
     <small *ngIf="required === 'true' && selectedChoices.length == 0">This field is required.</small>
   </div>
+</div> -->
+
+
+<div class="t_div">
+
+  <h6 class="sub-title" *ngIf="show_title===true">{{ title }} <span *ngIf="required === 'true' || required === true"
+      class="text-danger"> *
+    </span></h6>
+
+  <!-- <ng-select [items]="options" [closeOnSelect]="true" [searchable]="false" [hideSelected]="true" bindLabel="name"
+    (clear)="onClear()" [name]="name" [id]="id" bindvalue="value" [required]="required" [multiple]="multiple"
+    [ngClass]="{'is-invalid': input.invalid && input.touched}" [disabled]="readonly"
+    (change)="onSelectionChange($event)" #input="ngModel" [placeholder]="title" [ngModel]="selectedChoices"></ng-select> -->
+
+  <ng-select [items]="options" [ngClass]="{'is-invalid': input.invalid && input.touched}" [bindLabel]="bindLabel"
+    #input="ngModel" [multiple]="multiple" [placeholder]="title" [disabled]="readonly" [loading]="loading" [name]="name"
+    [id]="id" [clearable]="true" [readonly]="readonly" [(ngModel)]="selectedChoices"
+    (change)="onSelectionChange($event)">
+  </ng-select>
+
+  <div *ngIf="input.touched && input.invalid" class="error-messages">
+    <small *ngIf="input.errors?.['required']">This field is required.</small>
+  </div>
+
+  <!-- <div *ngIf="input.touched && required === 'true' && selectedChoices.length == 0" class="error-messages">
+    <small *ngIf="required === 'true' && selectedChoices.length == 0">This field is required.</small>
+  </div> -->
+
 </div>

@@ -1,31 +1,52 @@
 <div class="form-group">
-  <label class="form-control-label" *ngIf="show_title==true" for="email">{{ title }}</label>
+  <label class="form-control-label" *ngIf="show_title == true" for="email">{{ title }}</label>
 
+  <input
+    class="form-control"
+    [id]="id"
+    [name]="name"
+    [type]="type"
+    [disabled]="readonly === true || readonly === 'true'"
+    [placeholder]="title"
+    [ngClass]="{ 'is-invalid': !input.valid && !isReadonly }"
+    #input="ngModel"
+    [required]="!isReadonly && required"
+    [minlength]="!isReadonly ? minlength : null"
+    aria-describedby="inputGroup-sizing-sm"
+    [maxlength]="!isReadonly ? maxlength : null"
+    [pattern]="!isReadonly ? pattern : null"
+    [ngModel]="value"
+    (ngModelChange)="onInputChange($event)"
+  />
 
-  <input class="form-control" [id]="id" [name]="name" type="text" [disabled]="readonly === true || readonly === 'true'"
-    [placeholder]="title" [ngClass]="{ 'is-invalid': !input.valid && !isReadonly }" #input="ngModel"
-    [required]="!isReadonly && required" [minlength]="!isReadonly ? minlength : null"
-    aria-describedby="inputGroup-sizing-sm" [maxlength]="!isReadonly ? maxlength : null" 
-    [pattern]="!isReadonly ? pattern : null" [ngModel]="value" (ngModelChange)="onInputChange($event)" />
-
-
-  @if (!input.valid && (input.touched ))
-  {
-  <label *ngIf="input.errors?.['required']" id="validation-email-error"
-    class="error jquery-validation-error small form-text invalid-feedback">
-    {{ title }} is required.
-  </label>
-  <label *ngIf="input.errors?.['minlength']" id="validation-email-error"
-    class="error jquery-validation-error small form-text invalid-feedback">
-    Minimum length is {{ minlength }} characters
-  </label>
-  <label *ngIf="input.errors?.['maxlength']" id="validation-email-error"
-    class="error jquery-validation-error small form-text invalid-feedback">
-    Maximum length is {{ maxlength }} characters.
-  </label>
-  <label *ngIf="input.errors?.['pattern']" id="validation-email-error"
-    class="error jquery-validation-error small form-text invalid-feedback">
-    Invalid Pattern
-  </label>
+  @if (!input.valid && input.touched) {
+    <label
+      *ngIf="input.errors?.['required']"
+      id="validation-email-error"
+      class="error jquery-validation-error small form-text invalid-feedback"
+    >
+      {{ title }} is required.
+    </label>
+    <label
+      *ngIf="input.errors?.['minlength']"
+      id="validation-email-error"
+      class="error jquery-validation-error small form-text invalid-feedback"
+    >
+      Minimum length is {{ minlength }} characters
+    </label>
+    <label
+      *ngIf="input.errors?.['maxlength']"
+      id="validation-email-error"
+      class="error jquery-validation-error small form-text invalid-feedback"
+    >
+      Maximum length is {{ maxlength }} characters.
+    </label>
+    <label
+      *ngIf="input.errors?.['pattern']"
+      id="validation-email-error"
+      class="error jquery-validation-error small form-text invalid-feedback"
+    >
+      Invalid Pattern
+    </label>
   }
 </div>
