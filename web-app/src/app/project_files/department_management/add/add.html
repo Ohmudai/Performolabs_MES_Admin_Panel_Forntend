@@ -52,13 +52,8 @@
               type="text"
               name="description"
               class="form-control"
-              [class.is-invalid]="formSubmitted && !formData.description "
-              [class.is-valid]="formData.description "
               [(ngModel)]="formData.description"
             />
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.description ">
-              Description must be 2-50 characters and contain only letters and spaces
-            </div>
           </div>
         </div>
 
@@ -69,57 +64,25 @@
               type="text"
               name="cost_center_code"
               class="form-control"
-              [class.is-invalid]="formSubmitted && !formData.cost_center_code"
-              [class.is-valid]="formData.cost_center_code"
               [(ngModel)]="formData.cost_center_code"
             />
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.cost_center_code">Cost center code is required</div>
           </div>
-
-          <!-- <div class="col-md-4">
-            <label>Manager</label>
-            <input
-              type="text"
-              name="manager"
-              class="form-control"
-              [class.is-invalid]="formSubmitted && !formData.manager"
-              [class.is-valid]="formData.manager "
-              [(ngModel)]="formData.manager"
-            />
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.manager">Manager is required</div>
-            <small class="text-muted">10-15 digits only</small>
-          </div> -->
           <div class="col-md-4">
             <label>
               Manager
-              <span class="text-danger">*</span>
             </label>
             <select
               name="manager"
               class="form-select"
               [(ngModel)]="formData.manager"
-              [class.is-invalid]="formSubmitted && !formData.manager"
-              required
             >
               <option [ngValue]="null" disabled>Select Manager</option>
 
               <option *ngFor="let t of managerList" [ngValue]="t.user_id">{{ t.username }}</option>
             </select>
-            <div class="invalid-feedback" *ngIf="formSubmitted && !formData.manager">Manager is required</div>
           </div>
           <div class="col-md-4">
-            <label>
-              Status
-              <span class="text-danger">*</span>
-            </label>
-            <select name="status_id" class="form-select" [(ngModel)]="formData.is_active" required>
-              <option *ngFor="let s of statusList" [value]="s.value">{{ s.name }}</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row mt-2">
-          <div class="col-md-3">
             <label>
               Tenant
               <span class="text-danger">*</span>
@@ -137,7 +100,11 @@
             </select>
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.tenant">Tenant is required</div>
           </div>
-          <div class="col-md-3">
+          
+        </div>
+
+        <div class="row mt-2">
+          <div class="col-md-4">
             <label>
               Company
               <span class="text-danger">*</span>
@@ -152,6 +119,15 @@
               <option *ngFor="let c of companyList" [value]="c.id">{{ c.name }}</option>
             </select>
             <div class="invalid-feedback" *ngIf="formSubmitted && !formData.company">Company is required</div>
+          </div>
+          <div class="col-md-4">
+            <label>
+              Status
+              <span class="text-danger">*</span>
+            </label>
+            <select name="status_id" class="form-select" [(ngModel)]="formData.is_active" required>
+              <option *ngFor="let s of statusList" [value]="s.value">{{ s.name }}</option>
+            </select>
           </div>
         </div>
       </form>

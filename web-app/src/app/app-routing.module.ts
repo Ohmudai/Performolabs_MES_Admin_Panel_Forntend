@@ -94,12 +94,14 @@ const routes: Routes = [
         loadChildren: () =>
           import('./project_files/department_management/department-management-module').then((m) => m.DepartmentManagementModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
-      }, 
+      },
       {
         path: 'terms-and-conditions',
         canActivateChild: [AuthGuardChild],
         loadChildren: () =>
-          import('./project_files/terms_and_conditions_management/terms-and-conditions-management-module').then((m) => m.TermsAndConditionsManagementModule),
+          import('./project_files/terms_and_conditions_management/terms-and-conditions-management-module').then(
+            (m) => m.TermsAndConditionsManagementModule
+          ),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
       },
       {
@@ -112,8 +114,13 @@ const routes: Routes = [
       {
         path: 'menu_mgmt',
         canActivateChild: [AuthGuardChild],
-        loadChildren: () =>
-          import('./project_files/menu_access_mgmt/menu_access_mgmt-module').then((m) => m.MenuAccessMgmtModule),
+        loadChildren: () => import('./project_files/menu_access_mgmt/menu_access_mgmt-module').then((m) => m.MenuAccessMgmtModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'export',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () => import('./project_files/company_export_managmenet/export-managment-module').then((m) => m.ExportModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
