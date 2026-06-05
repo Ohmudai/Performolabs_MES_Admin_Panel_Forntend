@@ -1,15 +1,24 @@
 <div class="row">
 
-    <div class="d-flex gap-4">
-        <div class=" justify-content-end">
+    <div class="row align-items-center">
+
+        <div class="col-8 text-start">
+            {{ ListFormData.cmpname }} /
+            {{ ListFormData.conn_name }} /
+            {{ ListFormData.auth_det }}
+        </div>
+
+        <!-- <div class="col-2 text-end">
             <pl-text name="search" id="search" title="Search" (keyup)="getFilter()" [show_title]="false"
-                [(ngModel)]="searchText"></pl-text>
-        </div>
+                [(ngModel)]="searchText">
+            </pl-text>
+        </div> -->
 
-        <div class=" justify-content-end">
-            <button class="btn btn-success" (click)="goToAdd()">Create</button>
+        <div class="col-4 mb-2 text-end">
+            <button class="btn btn-success btn-sm" (click)="goToAdd()">
+                Create
+            </button>
         </div>
-
 
     </div>
 

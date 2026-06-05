@@ -15,7 +15,7 @@ import { icon_list } from '../../../../theme/layout/admin/navigation/icon';
 @Component({
     selector: 'app-api_details',
     standalone: true,
-    imports: [SharedModule, TextboxComponent, SelectBoxComponent, TextareaComponent,CheckboxComponent],
+    imports: [SharedModule, TextboxComponent, SelectBoxComponent],
     templateUrl: './add.component.html',
     styleUrls: ['./add.component.scss']
 })
@@ -32,6 +32,7 @@ export class AddApiDetailsComponent {
     };
 
     icon_list: any = [];
+    edit_page: boolean = false;
 
     constructor(private _activatedRoute: ActivatedRoute, private HttpService: HttpService, private _router: Router, private cd: ChangeDetectorRef) {
 
@@ -40,16 +41,16 @@ export class AddApiDetailsComponent {
         this.icon_list = icon_list
 
         this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
-            if (params.has('company_id') && params.has('connection_id') && params.has('auth_det')) {
-                this.AuthDetFormData.company_id = params.get('company_id');
-                this.AuthDetFormData.connection_id = params.get('connection_id');
-                this.AuthDetFormData.auth_det = params.get('auth_det');
-                this.AuthDetFormData.conn_name = params.get('conn_name');
+            if (params.has('company_id') && params.has('connection_id')) {
+                this.AuthDetFormData.company = params.get('company_id');
+                this.AuthDetFormData.connection = params.get('connection_id');
                 this.AuthDetFormData.cmpname = params.get('cmpname');
+                this.AuthDetFormData.conn_name = params.get('conn_name');
+                this.AuthDetFormData.auth_type = params.get('auth_det');
             }
             else if (params.has('id')) {
                 this.AuthDetFormData.fab_po_id = params.get('id');
-                this.HttpService.getData('api/admin/get_menu/' + params.get('id') + '/',).subscribe((response: any) => {
+                this.HttpService.getData('api/admin/get_api/' + params.get('id') + '/',).subscribe((response: any) => {
                     this.AuthDetFormData = response.data;
                     this.cd.detectChanges();
                 });
@@ -61,30 +62,28 @@ export class AddApiDetailsComponent {
 
 
     goToList() {
-        this._router.navigate(['/admin/menu_mgmt/auth_details/list'], {
-            queryParams: { company_id: this.AuthDetFormData.company_id, connection_id: this.AuthDetFormData.connection_id }
+        this._router.navigate(['/admin/api_mgmt/api_config/list'], {
+            queryParams: { company_id: this.AuthDetFormData.company, connection_id: this.AuthDetFormData.connection, cmpname: this.AuthDetFormData.cmpname, conn_name: this.AuthDetFormData.conn_name, auth_type: this.AuthDetFormData.auth_type }
         });
 
     }
 
     statusOptions = [
-        { name: 'Header', value: 'header' },
-        { name: 'Query Params', value: 'query_params' }
+        { name: 'GET', value: 'GET' },
+        { name: 'POST', value: 'POST' }
     ];
 
-    secretOptions = [
-        { name: 'HS256', value: 'HS256' },
-        { name: 'HS384', value: 'HS384' },
-        { name: 'HS512', value: 'HS512' },
-        { name: 'RS256', value: 'RS256' },
-        { name: 'RS384', value: 'RS384' },
-        { name: 'RS512', value: 'RS512' },
-        { name: 'PS256', value: 'PS256' },
-        { name: 'PS384', value: 'PS384' },
-        { name: 'PS512', value: 'PS512' },
-        { name: 'ES256', value: 'ES256' },
-        { name: 'ES384', value: 'ES384' },
-        { name: 'ES512', value: 'ES512' },
+    statusOptions2 = [
+        { name: 'GET', value: 'GET' },
+        { name: 'POST', value: 'POST' },
+        { name: 'FORM DATA', value: 'FORM_DATA' }
+    ];
+
+
+
+    statusOptions3 = [
+        { name: 'Enabled', value: '1' },
+        { name: 'Disabled', value: '0' }
     ];
 
 
@@ -93,11 +92,11 @@ export class AddApiDetailsComponent {
 
     save() {
 
-        this.HttpService.postData('api/admin/save_menu/', this.AuthDetFormData).pipe(takeUntil(this._unsubscribeAll)).subscribe((response: any) => {
+        this.HttpService.postData('api/admin/save_api/', this.AuthDetFormData).pipe(takeUntil(this._unsubscribeAll)).subscribe((response: any) => {
 
             if (response.type === 'success') {
-                this._router.navigate(['/admin/menu_mgmt/menu/list'], {
-                    queryParams: { menu_group_id: this.AuthDetFormData.menu_group_id, menu_sub_group_id: this.AuthDetFormData.menu_sub_group_id }
+                this._router.navigate(['/admin/api_mgmt/api_config/list'], {
+                    queryParams: { company_id: this.AuthDetFormData.company, connection_id: this.AuthDetFormData.connection, cmpname: this.AuthDetFormData.cmpname, conn_name: this.AuthDetFormData.conn_name, auth_type: this.AuthDetFormData.auth_type }
                 });
             }
         });

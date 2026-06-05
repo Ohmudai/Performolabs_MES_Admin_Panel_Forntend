@@ -1,144 +1,110 @@
 <div class="row">
     <div class="col-sm-12">
 
-        <div class=" mb-2">
+        <div class="row align-items-center">
 
-            <div class="d-flex justify-content-end align-items-center">
+            <div class="col-8 text-start">
+                {{ AuthDetFormData.cmpname }} /
+                {{ AuthDetFormData.conn_name }}
+            </div>
 
-                <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
 
+            <div class="col-4 mb-2 text-end">
+                <button type="button" class="btn btn-primary btn-sm" (click)="goToList()">List</button>
             </div>
 
         </div>
 
-        <div class="company-header">
-            <h3 style="color: rgb(253, 253, 253);">{{ AuthDetFormData.cmpname }} / {{AuthDetFormData.conn_name}}</h3>
-        </div>
-
         <app-card hidHeader="false">
-
 
             <form class="space-y-4" name="AuthDetForm" id="AuthDetForm" #AuthDetForm="ngForm" autocomplete="off">
 
 
-                <div *ngIf="AuthDetFormData.auth_det == 'api_key'" class="row gx-2">
-
-                    <div class="col-md-5">
-
-                        <pl-text name="key" id="key" title="Key" required [(ngModel)]="AuthDetFormData.key">
-                        </pl-text>
-
-                    </div>
-
-                    <div class="col-md-5">
-
-                        <pl-text name="value" id="value" title="Value" required [(ngModel)]="AuthDetFormData.value">
-                        </pl-text>
-
-                    </div>
-
+                <div class="row gx-2">
 
                     <div class="col-md-2">
 
-                        <pl-select id="add_to" name="add_to" title="Add To" [form]="AuthDetForm" bindValue="value"
-                            bindLabel="name" [options]="statusOptions" [(ngModel)]="AuthDetFormData.add_to">
-                        </pl-select>
+                        <pl-text name="auth_type" id="auth_type" title="Auth Type" required readonly="true"
+                            [(ngModel)]="AuthDetFormData.auth_type">
+                        </pl-text>
 
                     </div>
 
-                </div>
+                    <div class="col-md-2">
 
-                <div *ngIf="AuthDetFormData.auth_det == 'bearer_token'" class="row gx-2">
+                        <pl-text name="api_name" id="api_name" title="API Name" required
+                            [(ngModel)]="AuthDetFormData.api_name">
+                        </pl-text>
 
-                    <div class="col-md-12">
+                    </div>
 
-                        <pl-text name="bearer_token" id="bearer_token" title="Bearer Token" required
-                            [(ngModel)]="AuthDetFormData.bearer_token">
+                    <div class="col-md-8">
+
+                        <pl-text name="base_url" id="base_url" title="Base url" required
+                            [(ngModel)]="AuthDetFormData.base_url">
                         </pl-text>
 
                     </div>
 
 
+
                 </div>
 
-                <div *ngIf="AuthDetFormData.auth_det == 'jwt_bearer'" class="row gx-2">
+                <div class="row gx-2">
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
 
-                        <pl-select id="add_to_jwt" name="add_to_jwt" title="Add JWT Token To" [form]="AuthDetForm"
-                            bindValue="value" bindLabel="name" [options]="statusOptions"
-                            [(ngModel)]="AuthDetFormData.add_to_jwt">
+                        <pl-text name="endpoint" id="endpoint" title="End point" required
+                            [(ngModel)]="AuthDetFormData.endpoint">
+                        </pl-text>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-select id="http_method" name="http_method" title="HTTP Method" bindValue="value"
+                            required="true" bindLabel="name" [options]="statusOptions"
+                            [(ngModel)]="AuthDetFormData.http_method">
                         </pl-select>
 
                     </div>
 
                     <div class="col-md-4">
 
-                        <pl-text name="algorithm" id="algorithm" title="Algorithm" required
-                            [(ngModel)]="AuthDetFormData.algorithm">
-                        </pl-text>
-
-                    </div>
-
-
-                    <div class="col-md-4">
-
-                        <pl-select id="secret" name="secret" title="Secret" [form]="AuthDetForm" bindValue="value"
-                            bindLabel="name" [options]="secretOptions" [(ngModel)]="AuthDetFormData.secret">
+                        <pl-select id="request_type" name="request_type" title="Requiest type" bindValue="value"
+                            required="true" bindLabel="name" [options]="statusOptions2"
+                            [(ngModel)]="AuthDetFormData.request_type">
                         </pl-select>
 
                     </div>
 
-                    <div class="col-md-2">
-
-                        <pl-checkbox title="Secret Base 64 encoded" [(ngModel)]="AuthDetFormData.is_active">
-                        </pl-checkbox>
-
-                    </div>
-
-                    <div class="col-md-10">
-
-
-                        <pl-textarea title="Payload" [(ngModel)]="AuthDetFormData.payload" id="payload" name="payload">
-                        </pl-textarea>
-
-                    </div>
-
-                    <br>
-
-
-
 
                 </div>
+                <div class="row gx-2">
 
-                <div *ngIf="AuthDetFormData.auth_det == 'basic_auth'" class="row gx-2">
+                    <div class="col-md-8">
 
-                    <div class="col-md-6">
-
-                        <pl-text name="username" id="username" title="User Name" required
-                            [(ngModel)]="AuthDetFormData.username">
+                        <pl-text name="description" id="description" title="description"
+                            [(ngModel)]="AuthDetFormData.description">
                         </pl-text>
 
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-md-4">
 
-                        <pl-text name="password" id="password" title="Password" required
-                            [(ngModel)]="AuthDetFormData.password">
-                        </pl-text>
-
+                        <pl-select id="status" name="status" title="Status" bindValue="value" required="true"
+                            bindLabel="name" [options]="statusOptions3" [(ngModel)]="AuthDetFormData.status">
+                        </pl-select>
                     </div>
 
 
-
                 </div>
-
 
             </form>
 
             <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
 
-                <button class="btn btn-primary mb-2" (click)="save();SaveCliked=false"
+                <button class="btn btn-success btn-sm mb-2" (click)="save();SaveCliked=false"
                     [disabled]="AuthDetForm.invalid || SaveCliked">
                     Save
                 </button>

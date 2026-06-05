@@ -39,7 +39,7 @@ ModuleRegistry.registerModules([
 
 @Component({
   selector: 'app-api_details',
-  imports: [SharedModule, AgGridAngular, TextboxComponent],
+  imports: [SharedModule, AgGridAngular],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -56,7 +56,7 @@ export class ListApiDetailsComponent implements OnInit {
   direction!: boolean;
   showGrid: boolean = true;
 
-  FabPoInfo: any = {};
+  ListFormData: any = {};
 
   // constructor
   constructor(private HttpService: HttpService, private cd: ChangeDetectorRef, private _activatedRoute: ActivatedRoute, private _router: Router) {
@@ -86,13 +86,7 @@ export class ListApiDetailsComponent implements OnInit {
   rowData: [] | null = [];
 
 
-  columnDefs: any[] = [{ headerName: 'S No', field: 's_no' }, { headerName: 'Name', field: 'name' }, { headerName: 'Menu ID', field: 'unique_id' }, { headerName: 'URL', field: 'url' }, { headerName: 'Status', field: 'status' },
-  {
-    headerName: 'Icon',
-    cellRenderer: (params: any) => {
-      return `<i class="${params?.data?.icon || ''}"></i>`;
-    }
-  }, {
+  columnDefs: any[] = [{ headerName: 'API Name', field: 'api_name' }, { headerName: 'Base URL', field: 'base_url' }, { headerName: 'End Point', field: 'endpoint' }, { headerName: 'HTTP Method', field: 'http_method' }, { headerName: 'Request Type', field: 'request_type' }, { headerName: 'Status', field: 'status' }, {
     headerName: 'Edit',
     cellRenderer: (params: any) => {
       return `<button class="btn btn-primary btn-sm edit_btn">Edit</button>`;
@@ -143,17 +137,17 @@ export class ListApiDetailsComponent implements OnInit {
     }
   }
 
-  company_id: any = '';
-  connection_id: any = '';
-
   onGridReady(params: GridReadyEvent) {
 
     this.gridApi = params.api;
 
     this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
       if (params.has('company_id') && params.has('connection_id')) {
-        this.company_id = params.get('company_id');
-        this.connection_id = params.get('connection_id');
+        this.ListFormData.company_id = params.get('company_id');
+        this.ListFormData.connection_id = params.get('connection_id');
+        this.ListFormData.cmpname = params.get('cmpname');
+        this.ListFormData.auth_det = params.get('auth_det');
+        this.ListFormData.conn_name = params.get('conn_name');
       }
     });
 
@@ -164,7 +158,7 @@ export class ListApiDetailsComponent implements OnInit {
 
         this.HttpService.postData(
           `api/admin/get_api_list/?page=${page}&page_size=${this.paginationPageSize}`,
-          { search: this.searchText, company_id: this.company_id, connection_id: this.connection_id }
+          { search: this.searchText, company_id: this.ListFormData.company_id, connection_id: this.ListFormData.connection_id }
         ).subscribe((res: any) => {
 
           gridParams.successCallback(
@@ -181,7 +175,7 @@ export class ListApiDetailsComponent implements OnInit {
 
     params.api.addEventListener('cellClicked', (event: any) => {
       if (event.event.target.classList.contains('edit_btn')) {
-        this._router.navigate(['/admin/menu_mgmt/menu'], {
+        this._router.navigate(['/admin/api_mgmt/api_config'], {
           queryParams: { id: event.data.id }
         });
       }
@@ -216,10 +210,9 @@ export class ListApiDetailsComponent implements OnInit {
   }
 
   goToAdd() {
-    this._router.navigate(['/admin/menu_mgmt/menu'], {
-      queryParams: { company_id: this.company_id, connection_id: this.connection_id }
+    this._router.navigate(['/admin/api_mgmt/api_config'], {
+      queryParams: { company_id: this.ListFormData.company_id, connection_id: this.ListFormData.connection_id, cmpname: this.ListFormData.cmpname, auth_det: this.ListFormData.auth_det, conn_name: this.ListFormData.conn_name }
     });
   }
-
 
 }
