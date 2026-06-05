@@ -99,6 +99,11 @@ export class ListConnectionAuthComponent implements OnInit {
                 : '';
         }
     }, {
+        headerName: 'Api',
+        cellRenderer: (params: any) => {
+            return `<button class="btn btn-secondary btn-sm api_btn">API config</button>`
+        }
+    }, {
         headerName: 'Delete',
         cellRenderer: () => {
             return `
@@ -198,6 +203,11 @@ export class ListConnectionAuthComponent implements OnInit {
             }
             if (event.event.target.classList.contains('auth_btn')) {
                 this._router.navigate(['/admin/api_mgmt/auth_details'], {
+                    queryParams: { company_id: this.company_id, cmpname: this.cmp_name, connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
+                });
+            }
+            else if (event.event.target.classList.contains('api_btn')) {
+                this._router.navigate(['/admin/api_mgmt/api_config/list'], {
                     queryParams: { company_id: this.company_id, cmpname: this.cmp_name, connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
                 });
             }
