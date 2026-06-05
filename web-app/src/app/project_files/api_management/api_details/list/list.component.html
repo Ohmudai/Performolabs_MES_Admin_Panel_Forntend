@@ -1,0 +1,33 @@
+<div class="row">
+
+    <div class="row align-items-center">
+
+        <div class="col-8 text-start">
+            {{ ListFormData.cmpname }} /
+            {{ ListFormData.conn_name }} /
+            {{ ListFormData.auth_det }}
+        </div>
+
+        <!-- <div class="col-2 text-end">
+            <pl-text name="search" id="search" title="Search" (keyup)="getFilter()" [show_title]="false"
+                [(ngModel)]="searchText">
+            </pl-text>
+        </div> -->
+
+        <div class="col-4 mb-2 text-end">
+            <button class="btn btn-success btn-sm" (click)="goToAdd()">
+                Create
+            </button>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <ag-grid-angular style="width: 100%; height: calc(105vh - 180px)" [theme]="theme" [columnDefs]="columnDefs"
+            [defaultColDef]="defaultColDef" (gridReady)="onGridReady($event)" [enableRtl]="direction"
+            [pagination]="true" [gridOptions]="gridOptions" (paginationChanged)="onPaginationChanged($event)"
+            [paginationPageSize]="paginationPageSize" [paginationNumberFormatter]="paginationNumberFormatter" />
+
+    </div>
+
+</div>

@@ -295,9 +295,15 @@ export const NavigationItems: NavigationItem[] = [
         children: [
           {
             id: 'menu',
-            title: 'Api',
+            title: 'Auth Type config',
             type: 'item',
             url: '/admin/api_mgmt/company_auth/list'
+          },
+          {
+            id: 'api_config',
+            title: 'API Config',
+            type: 'item',
+            url: '/admin/api_mgmt/api/list'
           }
         ]
       }

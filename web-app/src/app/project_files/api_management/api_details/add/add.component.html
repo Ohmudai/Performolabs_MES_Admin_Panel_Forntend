@@ -1,0 +1,116 @@
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="row align-items-center">
+
+            <div class="col-8 text-start">
+                {{ AuthDetFormData.cmpname }} /
+                {{ AuthDetFormData.conn_name }}
+            </div>
+
+
+            <div class="col-4 mb-2 text-end">
+                <button type="button" class="btn btn-primary btn-sm" (click)="goToList()">List</button>
+            </div>
+
+        </div>
+
+        <app-card hidHeader="false">
+
+            <form class="space-y-4" name="AuthDetForm" id="AuthDetForm" #AuthDetForm="ngForm" autocomplete="off">
+
+
+                <div class="row gx-2">
+
+                    <div class="col-md-2">
+
+                        <pl-text name="auth_type" id="auth_type" title="Auth Type" required readonly="true"
+                            [(ngModel)]="AuthDetFormData.auth_type">
+                        </pl-text>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <pl-text name="api_name" id="api_name" title="API Name" required
+                            [(ngModel)]="AuthDetFormData.api_name">
+                        </pl-text>
+
+                    </div>
+
+                    <div class="col-md-8">
+
+                        <pl-text name="base_url" id="base_url" title="Base url" required
+                            [(ngModel)]="AuthDetFormData.base_url">
+                        </pl-text>
+
+                    </div>
+
+
+
+                </div>
+
+                <div class="row gx-2">
+
+                    <div class="col-md-4">
+
+                        <pl-text name="endpoint" id="endpoint" title="End point" required
+                            [(ngModel)]="AuthDetFormData.endpoint">
+                        </pl-text>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-select id="http_method" name="http_method" title="HTTP Method" bindValue="value"
+                            required="true" bindLabel="name" [options]="statusOptions"
+                            [(ngModel)]="AuthDetFormData.http_method">
+                        </pl-select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-select id="request_type" name="request_type" title="Requiest type" bindValue="value"
+                            required="true" bindLabel="name" [options]="statusOptions2"
+                            [(ngModel)]="AuthDetFormData.request_type">
+                        </pl-select>
+
+                    </div>
+
+
+                </div>
+                <div class="row gx-2">
+
+                    <div class="col-md-8">
+
+                        <pl-text name="description" id="description" title="description"
+                            [(ngModel)]="AuthDetFormData.description">
+                        </pl-text>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-select id="status" name="status" title="Status" bindValue="value" required="true"
+                            bindLabel="name" [options]="statusOptions3" [(ngModel)]="AuthDetFormData.status">
+                        </pl-select>
+                    </div>
+
+
+                </div>
+
+            </form>
+
+            <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
+
+                <button class="btn btn-success btn-sm mb-2" (click)="save();SaveCliked=false"
+                    [disabled]="AuthDetForm.invalid || SaveCliked">
+                    Save
+                </button>
+            </div>
+
+        </app-card>
+
+    </div>
+</div>

@@ -14,6 +14,10 @@ const routes: Routes = [
         path: 'auth_details',
         loadChildren: () => import('./auth_details/auth_details-module').then(m => m.AuthDetModule)
     },
+    {
+        path: 'api_config',
+        loadChildren: () => import('./api_details/api_details-routing-module').then(m => m.ApiDetRoutingModule)
+    },
 
 ];
 
