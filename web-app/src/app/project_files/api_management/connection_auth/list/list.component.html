@@ -1,28 +1,38 @@
 <div class="row">
 
-    <div class="d-flex gap-4">
-        <div class=" justify-content-end">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <!-- Search -->
+        <div>
             <pl-text name="search" id="search" title="Search" (keyup)="getFilter()" [show_title]="false"
-                [(ngModel)]="searchText"></pl-text>
+                [(ngModel)]="searchText">
+            </pl-text>
         </div>
 
-        <div class=" justify-content-end">
-            <button class="btn btn-success" (click)="goToAdd()">Create</button>
+        <!-- Company Name -->
+        <div class="company-title">
+            {{ cmp_name }}
         </div>
 
+        <!-- Buttons -->
+        <div class="d-flex gap-2">
+            <button class="btn btn-success" (click)="goToAdd()">
+                + Create
+            </button>
 
-    </div>
+            <button class="btn btn-success" (click)="goTocmpList()">
+                ← Back
+            </button>
+        </div>
 
-    <div class="company-header">
-        <h3 style="color: rgb(253, 253, 253);">{{ cmp_name }}</h3>
     </div>
 
     <div class="row">
         <ag-grid-angular style="width: 100%; height: calc(105vh - 180px)" [theme]="theme" [columnDefs]="columnDefs"
             [defaultColDef]="defaultColDef" (gridReady)="onGridReady($event)" [enableRtl]="direction"
             [pagination]="true" [gridOptions]="gridOptions" (paginationChanged)="onPaginationChanged($event)"
-            [paginationPageSize]="paginationPageSize" [paginationNumberFormatter]="paginationNumberFormatter" />
-
+            [paginationPageSize]="paginationPageSize" [paginationNumberFormatter]="paginationNumberFormatter">
+        </ag-grid-angular>
     </div>
 
 </div>

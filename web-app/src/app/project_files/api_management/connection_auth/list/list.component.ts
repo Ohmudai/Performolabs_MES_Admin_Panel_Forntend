@@ -161,9 +161,9 @@ export class ListConnectionAuthComponent implements OnInit {
         this.gridApi = params.api;
 
         this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
-            if (params.has('company_id') && params.has('cmpname')) {
+            if (params.has('company_id') && params.has('cmp_name')) {
                 this.company_id = params.get('company_id');
-                this.cmp_name = params.get('cmpname');
+                this.cmp_name = params.get('cmp_name');
                 console.log(this.cmp_name, 'cmp_name');
             }
         });
@@ -198,7 +198,7 @@ export class ListConnectionAuthComponent implements OnInit {
             }
             if (event.event.target.classList.contains('auth_btn')) {
                 this._router.navigate(['/admin/api_mgmt/auth_details'], {
-                    queryParams: { company_id: this.company_id, cmpname: this.cmp_name, connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
+                    queryParams: { company_id: this.company_id, cmpname: this.cmp_name,  id: event.data.id,connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
                 });
             }
         });
@@ -210,7 +210,10 @@ export class ListConnectionAuthComponent implements OnInit {
             return;
         }
 
-        this.HttpService.postData('api/admin/DeleteConnection/', { id: id }).subscribe({
+        this.HttpService.postData(
+            `api/admin/DeleteConnection/${id}/`,
+            {}
+        ).subscribe({
             next: (res: any) => {
 
                 this.snackBar.open(
@@ -225,7 +228,9 @@ export class ListConnectionAuthComponent implements OnInit {
 
                 console.error(err);
 
-                this.snackBar.open('Failed to delete record', 'Close',
+                this.snackBar.open(
+                    'Failed to delete record',
+                    'Close',
                     { duration: 2000 }
                 );
             }
@@ -262,6 +267,11 @@ export class ListConnectionAuthComponent implements OnInit {
     goToAdd() {
         this._router.navigate(['/admin/api_mgmt/connection_auth'], {
             queryParams: { company_id: this.company_id, cmp_name: this.cmp_name }
+        });
+    }
+
+    goTocmpList() {
+        this._router.navigate(['/admin/api_mgmt/company_auth/list'], {
         });
     }
 

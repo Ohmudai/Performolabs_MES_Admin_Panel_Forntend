@@ -1,9 +1,20 @@
 <div class="row">
     <div class="col-sm-12">
 
-        <div class="company-header">
-            <h3 style="color: rgb(253, 253, 253);">{{ ConnectionAuthFormData.cmpname }}</h3>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <!-- Search -->
+            <h3 class="company-title">{{ ConnectionAuthFormData.cmp_name }}</h3>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+
+
+                <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
+            </div>
+
         </div>
+
 
         <app-card hidHeader="false">
 
@@ -11,16 +22,12 @@
 
                 <div class="d-flex justify-content-end align-items-center">
 
-                    <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
-
-
-
                 </div>
                 <div *ngFor="let ad of ConnectionAuthFormData.authdetails; let i = index" class="row gx-2">
 
                     <div class="col-md-1">
 
-                        <pl-number [name]="'s_no' + i" [id]="'s_no' + i" title="S No" [readonly]="true"
+                        <pl-number [name]="'s_no' + i" [id]="'s_no' + i" [title]="i===0 ? 'S No' : ''" [readonly]="true"
                             [(ngModel)]="ad.s_no">
                         </pl-number>
 
@@ -28,16 +35,17 @@
 
                     <div class="col-md-4">
 
-                        <pl-text [name]="'name' + i" [id]="'name' + i" title="Connection Name" [(ngModel)]="ad.name"
-                            required="true" (change)="checkDuplicateConnectionName()" [form]="MenuGroupForm">
+                        <pl-text [name]="'name' + i" [id]="'name' + i" [title]="i === 0 ? 'Connection Name' : ''"
+                            [(ngModel)]="ad.name" required="true" (change)="checkDuplicateConnectionName()"
+                            [form]="MenuGroupForm">
                         </pl-text>
                     </div>
 
                     <div class="col-md-4">
 
-                        <pl-select id="auth_type{{i}}" name="auth_type{{i}}" title="Authentication Type" required="true"
-                            [form]="MenuGroupForm" bindValue="value" bindLabel="name" [options]="statusOptions"
-                            [(ngModel)]="ad.auth_type">
+                        <pl-select id="auth_type{{i}}" name="auth_type{{i}}"
+                            [title]="i===0 ? 'Authentication Type' : ''" required="true" [form]="MenuGroupForm"
+                            bindValue="value" bindLabel="name" [options]="statusOptions" [(ngModel)]="ad.auth_type">
                         </pl-select>
 
                     </div>
@@ -67,7 +75,7 @@
 
             <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
 
-                <button class="btn btn-primary mb-2" (click)="save();SaveCliked=false"
+                <button class="btn btn-primary mb-2" (click)="save();SaveCliked=true"
                     [disabled]="MenuGroupForm.invalid || SaveCliked">
                     Save
                 </button>

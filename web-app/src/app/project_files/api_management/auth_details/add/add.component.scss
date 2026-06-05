@@ -1,15 +1,10 @@
-   .company-header {
-    background: linear-gradient(135deg, #1976d2, #42a5f5);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-
-.company-header h3 {
-    margin: 0;
-    font-size: 22px;
+.company-title {
+    font-size: 24px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    color: #2c3e50;
+    border-bottom: 2px solid #42a5f5;
+    padding-bottom: 4px;
+    display: inline-block;
+    min-width: 250px;
+    text-align: center;
 }

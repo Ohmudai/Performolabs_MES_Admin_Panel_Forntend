@@ -167,7 +167,7 @@ export class ListCompanyAuthComponent implements OnInit {
         params.api.addEventListener('cellClicked', (event: any) => {
 
             if (event.event.target.classList.contains('config_btn')) {
-                this._router.navigate(['/admin/api_mgmt/connection_auth/'], {
+                this._router.navigate(['/admin/api_mgmt/connection_auth/list'], {
                     queryParams: { company_id: event.data.id,cmp_name:event.data.name }
                 });
             }
