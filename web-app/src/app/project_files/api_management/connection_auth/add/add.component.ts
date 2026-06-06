@@ -52,7 +52,7 @@ export class AddConnectionAuthComponent {
             console.log(params, 'params');
             if (params.has('company_id') && params.has('cmp_name')) {
                 this.ConnectionAuthFormData.company_id = params.get('company_id');
-                this.ConnectionAuthFormData.cmpname = params.get('cmp_name');
+                this.ConnectionAuthFormData.cmp_name = params.get('cmp_name');
             }
             else if (params.has('id')) {
                 this.ConnectionAuthFormData.fab_po_id = params.get('id');
@@ -69,7 +69,7 @@ export class AddConnectionAuthComponent {
 
     goToList() {
         this._router.navigate(['/admin/api_mgmt/connection_auth/list'], {
-            queryParams: { company_id: this.ConnectionAuthFormData.company_id, cmpname: this.ConnectionAuthFormData.cmpname }
+            queryParams: { company_id: this.ConnectionAuthFormData.company_id, cmp_name: this.ConnectionAuthFormData.cmp_name }
         });
 
     }
@@ -132,8 +132,10 @@ export class AddConnectionAuthComponent {
 
             if (response.type === 'success') {
                 this._router.navigate(['/admin/api_mgmt/connection_auth/list'], {
-                    queryParams: { company_id: this.ConnectionAuthFormData.company_id }
+                    queryParams: { company_id: this.ConnectionAuthFormData.company_id,cmp_name: this.ConnectionAuthFormData.cmp_name }
                 });
+            }else{
+                this.SaveCliked = false;
             }
         });
 

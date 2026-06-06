@@ -1,19 +1,25 @@
 <div class="row">
     <div class="col-sm-12">
 
-        <div class=" mb-2">
 
-            <div class="d-flex justify-content-end align-items-center">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <!-- Search -->
+            <h3 class="company-title">
+                <h5>{{ AuthDetFormData.cmp_name }} / {{AuthDetFormData.conn_name}} /
+                    {{AuthDetFormData.auth_det_display}}
+                </h5>
+            </h3>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+
 
                 <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
-
             </div>
 
         </div>
 
-        <div class="company-header">
-            <h3 style="color: rgb(253, 253, 253);">{{ AuthDetFormData.cmpname }} / {{AuthDetFormData.conn_name}}</h3>
-        </div>
 
         <app-card hidHeader="false">
 
@@ -40,7 +46,7 @@
 
                     <div class="col-md-2">
 
-                        <pl-select id="add_to" name="add_to" title="Add To" [form]="AuthDetForm" bindValue="value"
+                        <pl-select id="add_to" name="add_to" title="Add To" [form]="AuthDetForm" bindValue="value" required
                             bindLabel="name" [options]="statusOptions" [(ngModel)]="AuthDetFormData.add_to">
                         </pl-select>
 
@@ -65,7 +71,7 @@
 
                     <div class="col-md-3">
 
-                        <pl-select id="add_to_jwt" name="add_to_jwt" title="Add JWT Token To" [form]="AuthDetForm"
+                        <pl-select id="add_to_jwt" name="add_to_jwt" title="Add JWT Token To" [form]="AuthDetForm" required
                             bindValue="value" bindLabel="name" [options]="statusOptions"
                             [(ngModel)]="AuthDetFormData.add_to_jwt">
                         </pl-select>
@@ -74,24 +80,26 @@
 
                     <div class="col-md-4">
 
-                        <pl-text name="algorithm" id="algorithm" title="Algorithm" required
-                            [(ngModel)]="AuthDetFormData.algorithm">
+                        <pl-select id="algorithm" name="algorithm" title="Algorithm" [form]="AuthDetForm" bindValue="value" required
+                            bindLabel="name" [options]="AlgorithmOptions" [(ngModel)]="AuthDetFormData.algorithm">
+                        </pl-select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <pl-text name="secret" id="secret" title="Secret" required
+                            [(ngModel)]="AuthDetFormData.secret">
                         </pl-text>
 
                     </div>
 
 
-                    <div class="col-md-4">
 
-                        <pl-select id="secret" name="secret" title="Secret" [form]="AuthDetForm" bindValue="value"
-                            bindLabel="name" [options]="secretOptions" [(ngModel)]="AuthDetFormData.secret">
-                        </pl-select>
-
-                    </div>
 
                     <div class="col-md-2">
 
-                        <pl-checkbox title="Secret Base 64 encoded" [(ngModel)]="AuthDetFormData.is_active">
+                        <pl-checkbox title="Secret Base 64 encoded" [(ngModel)]="AuthDetFormData.is_active" id="is_active" name="is_active">
                         </pl-checkbox>
 
                     </div>
@@ -138,7 +146,7 @@
 
             <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
 
-                <button class="btn btn-primary mb-2" (click)="save();SaveCliked=false"
+                <button class="btn btn-primary mb-2" (click)="save();SaveCliked=true"
                     [disabled]="AuthDetForm.invalid || SaveCliked">
                     Save
                 </button>
