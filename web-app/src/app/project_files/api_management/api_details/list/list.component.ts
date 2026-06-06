@@ -215,4 +215,10 @@ export class ListApiDetailsComponent implements OnInit {
     });
   }
 
+  goTolist() {
+    this._router.navigate(['/admin/api_mgmt/connection_auth/list'], {
+      queryParams: { company_id: this.ListFormData.company_id, cmpname: this.ListFormData.cmpname, auth_det: this.ListFormData.auth_det }
+    });
+  }
+
 }
