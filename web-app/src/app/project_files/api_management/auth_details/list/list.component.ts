@@ -92,7 +92,8 @@ export class ListAuthDetailsComponent implements OnInit {
         cellRenderer: (params: any) => {
             return `<button class="btn btn-primary btn-sm edit_btn">Credentials</button>`;
         }
-    }];
+    }
+    ];
 
     paginationPageSize = 20; // rows per page
     paginationNumberFormatter = function (params: any) {
@@ -186,6 +187,7 @@ export class ListAuthDetailsComponent implements OnInit {
                     queryParams: { id: event.data.id, company_id: this.company_id, cmp_name: this.cmpname, conn_name: event.data.name }
                 });
             }
+            
         });
     }
 
@@ -224,7 +226,7 @@ export class ListAuthDetailsComponent implements OnInit {
 
     goTocmpList() {
         this._router.navigate(['/admin/api_mgmt/connection_auth/list'], {
-              queryParams: { company_id: this.company_id,  cmp_name: this.cmpname }
+            queryParams: { company_id: this.company_id, cmp_name: this.cmpname }
         });
     }
 

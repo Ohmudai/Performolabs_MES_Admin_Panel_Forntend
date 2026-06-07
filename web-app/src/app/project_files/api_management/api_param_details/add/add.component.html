@@ -1,0 +1,84 @@
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="row align-items-center">
+
+            <div class="col-8 text-start">
+                {{ AuthDetFormData.company_name }} /
+                {{ AuthDetFormData.conn_name }} /
+                {{ AuthDetFormData.api_name }}
+            </div>
+
+
+            <div class="col-4 mb-2 text-end">
+                <button type="button" class="btn btn-primary btn-sm" (click)="goToList()">List</button>
+            </div>
+
+        </div>
+
+        <app-card hidHeader="false">
+
+            <form class="space-y-4" name="AuthDetForm" id="AuthDetForm" #AuthDetForm="ngForm" autocomplete="off">
+
+
+                <div class="row gx-2" *ngFor="let ad of AuthDetFormData.param_details; let i = index">
+
+                    <div class="col-md-4">
+
+                        <pl-text name="field_name" id="field_name" title="Field Name" required
+                            [(ngModel)]="AuthDetFormData.field_name">
+                        </pl-text>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <pl-select id="location" name="location" title="Location" bindValue="value" required="true"
+                            bindLabel="name" [options]="statusOptions" [(ngModel)]="AuthDetFormData.location">
+                        </pl-select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <pl-select id="data_type" name="data_type" title="Data Type" bindValue="value" required="true"
+                            bindLabel="name" [options]="statusOptions2" [(ngModel)]="AuthDetFormData.data_type">
+                        </pl-select>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <div class="d-flex gap-2 mt-4">
+
+                            <!-- Add -->
+                            <mat-icon color="primary" class="action-icon" (click)="addRow()">
+                                add_circle
+                            </mat-icon>
+
+                            <!-- Remove -->
+                            <mat-icon color="warn" class="action-icon" (click)="removeRow(i)">
+                                remove_circle
+                            </mat-icon>
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </form>
+
+            <div class="col-md-12 d-flex gap-2 justify-content-end align-items-end mt-2">
+
+                <button class="btn btn-success btn-sm mb-2" (click)="save();SaveCliked=false"
+                    [disabled]="AuthDetForm.invalid || SaveCliked">
+                    Save
+                </button>
+            </div>
+
+        </app-card>
+
+    </div>
+</div>

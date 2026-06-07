@@ -18,6 +18,10 @@ const routes: Routes = [
         path: 'api_config',
         loadChildren: () => import('./api_details/api_details-routing-module').then(m => m.ApiDetRoutingModule)
     },
+    {
+        path: 'param_config',
+        loadChildren: () => import('./api_param_details/api_param_details-module').then(m => m.ApiParamDetModule)
+    },
 
 ];
 

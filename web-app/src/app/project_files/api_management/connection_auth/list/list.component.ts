@@ -203,7 +203,7 @@ export class ListConnectionAuthComponent implements OnInit {
             }
             if (event.event.target.classList.contains('auth_btn')) {
                 this._router.navigate(['/admin/api_mgmt/auth_details'], {
-                    queryParams: { company_id: this.company_id, cmpname: this.cmp_name,  id: event.data.id,connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
+                    queryParams: { company_id: this.company_id, cmpname: this.cmp_name, id: event.data.id, connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
                 });
             }
             else if (event.event.target.classList.contains('api_btn')) {
@@ -211,6 +211,7 @@ export class ListConnectionAuthComponent implements OnInit {
                     queryParams: { company_id: this.company_id, cmpname: this.cmp_name, connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
                 });
             }
+            
         });
     }
 

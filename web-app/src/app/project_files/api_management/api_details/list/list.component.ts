@@ -91,6 +91,11 @@ export class ListApiDetailsComponent implements OnInit {
     cellRenderer: (params: any) => {
       return `<button class="btn btn-primary btn-sm edit_btn">Edit</button>`;
     }
+  }, {
+    headerName: 'Config',
+    cellRenderer: (params: any) => {
+      return `<button class="btn btn-success btn-sm config_btn">Param Config</button>`;
+    }
   }];
 
   paginationPageSize = 20; // rows per page
@@ -177,6 +182,11 @@ export class ListApiDetailsComponent implements OnInit {
       if (event.event.target.classList.contains('edit_btn')) {
         this._router.navigate(['/admin/api_mgmt/api_config'], {
           queryParams: { id: event.data.id }
+        });
+      }
+      else if (event.event.target.classList.contains('config_btn')) {
+        this._router.navigate(['/admin/api_mgmt/param_config'], {
+          queryParams: { api_id: event.data.id, company_name  :  this.ListFormData.cmpname, conn_name : this.ListFormData.conn_name, api_name : event.data.api_name}
         });
       }
     });
