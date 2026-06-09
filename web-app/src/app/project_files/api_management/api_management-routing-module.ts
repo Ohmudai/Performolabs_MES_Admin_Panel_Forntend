@@ -22,6 +22,10 @@ const routes: Routes = [
         path: 'param_config',
         loadChildren: () => import('./api_param_details/api_param_details-module').then(m => m.ApiParamDetModule)
     },
+    {
+        path: 'apidet_info',
+        loadChildren: () => import('./apidet_info/apidet_info-module').then(m => m.ApiDetInfoModule)
+    },
 
 ];
 

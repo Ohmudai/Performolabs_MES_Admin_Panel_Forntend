@@ -25,7 +25,13 @@ export class AddApiParamDetailsComponent {
     SaveCliked: boolean = false;
 
     AuthDetFormData: any = {
-        param_details: [{}]
+        param_details: [
+            {
+                field_name: '',
+                location: '',
+                data_type: '',
+            }
+        ]
     };
 
     icon_list: any = [];
@@ -38,13 +44,18 @@ export class AddApiParamDetailsComponent {
         this.icon_list = icon_list
 
         this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
+            console.log(params,'params');
             if (params.has('api_id') && params.has('company_name') && params.has('conn_name') && params.has('api_name')) {
                 this.AuthDetFormData.company_name = params.get('company_name');
                 this.AuthDetFormData.conn_name = params.get('conn_name');
                 this.AuthDetFormData.api_name = params.get('api_name');
                 this.AuthDetFormData.api_id = params.get('api_id');
+                this.AuthDetFormData.company_id = params.get('company_id');
+                this.AuthDetFormData.connection_id = params.get('connection_id');
+                this.AuthDetFormData.auth_det = params.get('auth_det');
                 this.HttpService.getData('api/admin/get_api_params/' + params.get('api_id') + '/',).subscribe((response: any) => {
                     this.AuthDetFormData.param_details = response.data;
+                    console.log(this.AuthDetFormData.param_details,'this.AuthDetFormData.param_details');
 
                     if (this.AuthDetFormData.param_details.length === 0) {
                         this.AuthDetFormData.param_details.push({});
@@ -58,7 +69,7 @@ export class AddApiParamDetailsComponent {
 
     goToList() {
         this._router.navigate(['/admin/api_mgmt/api_config/list'], {
-            queryParams: { company_id: this.AuthDetFormData.company, connection_id: this.AuthDetFormData.connection, cmpname: this.AuthDetFormData.cmpname, conn_name: this.AuthDetFormData.conn_name, auth_type: this.AuthDetFormData.auth_type }
+            queryParams: { company_id: this.AuthDetFormData.company_id, connection_id: this.AuthDetFormData.connection_id, cmpname: this.AuthDetFormData.company_name, conn_name: this.AuthDetFormData.conn_name, auth_det: this.AuthDetFormData.auth_det }
         });
 
     }
@@ -83,35 +94,39 @@ export class AddApiParamDetailsComponent {
 
     save() {
 
-        this.HttpService.postData('api/admin/save_api/', this.AuthDetFormData).pipe(takeUntil(this._unsubscribeAll)).subscribe((response: any) => {
+        this.HttpService.postData('api/admin/SaveParamConfig/', this.AuthDetFormData).pipe(takeUntil(this._unsubscribeAll)).subscribe((response: any) => {
 
             if (response.type === 'success') {
                 this._router.navigate(['/admin/api_mgmt/api_config/list'], {
-                    queryParams: { company_id: this.AuthDetFormData.company, connection_id: this.AuthDetFormData.connection, cmpname: this.AuthDetFormData.cmpname, conn_name: this.AuthDetFormData.conn_name, auth_type: this.AuthDetFormData.auth_type }
+                    queryParams: { company_id: this.AuthDetFormData.company_id, connection_id: this.AuthDetFormData.connection_id, cmpname: this.AuthDetFormData.company_name, conn_name: this.AuthDetFormData.conn_name, auth_det: this.AuthDetFormData.auth_det }
                 });
             }
         });
     }
 
 
+    canAddRow(): boolean {
+        const lastRow = this.AuthDetFormData.param_details[this.AuthDetFormData.param_details.length - 1];
+
+        return !!(
+            lastRow.field_name?.trim() &&
+            lastRow.data_type
+        );
+    }
+
     addRow() {
-      
+
         this.AuthDetFormData.param_details.push({
-            s_no: this.AuthDetFormData.param_details.length + 1,
-            name: '',
-            auth_type: ''
+            field_name: '',
+            location: '',
+            data_type: ''
         });
     }
     removeRow(index: number) {
 
         this.AuthDetFormData.param_details.splice(index, 1);
 
-        // Re-number S No
-        this.AuthDetFormData.param_details.forEach(
-            (item: any, i: number) => {
-                item.s_no = i + 1;
-            }
-        );
+
     }
 
 

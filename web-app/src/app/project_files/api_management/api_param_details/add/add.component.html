@@ -23,43 +23,70 @@
 
                 <div class="row gx-2" *ngFor="let ad of AuthDetFormData.param_details; let i = index">
 
-                    <div class="col-md-4">
 
-                        <pl-text name="field_name" id="field_name" title="Field Name" required
-                            [(ngModel)]="AuthDetFormData.field_name">
+
+                    <div class="col-md-2">
+
+                        <pl-text [name]="'field_name' + i" [id]="'field_name' + i" [title]="i === 0 ? 'Field Name' : ''"
+                            [(ngModel)]="ad.field_name" required="true" [form]="MenuGroupForm">
                         </pl-text>
-
                     </div>
 
-                    <div class="col-md-3">
 
-                        <pl-select id="location" name="location" title="Location" bindValue="value" required="true"
-                            bindLabel="name" [options]="statusOptions" [(ngModel)]="AuthDetFormData.location">
-                        </pl-select>
 
-                    </div>
+                    <div class="col-md-2">
 
-                    <div class="col-md-3">
-
-                        <pl-select id="data_type" name="data_type" title="Data Type" bindValue="value" required="true"
-                            bindLabel="name" [options]="statusOptions2" [(ngModel)]="AuthDetFormData.data_type">
+                        <pl-select id="location{{i}}" name="location{{i}}" [title]="i===0 ? 'Location' : ''"
+                            required="true" [form]="MenuGroupForm" bindValue="value" bindLabel="name"
+                            [options]="statusOptions" [(ngModel)]="ad.location">
                         </pl-select>
 
                     </div>
 
                     <div class="col-md-2">
 
+
+                        <pl-select id="data_type{{i}}" name="data_type{{i}}" [title]="i===0 ? 'Data Type' : ''"
+                            required="true" [form]="MenuGroupForm" bindValue="value" bindLabel="name"
+                            [options]="statusOptions2" [(ngModel)]="ad.data_type">
+                        </pl-select>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <pl-text [name]="'default_value' + i" [id]="'default_value' + i" [title]="i === 0 ? 'Default Value' : ''"
+                            [(ngModel)]="ad.default_value" required="true" [form]="MenuGroupForm">
+                        </pl-text>
+                    </div>
+
+
+
+                    <div class="col-md-2">
+
                         <div class="d-flex gap-2 mt-4">
 
                             <!-- Add -->
-                            <mat-icon color="primary" class="action-icon" (click)="addRow()">
-                                add_circle
-                            </mat-icon>
 
-                            <!-- Remove -->
-                            <mat-icon color="warn" class="action-icon" (click)="removeRow(i)">
-                                remove_circle
-                            </mat-icon>
+
+                            <div class="col-md-3">
+                                <div class="d-flex gap-2 mt-4">
+
+                                    <!-- Add -->
+                                    <mat-icon color="primary" class="action-icon" (click)="addRow()"
+                                        *ngIf="i === AuthDetFormData.param_details.length - 1 ">
+                                        add_circle
+                                    </mat-icon>
+
+                                    <!-- Remove -->
+                                    <mat-icon color="warn" class="action-icon" (click)="removeRow(i)"
+                                        *ngIf="AuthDetFormData.param_details.length > 1 && i === AuthDetFormData.param_details.length - 1">
+                                        remove_circle
+                                    </mat-icon>
+
+                                </div>
+                            </div>
 
                         </div>
                     </div>

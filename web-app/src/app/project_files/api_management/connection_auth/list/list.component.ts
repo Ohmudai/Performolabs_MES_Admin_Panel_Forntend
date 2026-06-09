@@ -166,6 +166,7 @@ export class ListConnectionAuthComponent implements OnInit {
         this.gridApi = params.api;
 
         this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
+            console.log(params,'params');
             if (params.has('company_id') && params.has('cmp_name')) {
                 this.company_id = params.get('company_id');
                 this.cmp_name = params.get('cmp_name');
@@ -211,7 +212,7 @@ export class ListConnectionAuthComponent implements OnInit {
                     queryParams: { company_id: this.company_id, cmpname: this.cmp_name, connection_id: event.data.id, auth_det: event.data.auth_det, conn_name: event.data.name }
                 });
             }
-            
+
         });
     }
 

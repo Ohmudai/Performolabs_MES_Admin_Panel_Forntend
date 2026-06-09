@@ -1,0 +1,223 @@
+<!-- <div class="api-container">
+
+    <div class="header-section">
+        <h2>API Details</h2>
+
+        <div class="header-actions">
+            <input type="text" placeholder="Search API..." />
+            <button class="btn-add">+ New API</button>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table class="api-table">
+
+            <thead>
+                <tr>
+                    <th>Company Name</th>
+                    <th>Connection Name</th>
+                    <th>Auth Type</th>
+                    <th>API Name</th>
+                    <th>HTTP Method</th>
+                    <th>Base URL</th>
+                    <th>Endpoint</th>
+                    <th width="140">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>{{ApidetInfoFormData.cmpname}}</td>
+                    <td>{{ApidetInfoFormData.conn_name}}</td>
+                    <td>{{ApidetInfoFormData.auth_det_display}}</td>
+                    <td>{{ApidetInfoFormData.api_name}}</td>
+                    <td>
+                        <span class="method get">{{ApidetInfoFormData.http_method}}</span>
+                    </td>
+                    <td>{{ApidetInfoFormData.base_url}}</td>
+                    <td>{{ApidetInfoFormData.endpoint}}</td>
+                    <td>
+                        <button class="btn-view">HTTP Status</button>
+                    </td>
+                </tr>
+
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div> -->
+
+
+<div class="api-page">
+
+    <!-- API Header -->
+
+    <div class="api-card">
+
+        <div class="header-top">
+            <h2>API Details</h2>
+        </div>
+
+        <div class="info-grid">
+
+            <div>
+                <label>Company Name</label>
+                <p>{{ApidetInfoFormData.cmpname}}</p>
+            </div>
+
+            <div>
+                <label>Connection Name</label>
+                <p>{{ApidetInfoFormData.conn_name}}</p>
+            </div>
+
+            <div>
+                <label>Auth Type</label>
+                <p>{{ApidetInfoFormData.auth_det_display}}</p>
+            </div>
+
+            <div>
+                <label>API Name</label>
+                <p>{{ApidetInfoFormData.api_name}}</p>
+            </div>
+
+            <div>
+                <label>HTTP Method</label>
+                <span class="method get">{{ApidetInfoFormData.http_method}}</span>
+            </div>
+
+            <div>
+                <label>Base URL</label>
+                <p>{{ApidetInfoFormData.base_url}}</p>
+            </div>
+
+            <div>
+                <label>Endpoint</label>
+                <p>{{ApidetInfoFormData.endpoint}}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Status Cards -->
+
+    <div class="summary-row">
+
+        <div class="summary-card success">
+
+            <h5>HTTP Status</h5>
+
+            <div class="summary-value">
+                Status Code : {{ApidetInfoFormData.status_code}}
+            </div>
+
+        </div>
+
+        <div class="summary-card success">
+
+            <h5>HTTP STAUS</h5>
+
+            <div class="error-box"
+                [ngStyle]="{'background-color': ApidetInfoFormData.status_code == 200 ? '#f2fef7' : '#fef2f2'}">
+                <div class="result-title">
+                    {{httpstatusType}}
+                </div>
+
+                <ul>
+                    <li>Status Code : {{ApidetInfoFormData.status_code}}</li>
+                    <li>{{httpmsg}}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="summary-card">
+
+            <h5>Response Type</h5>
+
+            <div class="summary-value">
+                {{ApidetInfoFormData.response_type}}
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <!-- Main Content -->
+
+    <div class="content-row">
+
+        <!-- JSON Response -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                Raw JSON Response
+
+                <button class="copy-btn" (click)="copyJson()">
+                    📋 Copy
+                </button>
+
+            </div>
+
+            <div class="json-viewer">
+
+                <pre>
+            {{ ApidetInfoFormData.sampleJson  }}
+            </pre>
+
+            </div>
+
+        </div>
+
+        <!-- Validation -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                Internal Validation
+            </div>
+
+            <div class="validation-body">
+
+                <button class="validate-btn"
+                    [ngClass]="ApidetInfoFormData.status_code === 200 ? 'btn-success' : 'btn-danger'"
+                    [disabled]="ApidetInfoFormData.status_code !== 200" (click)="SaveData()">
+
+                    {{ ApidetInfoFormData.status_code === 200
+                    ? 'Validate & Insert'
+                    : 'Not Ready For Insertion' }}
+
+                </button>
+                <div class="validation-result success-box">
+
+                    <div class="result-title">
+                        Validation Successful
+                    </div>
+
+                    <ul>
+                        <li>Field Mapping Valid</li>
+                        <li>Data Type Validation Passed</li>
+                        <li>Records Ready For Insertion</li>
+                    </ul>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
