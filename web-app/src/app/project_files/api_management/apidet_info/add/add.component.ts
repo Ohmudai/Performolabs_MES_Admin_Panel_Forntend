@@ -13,11 +13,12 @@ import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { icon_list } from '../../../../theme/layout/admin/navigation/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-apidet_info',
     standalone: true,
-    imports: [SharedModule],
+    imports: [SharedModule, CommonModule],
     templateUrl: './add.component.html',
     styleUrls: ['./add.component.scss']
 })
@@ -28,6 +29,7 @@ export class AddApiDetInfoComponent {
     SaveCliked: boolean = false;
 
     ApidetInfoFormData: any = {
+        // ShowText: ''
 
     };
 
@@ -35,6 +37,7 @@ export class AddApiDetInfoComponent {
     httpmsg: string = ''
     icon_list: any = [];
     edit_page: boolean = false;
+    ShowText: boolean = false;
     auth_det_display: string = ''
 
     constructor(private _activatedRoute: ActivatedRoute, private HttpService: HttpService, private _router: Router, private cd: ChangeDetectorRef, private snackBar: MatSnackBar,) {
@@ -43,8 +46,8 @@ export class AddApiDetInfoComponent {
 
         this.icon_list = icon_list
 
-
         this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
+            console.log(params, 'params');
             if (params.has('company_id') && params.has('connection_id')) {
                 this.ApidetInfoFormData.company = params.get('company_id');
                 this.ApidetInfoFormData.connection = params.get('connection_id');
@@ -58,34 +61,7 @@ export class AddApiDetInfoComponent {
                 this.ApidetInfoFormData.api_id = params.get('api_id');
                 this.ApidetInfoFormData.auth_det_display = this.getAuthTypeName(this.ApidetInfoFormData.auth_type);
 
-                this.HttpService.getData('api/admin/ExecuteAPI/' + params.get('api_id') + '/',).subscribe((res: any) => {
-                    console.log(res, 'res');
-                    this.ApidetInfoFormData.status_code = res.status_code;
-                    this.ApidetInfoFormData.sampleJson = JSON.stringify(res.response, null, 2);
 
-                    if (this.ApidetInfoFormData.status_code == '200') {
-                        this.httpstatusType = 'Api Intergration Is Succesfull';
-                        this.httpmsg = 'Api Key is Succesfull';
-                    } else {
-                        this.httpstatusType = 'Third Party API Error';
-                        this.httpmsg = 'Invalid API Key';
-                    }
-                    // console.log(this.ApidetInfoFormData.param_details, 'this.ApidetInfoFormData.param_details');
-
-                    if (Array.isArray(res.response)) {
-                        this.ApidetInfoFormData.response_type = 'ARRAY';
-                    }
-                    else if (typeof res.response === 'object') {
-                        this.ApidetInfoFormData.response_type = 'OBJECT';
-                    }
-                    else {
-                        this.ApidetInfoFormData.response_type = 'TEXT';
-                    }
-
-                    console.log(this.ApidetInfoFormData.response_type);
-
-                    this.cd.detectChanges();
-                });
             }
 
         });
@@ -127,12 +103,47 @@ export class AddApiDetInfoComponent {
     }
 
 
+
     goToList() {
         this._router.navigate(['/admin/api_mgmt/api_config/list'], {
-            queryParams: { company_id: this.ApidetInfoFormData.company, connection_id: this.ApidetInfoFormData.connection, cmp_name: this.ApidetInfoFormData.cmpname, conn_name: this.ApidetInfoFormData.conn_name, auth_type: this.ApidetInfoFormData.auth_type }
+            queryParams: { company_id: this.ApidetInfoFormData.company, connection_id: this.ApidetInfoFormData.connection, cmpname: this.ApidetInfoFormData.cmpname, conn_name: this.ApidetInfoFormData.conn_name, auth_det: this.ApidetInfoFormData.auth_type }
+        });
+
+
+    }
+
+    GetHttpMethod() {
+        this.HttpService.getData('api/admin/ExecuteAPI/' + this.ApidetInfoFormData.api_id + '/',).subscribe((res: any) => {
+            console.log(res, 'res');
+            this.ApidetInfoFormData.status_code = res.status_code;
+            this.ApidetInfoFormData.sampleJson = JSON.stringify(res.response, null, 2);
+
+            if (this.ApidetInfoFormData.status_code == '200') {
+                this.httpstatusType = 'Api Intergration Is Succesfull';
+                this.httpmsg = 'Api Key is Succesfull';
+            } else {
+                this.httpstatusType = 'Third Party API Error';
+                this.httpmsg = 'Invalid API Key';
+            }
+            // console.log(this.ApidetInfoFormData.param_details, 'this.ApidetInfoFormData.param_details');
+
+            if (Array.isArray(res.response)) {
+                this.ApidetInfoFormData.response_type = 'ARRAY';
+            }
+            else if (typeof res.response === 'object') {
+                this.ApidetInfoFormData.response_type = 'OBJECT';
+            }
+            else {
+                this.ApidetInfoFormData.response_type = 'TEXT';
+            }
+
+            console.log(this.ApidetInfoFormData.response_type);
+
+            this.cd.detectChanges();
         });
 
     }
+
 
     statusOptions = [
         { name: 'GET', value: 'GET' },
@@ -155,16 +166,66 @@ export class AddApiDetInfoComponent {
     ngOnInit() {
     }
 
+    FieldSuccessMsg: string = ''
+    FieldErrorMsg: string = ''
+    DataTypeSuccessMsg: string = ''
+    RecordSuccessMsg: string = ''
+    ApiDetFormData: boolean = false;
+    ShowGrid = false;
+    SuccessMessages: string[] = [];
+
     SaveData() {
 
-        this.HttpService.postData('api/admin/SaveApiDetInfoJson/', this.ApidetInfoFormData.sampleJson).pipe(takeUntil(this._unsubscribeAll)).subscribe((response: any) => {
+        if (this.ApidetInfoFormData?.status_code == 200) {
 
-            if (response.type === 'success') {
-                this._router.navigate(['/admin/api_mgmt/api_config/list'], {
-                    queryParams: { company_id: this.ApidetInfoFormData.company, connection_id: this.ApidetInfoFormData.connection, cmpname: this.ApidetInfoFormData.cmpname, conn_name: this.ApidetInfoFormData.conn_name, auth_type: this.ApidetInfoFormData.auth_type }
-                });
-            }
-        });
+            this.HttpService.postData(
+                'api/admin/SaveApiDetInfoJson/',
+                this.ApidetInfoFormData.sampleJson
+            ).subscribe((response: any) => {
+                this.ShowGrid = true;
+
+                if (response.type === 'success') {
+
+                    console.log(response, 'response');
+
+
+
+                    this.ShowText = true;
+
+                    this.SuccessMessages = [
+                        'Field Mapping Valid',
+                        'Data Type Validation Passed',
+                        'Records Ready For Insertion'
+                    ];
+
+                    this.snackBar.open(
+                        'Field Mapping Valid, Data Type Validation Passed, Records Ready For Insertion',
+                        'Close',
+                        { duration: 3000 }
+                    );
+                } else {
+
+                    this.FieldErrorMsg = response.message;
+
+                    this.snackBar.open(
+                        response.message,
+                        'Close',
+                        { duration: 5000 }
+                    );
+
+                    console.log(response.data);
+                }
+
+                this.cd.detectChanges();
+            });
+
+
+
+
+        }
+
+
+
     }
 
 

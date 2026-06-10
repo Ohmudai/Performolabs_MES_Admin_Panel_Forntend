@@ -54,7 +54,7 @@ export class AddApiDetailsComponent {
                     this.AuthDetFormData = response.data;
                     this.cd.detectChanges();
                 });
-            } 
+            }
         });
 
     }
@@ -96,7 +96,7 @@ export class AddApiDetailsComponent {
 
             if (response.type === 'success') {
                 this._router.navigate(['/admin/api_mgmt/api_config/list'], {
-                    queryParams: { company_id: this.AuthDetFormData.company, connection_id: this.AuthDetFormData.connection, cmpname: this.AuthDetFormData.cmpname, conn_name: this.AuthDetFormData.conn_name, auth_type: this.AuthDetFormData.auth_type }
+                    queryParams: { company_id: this.AuthDetFormData.company, connection_id: this.AuthDetFormData.connection, cmpname: this.AuthDetFormData.cmpname, conn_name: this.AuthDetFormData.conn_name, auth_det: this.AuthDetFormData.auth_type }
                 });
             }
         });

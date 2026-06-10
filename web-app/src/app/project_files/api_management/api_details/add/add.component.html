@@ -52,7 +52,7 @@
 
                 <div class="row gx-2">
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
 
                         <pl-text name="endpoint" id="endpoint" title="End point" required
                             [(ngModel)]="AuthDetFormData.endpoint">
@@ -60,7 +60,7 @@
 
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
 
                         <pl-select id="http_method" name="http_method" title="HTTP Method" bindValue="value"
                             required="true" bindLabel="name" [options]="statusOptions"
@@ -69,14 +69,24 @@
 
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
 
-                        <pl-select id="request_type" name="request_type" title="Requiest type" bindValue="value"
+                        <pl-select id="request_type" name="request_type" title="Request type" bindValue="value"
                             required="true" bindLabel="name" [options]="statusOptions2"
                             [(ngModel)]="AuthDetFormData.request_type">
                         </pl-select>
 
                     </div>
+
+                    <div class="col-md-3">
+
+                        <pl-select id="module_id" name="module_id" title="Table" bindValue="value"
+                            bindLabel="name" optionsUrl="api/admin/GetTablesSB/"
+                            [(ngModel)]="AuthDetFormData.module_id">
+                        </pl-select>
+
+                    </div>
+
 
 
                 </div>

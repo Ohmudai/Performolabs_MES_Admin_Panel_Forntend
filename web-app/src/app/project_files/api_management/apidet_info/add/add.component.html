@@ -1,62 +1,10 @@
-<!-- <div class="api-container">
-
-    <div class="header-section">
-        <h2>API Details</h2>
-
-        <div class="header-actions">
-            <input type="text" placeholder="Search API..." />
-            <button class="btn-add">+ New API</button>
-        </div>
-    </div>
-
-    <div class="table-wrapper">
-
-        <table class="api-table">
-
-            <thead>
-                <tr>
-                    <th>Company Name</th>
-                    <th>Connection Name</th>
-                    <th>Auth Type</th>
-                    <th>API Name</th>
-                    <th>HTTP Method</th>
-                    <th>Base URL</th>
-                    <th>Endpoint</th>
-                    <th width="140">Action</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td>{{ApidetInfoFormData.cmpname}}</td>
-                    <td>{{ApidetInfoFormData.conn_name}}</td>
-                    <td>{{ApidetInfoFormData.auth_det_display}}</td>
-                    <td>{{ApidetInfoFormData.api_name}}</td>
-                    <td>
-                        <span class="method get">{{ApidetInfoFormData.http_method}}</span>
-                    </td>
-                    <td>{{ApidetInfoFormData.base_url}}</td>
-                    <td>{{ApidetInfoFormData.endpoint}}</td>
-                    <td>
-                        <button class="btn-view">HTTP Status</button>
-                    </td>
-                </tr>
-
-
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div> -->
-
-
 <div class="api-page">
 
-    <!-- API Header -->
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-primary" (click)="goToList()">List</button>
+    </div>
+
+    <br>
 
     <div class="api-card">
 
@@ -101,6 +49,32 @@
                 <p>{{ApidetInfoFormData.endpoint}}</p>
             </div>
 
+            <div>
+                <label>Check Api</label>
+                <button type="button" class="btn btn-primary" (click)="GetHttpMethod()">Verify Api</button>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-content">
+
+                    <div class="summary-item">
+                        <small>Status Code</small>
+                        <h4>{{ApidetInfoFormData.status_code}}</h4>
+                    </div>
+
+                    <div class="summary-item">
+                        <small>Response Type</small>
+                        <h4>{{ApidetInfoFormData.response_type}}</h4>
+                    </div>
+
+                    <div class="summary-item">
+                        <small>Status</small>
+                        <h4>{{httpstatusType}}</h4>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
 
     </div>
@@ -109,7 +83,7 @@
 
     <div class="summary-row">
 
-        <div class="summary-card success">
+        <!-- <div class="summary-card success">
 
             <h5>HTTP Status</h5>
 
@@ -117,26 +91,9 @@
                 Status Code : {{ApidetInfoFormData.status_code}}
             </div>
 
-        </div>
+        </div> -->
 
-        <div class="summary-card success">
-
-            <h5>HTTP STAUS</h5>
-
-            <div class="error-box"
-                [ngStyle]="{'background-color': ApidetInfoFormData.status_code == 200 ? '#f2fef7' : '#fef2f2'}">
-                <div class="result-title">
-                    {{httpstatusType}}
-                </div>
-
-                <ul>
-                    <li>Status Code : {{ApidetInfoFormData.status_code}}</li>
-                    <li>{{httpmsg}}</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="summary-card">
+        <!-- <div class="summary-card">
 
             <h5>Response Type</h5>
 
@@ -144,7 +101,7 @@
                 {{ApidetInfoFormData.response_type}}
             </div>
 
-        </div>
+        </div> -->
 
 
 
@@ -190,27 +147,33 @@
             <div class="validation-body">
 
                 <button class="validate-btn"
-                    [ngClass]="ApidetInfoFormData.status_code === 200 ? 'btn-success' : 'btn-danger'"
-                    [disabled]="ApidetInfoFormData.status_code !== 200" (click)="SaveData()">
+                    [ngClass]="ApidetInfoFormData.status_code == 200 ? 'btn-success' : 'btn-danger'"
+                    [disabled]="ApidetInfoFormData.status_code !== 200 " (click)="SaveData();">
 
-                    {{ ApidetInfoFormData.status_code === 200
-                    ? 'Validate & Insert'
-                    : 'Not Ready For Insertion' }}
+                    {{ ApidetInfoFormData.status_code == 200
+                    ? 'Validate Json'
+                    : 'Not Ready For Validation' }}
 
                 </button>
-                <div class="validation-result success-box">
+                <div *ngIf="ShowGrid" class="validation-result" [ngClass]="ShowText ? 'success-box' : 'error-box'">
 
                     <div class="result-title">
-                        Validation Successful
+                        {{ ShowText ? 'Validation Successful' : 'Validation Failed' }}
                     </div>
 
-                    <ul>
-                        <li>Field Mapping Valid</li>
-                        <li>Data Type Validation Passed</li>
-                        <li>Records Ready For Insertion</li>
-                    </ul>
+                    <div *ngIf="ShowText">
+                        <ul>
+                            <li>Field Mapping Valid</li>
+                            <li>Data Type Validation Passed</li>
+                            <li>Records Ready For Insertion</li>
+                        </ul>
+                    </div>
 
-
+                    <div *ngIf="!ShowText">
+                        <ul>
+                            <li>{{ FieldErrorMsg }}</li>
+                        </ul>
+                    </div>
 
                 </div>
 

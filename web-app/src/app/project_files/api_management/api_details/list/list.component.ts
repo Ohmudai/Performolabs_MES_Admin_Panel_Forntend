@@ -153,6 +153,7 @@ export class ListApiDetailsComponent implements OnInit {
         this.gridApi = params.api;
 
         this._activatedRoute.queryParamMap.pipe(takeUntil(this._unsubscribeAll)).subscribe(params => {
+            console.log(params,'params');
             if (params.has('company_id') && params.has('connection_id')) {
                 this.ListFormData.company_id = params.get('company_id');
                 this.ListFormData.connection_id = params.get('connection_id');
