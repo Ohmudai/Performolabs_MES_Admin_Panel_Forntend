@@ -1,32 +1,16 @@
-// This file can be replaced during build by using the fileReplacements array.
-// ng build replaces environment.ts with environment.prod.ts.
-// The list of file replacements can be found in angular.json.
-
 import packageInfo from '../../package.json';
 
 export const environment = {
+  production: true,
+  testing: false,
+  env: 'production',
+  apiUrl: 'https://mesapi.performolabs.com',
   appVersion: packageInfo.version,
-  production: false,
-  // apiUrl: 'https://mock-data-api-nextjs.vercel.app',
   GoogleMapAPI: 'AIzaSyAChufWiMfwsmyX3Se1dRaN4t31z0xmIMo&v',
-  apiUrl: 'http://127.0.0.1:8000',
-  wsUrl: 'ws://127.0.0.1:8000',
-  // apiUrl: 'https://devmesapi.performolabs.in',
-  // wsUrl: 'wss://devmesapi.performolabs.in',
+  wsUrl: 'wss://mesapi.performolabs.com',
   EmailjsCred: {
     serviceId: 'service_m4uwwsb',
     templateId: 'template_63hqqv9',
     publicKey: 'uCmCs5mtxOFr9poVc'
   }
 };
-
-/*
- * For easier debugging in development mode, you can import the following file
- * to ignore zone related error stack frames such as zone.run, zoneDelegate.invokeTask.
- *
- * This import should be commented out in production mode because it will have a negative impact
- * on performance if an error is thrown.
- */
-// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.
-
-// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.
