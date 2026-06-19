@@ -129,6 +129,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('./project_files/api_management/api_management-module').then((m) => m.ApiMgmtModule),
         data: { roles: [Role.Admin, Role.SuperAdmin] }
+      },
+      {
+        path: 'activity-log',
+        canActivateChild: [AuthGuardChild],
+        loadChildren: () =>
+          import('./project_files/activity-log/activity-log-module').then((m) => m.ActivityLogModule),
+        data: { roles: [Role.Admin, Role.SuperAdmin] }
       }
     ]
   },

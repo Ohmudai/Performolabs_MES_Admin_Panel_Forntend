@@ -1,0 +1,85 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Activity log List" [customHeader]="true">
+      <div class="app-card-header">
+        <h5 class="mb-3">ActivityLog List</h5>
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <div class="w-50">
+            <div class="d-flex align-items-center gap-2">
+              <input type="text" class="form-control" placeholder="Search..." [(ngModel)]="searchText" (input)="onSearchChange()" />
+
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                (click)="activityLogApi()"
+                [disabled]="isLoading"
+                 title="Refresh table data"
+                >
+                <span
+                    *ngIf="isLoading"
+                    class="spinner-border spinner-border-sm"
+                ></span>
+                Refresh
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>
+                S.No
+                <i class="feather icon-arrow-up ms-1 text-muted"></i>
+              </th>
+              <th>User Name</th>
+              <th>User Email</th>
+              <th>User Role</th>
+              <th>User</th>
+              <th>Action Type</th>
+              <th>Module/Feature</th>
+              <th>Affected Record Name/ID</th>
+              <th>Activity Description</th>
+              <th>Status</th>
+              <th>Ip address</th>
+              
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="! paginatedActivityLog ?.length">
+              <td colspan="100" class="text-center">Activity logs not available</td>
+            </tr>
+            <tr *ngFor="let log of paginatedActivityLog ; let i = index">
+              <td>{{ (pageIndex * pageSize) + i + 1 }}</td>
+              <td>
+                {{ log?.username?
+                log?.username : 'N/A' }}
+              </td>
+              <td>{{ log?.email? log?.email : 'N/A' }}</td>
+              <td>{{ log?.role? log?.role : 'N/A' }}</td>
+              <td>{{ log?.user? log?.user: 'N/A' }}</td>
+               <td>{{ log?.action? log?.action: 'N/A' }}</td>
+                <td>{{ log?.module? log?.module: 'N/A' }}</td>
+                <td>{{ log?.record_name? log?.record_name: 'N/A' }}</td>
+                <td>{{ log?.description? log?.description: 'N/A' }}</td>
+                <td>{{ log?.status? log?.status: 'N/A' }}</td>
+                <td>{{ log?.ip_address? log?.ip_address: 'N/A' }}</td>
+
+             
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="length"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[5, 10, 25, 50]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+    </app-card>
+  </div>
+</div>

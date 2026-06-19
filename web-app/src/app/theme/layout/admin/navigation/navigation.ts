@@ -308,5 +308,30 @@ export const NavigationItems: NavigationItem[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'actitvity_log_management',
+    title: 'Activity Log Management',
+    type: 'group',
+    icon: 'feather icon-settings',
+    role: [Role.Admin, Role.SuperAdmin],
+    children: [
+      {
+        id: 'activity_log',
+        title: 'Activity Log',
+        type: 'collapse',
+        icon: 'feather icon-briefcase',
+        role: [Role.Admin, Role.SuperAdmin],
+        children: [
+          {
+            id: 'user_activity_log',
+            title: 'User Activity Log',
+            type: 'item',
+            url: '/admin/activity-log/list'
+          },
+          
+        ]
+      }
+    ]
   }
 ];
