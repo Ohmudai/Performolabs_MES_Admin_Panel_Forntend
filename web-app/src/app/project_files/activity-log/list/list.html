@@ -44,6 +44,7 @@
               <th>Activity Description</th>
               <th>Status</th>
               <th>Ip address</th>
+              <th>Time Stamp</th>
               
             </tr>
           </thead>
@@ -66,6 +67,9 @@
                 <td>{{ log?.description? log?.description: 'N/A' }}</td>
                 <td>{{ log?.status? log?.status: 'N/A' }}</td>
                 <td>{{ log?.ip_address? log?.ip_address: 'N/A' }}</td>
+                <td>
+                {{ log?.created_at? (log.created_at | date:'dd MMM yyyy') : 'N/A' }}
+              </td>
 
              
             </tr>
