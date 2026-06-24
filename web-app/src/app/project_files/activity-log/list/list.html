@@ -34,7 +34,7 @@
               <th>Full Name</th>
               <th>User Email</th>
               <th>User Role</th>
-              <th>User</th>
+        
               <th>Action Type</th>
               <th>Module/Feature</th>
               <th>Activity Description</th>
@@ -52,14 +52,14 @@
               <td>{{ log?.full_name? log?.full_name : 'N/A' }}</td>
               <td>{{ log?.email? log?.email : 'N/A' }}</td>
               <td>{{ log?.role? log?.role : 'N/A' }}</td>
-              <td>{{ log?.user? log?.user: 'N/A' }}</td>
+            
               <td>{{ log?.action? log?.action: 'N/A' }}</td>
               <td>{{ log?.module? log?.module: 'N/A' }}</td>
 
               <td>{{ log?.description? log?.description: 'N/A' }}</td>
 
               <td>{{ log?.ip_address? log?.ip_address: 'N/A' }}</td>
-              <td>{{ log?.created_at ? (log.created_at | date:'dd MMM yyyy') : 'N/A' }}</td>
+              <td>{{ log?.created_at ? (log.created_at | date:'dd MMM yyyy, hh:mm a') : 'N/A' }}</td>
             </tr>
           </tbody>
         </table>

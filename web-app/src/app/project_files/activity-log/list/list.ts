@@ -91,7 +91,7 @@ export class ActivityLogList implements OnInit {
     const search = this.searchText.toLowerCase().trim();
 
     const searchableFields = [
-      'module', 'user','role','action'
+      'module', 'full_name','role','action','email'
     ];
 
     if (!search) {
