@@ -13,12 +13,9 @@
                 class="btn btn-primary btn-sm"
                 (click)="activityLogApi()"
                 [disabled]="isLoading"
-                 title="Refresh table data"
-                >
-                <span
-                    *ngIf="isLoading"
-                    class="spinner-border spinner-border-sm"
-                ></span>
+                title="Refresh table data"
+              >
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm"></span>
                 Refresh
               </button>
             </div>
@@ -34,18 +31,16 @@
                 S.No
                 <i class="feather icon-arrow-up ms-1 text-muted"></i>
               </th>
-              <th>User Name</th>
+              <th>Full Name</th>
               <th>User Email</th>
               <th>User Role</th>
               <th>User</th>
               <th>Action Type</th>
               <th>Module/Feature</th>
-              <th>Affected Record Name/ID</th>
               <th>Activity Description</th>
-              <th>Status</th>
+
               <th>Ip address</th>
               <th>Time Stamp</th>
-              
             </tr>
           </thead>
           <tbody>
@@ -54,24 +49,17 @@
             </tr>
             <tr *ngFor="let log of paginatedActivityLog ; let i = index">
               <td>{{ (pageIndex * pageSize) + i + 1 }}</td>
-              <td>
-                {{ log?.username?
-                log?.username : 'N/A' }}
-              </td>
+              <td>{{ log?.full_name? log?.full_name : 'N/A' }}</td>
               <td>{{ log?.email? log?.email : 'N/A' }}</td>
               <td>{{ log?.role? log?.role : 'N/A' }}</td>
               <td>{{ log?.user? log?.user: 'N/A' }}</td>
-               <td>{{ log?.action? log?.action: 'N/A' }}</td>
-                <td>{{ log?.module? log?.module: 'N/A' }}</td>
-                <td>{{ log?.record_name? log?.record_name: 'N/A' }}</td>
-                <td>{{ log?.description? log?.description: 'N/A' }}</td>
-                <td>{{ log?.status? log?.status: 'N/A' }}</td>
-                <td>{{ log?.ip_address? log?.ip_address: 'N/A' }}</td>
-                <td>
-                {{ log?.created_at? (log.created_at | date:'dd MMM yyyy') : 'N/A' }}
-              </td>
+              <td>{{ log?.action? log?.action: 'N/A' }}</td>
+              <td>{{ log?.module? log?.module: 'N/A' }}</td>
 
-             
+              <td>{{ log?.description? log?.description: 'N/A' }}</td>
+
+              <td>{{ log?.ip_address? log?.ip_address: 'N/A' }}</td>
+              <td>{{ log?.created_at ? (log.created_at | date:'dd MMM yyyy') : 'N/A' }}</td>
             </tr>
           </tbody>
         </table>
